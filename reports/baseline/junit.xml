@@ -1,24 +1,24 @@
-<testsuites id="" name="" tests="217" failures="86" skipped="0" errors="0" time="98.155103">
-<testsuite name="global.setup.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="setup" tests="1" failures="0" skipped="0" time="0.519" errors="0">
-<testcase name="reset database with ProShop seed data" classname="global.setup.ts" time="0.519">
+<testsuites id="" name="" tests="219" failures="88" skipped="0" errors="0" time="101.11362">
+<testsuite name="global.setup.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="setup" tests="1" failures="0" skipped="0" time="0.53" errors="0">
+<testcase name="reset database with ProShop seed data" classname="global.setup.ts" time="0.53">
 <system-out>
 <![CDATA[MongoDB Connected: 127.0.0.1
 [7m[32mData Imported![39m[27m
 ]]>
 </system-out>
 <system-err>
-<![CDATA[(node:12924) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+<![CDATA[(node:13858) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 ]]>
 </system-err>
 </testcase>
 </testsuite>
-<testsuite name="api/access-control.api.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="api" tests="8" failures="5" skipped="0" time="2.684" errors="0">
-<testcase name="Access control (API) › TC-AC-01 every protected endpoint answers 401 when there is no session" classname="api/access-control.api.spec.ts" time="0.406">
+<testsuite name="api/access-control.api.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="api" tests="8" failures="5" skipped="0" time="2.347" errors="0">
+<testcase name="Access control (API) › TC-AC-01 every protected endpoint answers 401 when there is no session" classname="api/access-control.api.spec.ts" time="0.376">
 </testcase>
-<testcase name="Access control (API) › TC-AC-02 a customer is denied every admin operation and nothing changes" classname="api/access-control.api.spec.ts" time="0.421">
+<testcase name="Access control (API) › TC-AC-02 a customer is denied every admin operation and nothing changes" classname="api/access-control.api.spec.ts" time="0.424">
 </testcase>
-<testcase name="Access control (API) › TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer" classname="api/access-control.api.spec.ts" time="0.246">
+<testcase name="Access control (API) › TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer" classname="api/access-control.api.spec.ts" time="0.252">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/access-control.api-Access--6f930-401-to-a-signed-in-customer-api/error-context.md]]
@@ -55,7 +55,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Access control (API) › TC-AC-04 a customer cannot read another customer&apos;s order (IDOR)" classname="api/access-control.api.spec.ts" time="0.416">
+<testcase name="Access control (API) › TC-AC-04 a customer cannot read another customer&apos;s order (IDOR)" classname="api/access-control.api.spec.ts" time="0.425">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/access-control.api-Access--8ab71-ther-customer-s-order-IDOR--api/error-context.md]]
@@ -92,7 +92,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Access control (API) › TC-AC-05 a customer cannot pay for or mark delivered another customer&apos;s order" classname="api/access-control.api.spec.ts" time="0.499">
+<testcase name="Access control (API) › TC-AC-05 a customer cannot pay for or mark delivered another customer&apos;s order" classname="api/access-control.api.spec.ts" time="0.284">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/access-control.api-Access--f301a-ed-another-customer-s-order-api/error-context.md]]
@@ -129,7 +129,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Access control (API) › TC-AC-06 image upload requires an admin session (guest)" classname="api/access-control.api.spec.ts" time="0.024">
+<testcase name="Access control (API) › TC-AC-06 image upload requires an admin session (guest)" classname="api/access-control.api.spec.ts" time="0.025">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/access-control.api-Access--3ed74-res-an-admin-session-guest--api/error-context.md]]
@@ -166,7 +166,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Access control (API) › TC-AC-07 image upload requires an admin session (signed-in customer)" classname="api/access-control.api.spec.ts" time="0.104">
+<testcase name="Access control (API) › TC-AC-07 image upload requires an admin session (signed-in customer)" classname="api/access-control.api.spec.ts" time="0.12">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/access-control.api-Access--c5f62-session-signed-in-customer--api/error-context.md]]
@@ -203,19 +203,19 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Access control (API) › TC-AC-08 order list of a customer contains only their own orders" classname="api/access-control.api.spec.ts" time="0.568">
+<testcase name="Access control (API) › TC-AC-08 order list of a customer contains only their own orders" classname="api/access-control.api.spec.ts" time="0.441">
 </testcase>
 </testsuite>
-<testsuite name="api/business-rules.api.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="api" tests="10" failures="4" skipped="0" time="4.981" errors="0">
-<testcase name="Business rules (API) › TC-BR-01 multi-item order totals follow the pricing rules (items, 15% tax, shipping)" classname="api/business-rules.api.spec.ts" time="0.28">
+<testsuite name="api/business-rules.api.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="api" tests="10" failures="4" skipped="0" time="4.927" errors="0">
+<testcase name="Business rules (API) › TC-BR-01 multi-item order totals follow the pricing rules (items, 15% tax, shipping)" classname="api/business-rules.api.spec.ts" time="0.42">
 </testcase>
-<testcase name="Business rules (API) › TC-BR-02 items worth $99.99 pay $10 shipping" classname="api/business-rules.api.spec.ts" time="0.463">
+<testcase name="Business rules (API) › TC-BR-02 items worth $99.99 pay $10 shipping" classname="api/business-rules.api.spec.ts" time="0.368">
 </testcase>
-<testcase name="Business rules (API) › TC-BR-02 items worth $100 pay $10 shipping" classname="api/business-rules.api.spec.ts" time="0.319">
+<testcase name="Business rules (API) › TC-BR-02 items worth $100 pay $10 shipping" classname="api/business-rules.api.spec.ts" time="0.511">
 </testcase>
-<testcase name="Business rules (API) › TC-BR-02 items worth $100.01 pay $0 shipping" classname="api/business-rules.api.spec.ts" time="0.531">
+<testcase name="Business rules (API) › TC-BR-02 items worth $100.01 pay $0 shipping" classname="api/business-rules.api.spec.ts" time="0.559">
 </testcase>
-<testcase name="Business rules (API) › TC-BR-03 placing an order reduces the stock of the products ordered" classname="api/business-rules.api.spec.ts" time="0.568">
+<testcase name="Business rules (API) › TC-BR-03 placing an order reduces the stock of the products ordered" classname="api/business-rules.api.spec.ts" time="0.556">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/business-rules.api-Busines-f1438-ock-of-the-products-ordered-api/error-context.md]]
@@ -252,7 +252,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Business rules (API) › TC-BR-04 the last units can be sold, after which the product is out of stock" classname="api/business-rules.api.spec.ts" time="0.67">
+<testcase name="Business rules (API) › TC-BR-04 the last units can be sold, after which the product is out of stock" classname="api/business-rules.api.spec.ts" time="0.789">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/business-rules.api-Busines-aabd5-the-product-is-out-of-stock-api/error-context.md]]
@@ -289,7 +289,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Business rules (API) › TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid" classname="api/business-rules.api.spec.ts" time="0.654">
+<testcase name="Business rules (API) › TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid" classname="api/business-rules.api.spec.ts" time="0.405">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/business-rules.api-Busines-6145f-mount-e-g-33-00-can-be-paid-api/error-context.md]]
@@ -328,9 +328,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Business rules (API) › TC-BR-06 product rating is the average of its reviews and numReviews counts them" classname="api/business-rules.api.spec.ts" time="0.788">
+<testcase name="Business rules (API) › TC-BR-06 product rating is the average of its reviews and numReviews counts them" classname="api/business-rules.api.spec.ts" time="0.613">
 </testcase>
-<testcase name="Business rules (API) › TC-BR-07 an email address cannot be registered twice by changing its letter case" classname="api/business-rules.api.spec.ts" time="0.174">
+<testcase name="Business rules (API) › TC-BR-07 an email address cannot be registered twice by changing its letter case" classname="api/business-rules.api.spec.ts" time="0.291">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/business-rules.api-Busines-5e7eb-by-changing-its-letter-case-api/error-context.md]]
@@ -367,11 +367,11 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Business rules (API) › TC-BR-08 orders keep their item details after the product is deleted" classname="api/business-rules.api.spec.ts" time="0.534">
+<testcase name="Business rules (API) › TC-BR-08 orders keep their item details after the product is deleted" classname="api/business-rules.api.spec.ts" time="0.415">
 </testcase>
 </testsuite>
-<testsuite name="api/bypass-control-flow.api.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="api" tests="10" failures="6" skipped="0" time="3.259" errors="0">
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-01 session cookie captured before logout no longer works after logout" classname="api/bypass-control-flow.api.spec.ts" time="0.382">
+<testsuite name="api/bypass-control-flow.api.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="api" tests="10" failures="6" skipped="0" time="3.256" errors="0">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-01 session cookie captured before logout no longer works after logout" classname="api/bypass-control-flow.api.spec.ts" time="0.312">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-control-flow.api-By-eb9a3-o-longer-works-after-logout-api/error-context.md]]
@@ -408,7 +408,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error" classname="api/bypass-control-flow.api.spec.ts" time="0.285">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error" classname="api/bypass-control-flow.api.spec.ts" time="0.524">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-control-flow.api-By-f51e0-with-401-not-a-server-error-api/error-context.md]]
@@ -445,7 +445,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-03 an order cannot be marked delivered before it has been paid" classname="api/bypass-control-flow.api.spec.ts" time="0.276">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-03 an order cannot be marked delivered before it has been paid" classname="api/bypass-control-flow.api.spec.ts" time="0.299">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-control-flow.api-By-0f75e-red-before-it-has-been-paid-api/error-context.md]]
@@ -482,13 +482,13 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-04 payment that PayPal reports as not completed does not mark the order paid" classname="api/bypass-control-flow.api.spec.ts" time="0.193">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-04 payment that PayPal reports as not completed does not mark the order paid" classname="api/bypass-control-flow.api.spec.ts" time="0.208">
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-05 payment for the wrong amount does not mark the order paid" classname="api/bypass-control-flow.api.spec.ts" time="0.175">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-05 payment for the wrong amount does not mark the order paid" classname="api/bypass-control-flow.api.spec.ts" time="0.106">
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-06 one PayPal transaction cannot pay for two orders" classname="api/bypass-control-flow.api.spec.ts" time="0.382">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-06 one PayPal transaction cannot pay for two orders" classname="api/bypass-control-flow.api.spec.ts" time="0.215">
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500" classname="api/bypass-control-flow.api.spec.ts" time="0.378">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500" classname="api/bypass-control-flow.api.spec.ts" time="0.258">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-control-flow.api-By-ec9be-h-4xx-client-errors-not-500-api/error-context.md]]
@@ -543,7 +543,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-08 an order that is already paid cannot be paid again" classname="api/bypass-control-flow.api.spec.ts" time="0.252">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-08 an order that is already paid cannot be paid again" classname="api/bypass-control-flow.api.spec.ts" time="0.403">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-control-flow.api-By-7cdc0-y-paid-cannot-be-paid-again-api/error-context.md]]
@@ -580,9 +580,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-09 two simultaneous reviews by the same user store only one review" classname="api/bypass-control-flow.api.spec.ts" time="0.228">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-09 two simultaneous reviews by the same user store only one review" classname="api/bypass-control-flow.api.spec.ts" time="0.38">
 </testcase>
-<testcase name="Bypass testing - control-flow level › TC-BYP-C-10 a product deleted by the admin can no longer be reviewed or ordered" classname="api/bypass-control-flow.api.spec.ts" time="0.708">
+<testcase name="Bypass testing - control-flow level › TC-BYP-C-10 a product deleted by the admin can no longer be reviewed or ordered" classname="api/bypass-control-flow.api.spec.ts" time="0.551">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-control-flow.api-By-4c1ec-nger-be-reviewed-or-ordered-api/error-context.md]]
@@ -620,12 +620,12 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="api/bypass-parameter.api.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="api" tests="15" failures="7" skipped="0" time="3.469" errors="0">
-<testcase name="Bypass testing - parameter level › TC-BYP-P-01 item price sent by the client is ignored; the catalogue price is charged" classname="api/bypass-parameter.api.spec.ts" time="0.452">
+<testsuite name="api/bypass-parameter.api.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="api" tests="15" failures="7" skipped="0" time="3.702" errors="0">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-01 item price sent by the client is ignored; the catalogue price is charged" classname="api/bypass-parameter.api.spec.ts" time="0.353">
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-02 order totals sent by the client are ignored" classname="api/bypass-parameter.api.spec.ts" time="0.101">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-02 order totals sent by the client are ignored" classname="api/bypass-parameter.api.spec.ts" time="0.163">
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-03 item name and image sent by the client are ignored; catalogue values are stored" classname="api/bypass-parameter.api.spec.ts" time="0.303">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-03 item name and image sent by the client are ignored; catalogue values are stored" classname="api/bypass-parameter.api.spec.ts" time="0.166">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-parameter.api-Bypas-4c97f-catalogue-values-are-stored-api/error-context.md]]
@@ -669,15 +669,15 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-04 isAdmin=true added to the registration request is ignored" classname="api/bypass-parameter.api.spec.ts" time="0.084">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-04 isAdmin=true added to the registration request is ignored" classname="api/bypass-parameter.api.spec.ts" time="0.137">
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-05 isAdmin=true added to a profile update is ignored" classname="api/bypass-parameter.api.spec.ts" time="0.349">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-05 isAdmin=true added to a profile update is ignored" classname="api/bypass-parameter.api.spec.ts" time="0.389">
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-06 a &quot;user&quot; field in the order body cannot place an order on someone else&apos;s account" classname="api/bypass-parameter.api.spec.ts" time="0.359">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-06 a &quot;user&quot; field in the order body cannot place an order on someone else&apos;s account" classname="api/bypass-parameter.api.spec.ts" time="0.479">
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-07 review body cannot choose the reviewer name or user" classname="api/bypass-parameter.api.spec.ts" time="0.298">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-07 review body cannot choose the reviewer name or user" classname="api/bypass-parameter.api.spec.ts" time="0.191">
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-08 product that does not exist in the order gets 400/404, not a server error" classname="api/bypass-parameter.api.spec.ts" time="0.161">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-08 product that does not exist in the order gets 400/404, not a server error" classname="api/bypass-parameter.api.spec.ts" time="0.256">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-parameter.api-Bypas-bea77--400-404-not-a-server-error-api/error-context.md]]
@@ -714,7 +714,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-09 order without the orderItems parameter gets 400" classname="api/bypass-parameter.api.spec.ts" time="0.093">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-09 order without the orderItems parameter gets 400" classname="api/bypass-parameter.api.spec.ts" time="0.098">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-parameter.api-Bypas-0b917-derItems-parameter-gets-400-api/error-context.md]]
@@ -751,7 +751,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message" classname="api/bypass-parameter.api.spec.ts" time="0.149">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message" classname="api/bypass-parameter.api.spec.ts" time="0.299">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-parameter.api-Bypas-d98b2-400-with-a-readable-message-api/error-context.md]]
@@ -788,7 +788,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-11 payment method the UI does not offer is rejected" classname="api/bypass-parameter.api.spec.ts" time="0.119">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-11 payment method the UI does not offer is rejected" classname="api/bypass-parameter.api.spec.ts" time="0.236">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-parameter.api-Bypas-5e8e9--does-not-offer-is-rejected-api/error-context.md]]
@@ -825,7 +825,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error" classname="api/bypass-parameter.api.spec.ts" time="0.133">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error" classname="api/bypass-parameter.api.spec.ts" time="0.139">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-parameter.api-Bypas-1f1d8--400-404-not-a-server-error-api/error-context.md]]
@@ -862,7 +862,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin" classname="api/bypass-parameter.api.spec.ts" time="0.385">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin" classname="api/bypass-parameter.api.spec.ts" time="0.378">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-parameter.api-Bypas-7b4ae-ot-silently-demote-an-admin-api/error-context.md]]
@@ -899,13 +899,13 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-14 admin product update cannot overwrite rating or review counts" classname="api/bypass-parameter.api.spec.ts" time="0.17">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-14 admin product update cannot overwrite rating or review counts" classname="api/bypass-parameter.api.spec.ts" time="0.221">
 </testcase>
-<testcase name="Bypass testing - parameter level › TC-BYP-P-15 seeded admin cannot be deleted through the API" classname="api/bypass-parameter.api.spec.ts" time="0.313">
+<testcase name="Bypass testing - parameter level › TC-BYP-P-15 seeded admin cannot be deleted through the API" classname="api/bypass-parameter.api.spec.ts" time="0.197">
 </testcase>
 </testsuite>
-<testsuite name="api/bypass-value.api.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="api" tests="26" failures="25" skipped="0" time="6.369" errors="0">
-<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity 0 is rejected" classname="api/bypass-value.api.spec.ts" time="0.26">
+<testsuite name="api/bypass-value.api.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="api" tests="26" failures="25" skipped="0" time="6.982" errors="0">
+<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity 0 is rejected" classname="api/bypass-value.api.spec.ts" time="0.337">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-05579-rder-quantity-0-is-rejected-api/error-context.md]]
@@ -942,7 +942,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity -3 is rejected" classname="api/bypass-value.api.spec.ts" time="0.151">
+<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity -3 is rejected" classname="api/bypass-value.api.spec.ts" time="0.268">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-b5958-der-quantity--3-is-rejected-api/error-context.md]]
@@ -979,7 +979,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity 1.5 is rejected" classname="api/bypass-value.api.spec.ts" time="0.292">
+<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity 1.5 is rejected" classname="api/bypass-value.api.spec.ts" time="0.342">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-1ee8b-er-quantity-1-5-is-rejected-api/error-context.md]]
@@ -1016,7 +1016,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity &quot;two&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.131">
+<testcase name="Bypass testing - value level › TC-BYP-V-01 order quantity &quot;two&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.302">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-1fabb-er-quantity-two-is-rejected-api/error-context.md]]
@@ -1053,7 +1053,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-02 order quantity above the stock on hand is rejected" classname="api/bypass-value.api.spec.ts" time="0.389">
+<testcase name="Bypass testing - value level › TC-BYP-V-02 order quantity above the stock on hand is rejected" classname="api/bypass-value.api.spec.ts" time="0.447">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-c1538-e-stock-on-hand-is-rejected-api/error-context.md]]
@@ -1090,7 +1090,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating 0 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.472">
+<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating 0 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.552">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-83f21-uct-rating-stays-within-0-5-api/error-context.md]]
@@ -1127,7 +1127,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating 6 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.474">
+<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating 6 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.524">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-009d2-uct-rating-stays-within-0-5-api/error-context.md]]
@@ -1164,7 +1164,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating 100 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.367">
+<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating 100 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.522">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-2b4c1-uct-rating-stays-within-0-5-api/error-context.md]]
@@ -1201,7 +1201,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating -2 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.576">
+<testcase name="Bypass testing - value level › TC-BYP-V-03 review rating -2 is rejected and the product rating stays within 0-5" classname="api/bypass-value.api.spec.ts" time="0.51">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-bd27a-uct-rating-stays-within-0-5-api/error-context.md]]
@@ -1238,7 +1238,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-04 non-numeric review rating gets 400, not a server error" classname="api/bypass-value.api.spec.ts" time="0.475">
+<testcase name="Bypass testing - value level › TC-BYP-V-04 non-numeric review rating gets 400, not a server error" classname="api/bypass-value.api.spec.ts" time="0.486">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-59004-gets-400-not-a-server-error-api/error-context.md]]
@@ -1275,7 +1275,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-05 review without a comment gets 400, not a server error" classname="api/bypass-value.api.spec.ts" time="0.407">
+<testcase name="Bypass testing - value level › TC-BYP-V-05 review without a comment gets 400, not a server error" classname="api/bypass-value.api.spec.ts" time="0.484">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-68e63-gets-400-not-a-server-error-api/error-context.md]]
@@ -1312,7 +1312,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;plainaddress&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.3">
+<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;plainaddress&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.29">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-e4646-il-plainaddress-is-rejected-api/error-context.md]]
@@ -1349,7 +1349,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;a@b&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.124">
+<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;a@b&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.131">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-15eb6-ormed-email-a-b-is-rejected-api/error-context.md]]
@@ -1386,7 +1386,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;@missing-local.com&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.127">
+<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;@missing-local.com&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.131">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-2dc29-ssing-local-com-is-rejected-api/error-context.md]]
@@ -1423,7 +1423,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;spaces in@mail.com&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.186">
+<testcase name="Bypass testing - value level › TC-BYP-V-06 registration with malformed email &quot;spaces in@mail.com&quot; is rejected" classname="api/bypass-value.api.spec.ts" time="0.123">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-f2400-ces-in-mail-com-is-rejected-api/error-context.md]]
@@ -1460,7 +1460,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-07 registration with missing name or password gets 400 with a readable message" classname="api/bypass-value.api.spec.ts" time="0.165">
+<testcase name="Bypass testing - value level › TC-BYP-V-07 registration with missing name or password gets 400 with a readable message" classname="api/bypass-value.api.spec.ts" time="0.118">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-33ccf-400-with-a-readable-message-api/error-context.md]]
@@ -1547,7 +1547,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-08 admin product update with negative price or stock is rejected" classname="api/bypass-value.api.spec.ts" time="0.239">
+<testcase name="Bypass testing - value level › TC-BYP-V-08 admin product update with negative price or stock is rejected" classname="api/bypass-value.api.spec.ts" time="0.231">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-2f1a0--price-or-stock-is-rejected-api/error-context.md]]
@@ -1584,7 +1584,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-09 admin product update with a non-numeric price gets 400, not a server error" classname="api/bypass-value.api.spec.ts" time="0.154">
+<testcase name="Bypass testing - value level › TC-BYP-V-09 admin product update with a non-numeric price gets 400, not a server error" classname="api/bypass-value.api.spec.ts" time="0.153">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-9a81f-gets-400-not-a-server-error-api/error-context.md]]
@@ -1621,7 +1621,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;(&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.069">
+<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;(&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.051">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/error-context.md]]
@@ -1658,7 +1658,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;[a-&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.061">
+<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;[a-&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.053">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-c03c6-ch-for-a--is-handled-safely-api/error-context.md]]
@@ -1695,7 +1695,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;*&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.118">
+<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;*&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.045">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/error-context.md]]
@@ -1732,7 +1732,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;\&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.048">
+<testcase name="Bypass testing - value level › TC-BYP-V-10 product search for &quot;\&quot; is handled safely" classname="api/bypass-value.api.spec.ts" time="0.051">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/error-context.md]]
@@ -1769,7 +1769,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-11 negative page number is handled without a server error" classname="api/bypass-value.api.spec.ts" time="0.119">
+<testcase name="Bypass testing - value level › TC-BYP-V-11 negative page number is handled without a server error" classname="api/bypass-value.api.spec.ts" time="0.049">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-92b3a-dled-without-a-server-error-api/error-context.md]]
@@ -1806,7 +1806,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-12 operator objects in login fields ({&quot;$gt&quot;: &quot;&quot;}) are rejected cleanly (NoSQL injection)" classname="api/bypass-value.api.spec.ts" time="0.14">
+<testcase name="Bypass testing - value level › TC-BYP-V-12 operator objects in login fields ({&quot;$gt&quot;: &quot;&quot;}) are rejected cleanly (NoSQL injection)" classname="api/bypass-value.api.spec.ts" time="0.144">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-8bd95-ed-cleanly-NoSQL-injection--api/error-context.md]]
@@ -1861,7 +1861,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-13 shipping address made of blank strings is rejected" classname="api/bypass-value.api.spec.ts" time="0.207">
+<testcase name="Bypass testing - value level › TC-BYP-V-13 shipping address made of blank strings is rejected" classname="api/bypass-value.api.spec.ts" time="0.203">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-value.api-Bypass-te-10179-f-blank-strings-is-rejected-api/error-context.md]]
@@ -1898,45 +1898,88 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing - value level › TC-BYP-V-14 valid boundary values are accepted (quantity = stock, rating 1 and 5)" classname="api/bypass-value.api.spec.ts" time="0.318">
+<testcase name="Bypass testing - value level › TC-BYP-V-14 valid boundary values are accepted (quantity = stock, rating 1 and 5)" classname="api/bypass-value.api.spec.ts" time="0.435">
 </testcase>
 </testsuite>
-<testsuite name="e2e/admin.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="5" failures="0" skipped="0" time="6.56" errors="0">
-<testcase name="Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details" classname="e2e/admin.spec.ts" time="1.899">
+<testsuite name="e2e/admin.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="6" failures="1" skipped="0" time="7.616" errors="0">
+<testcase name="Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details" classname="e2e/admin.spec.ts" time="1.916">
 </testcase>
-<testcase name="Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue" classname="e2e/admin.spec.ts" time="1.276">
+<testcase name="Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue" classname="e2e/admin.spec.ts" time="1.184">
 </testcase>
-<testcase name="Admin management › TC-ADM-03 admin renames a customer and grants admin rights" classname="e2e/admin.spec.ts" time="1.625">
+<testcase name="Admin management › TC-ADM-03 admin renames a customer and grants admin rights" classname="e2e/admin.spec.ts" time="1.381">
 </testcase>
-<testcase name="Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action" classname="e2e/admin.spec.ts" time="1.059">
+<testcase name="Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action" classname="e2e/admin.spec.ts" time="1.058">
 </testcase>
-<testcase name="Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total" classname="e2e/admin.spec.ts" time="0.701">
+<testcase name="Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image" classname="e2e/admin.spec.ts" time="1.148">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image @admin 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "image/png"
+    Received: "text/html; charset=UTF-8"
+
+      104 |     const image = await page.request.get(imagePath);
+      105 |     expect(image.status()).toBe(200);
+    > 106 |     expect(image.headers()['content-type']).toBe('image/png');
+          |                                             ^
+      107 |     expect((await adminApi.product(product._id)).image).toBe(imagePath);
+      108 |   });
+      109 |
+        at ./tests/e2e/admin.spec.ts:106:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total" classname="e2e/admin.spec.ts" time="0.929">
 </testcase>
 </testsuite>
-<testsuite name="e2e/auth.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="12" failures="1" skipped="0" time="18.27" errors="0">
-<testcase name="Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database" classname="e2e/auth.spec.ts" time="0.747">
+<testsuite name="e2e/auth.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="12" failures="1" skipped="0" time="17.686" errors="0">
+<testcase name="Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database" classname="e2e/auth.spec.ts" time="0.732">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict" classname="e2e/auth.spec.ts" time="1.084">
+<testcase name="Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict" classname="e2e/auth.spec.ts" time="0.542">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again" classname="e2e/auth.spec.ts" time="0.95">
+<testcase name="Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again" classname="e2e/auth.spec.ts" time="1.42">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message" classname="e2e/auth.spec.ts" time="0.858">
+<testcase name="Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message" classname="e2e/auth.spec.ts" time="0.435">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration)" classname="e2e/auth.spec.ts" time="0.352">
+<testcase name="Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration)" classname="e2e/auth.spec.ts" time="0.479">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-06 registering an email that already exists is refused" classname="e2e/auth.spec.ts" time="0.814">
+<testcase name="Registration and authentication › TC-AUTH-06 registering an email that already exists is refused" classname="e2e/auth.spec.ts" time="0.542">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent" classname="e2e/auth.spec.ts" time="0.525">
+<testcase name="Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent" classname="e2e/auth.spec.ts" time="0.368">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point)" classname="e2e/auth.spec.ts" time="0.762">
+<testcase name="Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point)" classname="e2e/auth.spec.ts" time="0.596">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted" classname="e2e/auth.spec.ts" time="1.19">
+<testcase name="Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted" classname="e2e/auth.spec.ts" time="1.27">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works" classname="e2e/auth.spec.ts" time="1.423">
+<testcase name="Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works" classname="e2e/auth.spec.ts" time="1.544">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab" classname="e2e/auth.spec.ts" time="0.876">
+<testcase name="Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab" classname="e2e/auth.spec.ts" time="0.845">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login" classname="e2e/auth.spec.ts" time="8.689">
+<testcase name="Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login" classname="e2e/auth.spec.ts" time="8.913">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-chromium/test-failed-1.png]]
@@ -1987,8 +2030,8 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="e2e/bypass-ui.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="7" failures="6" skipped="0" time="17.312" errors="0">
-<testcase name="Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused" classname="e2e/bypass-ui.spec.ts" time="1.535">
+<testsuite name="e2e/bypass-ui.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="7" failures="6" skipped="0" time="17.909" errors="0">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused" classname="e2e/bypass-ui.spec.ts" time="1.541">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-chromium/test-failed-1.png]]
@@ -2031,7 +2074,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock" classname="e2e/bypass-ui.spec.ts" time="0.992">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock" classname="e2e/bypass-ui.spec.ts" time="1.308">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-chromium/test-failed-1.png]]
@@ -2076,7 +2119,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled &quot;Add To Cart&quot; of a sold-out product cannot produce an order" classname="e2e/bypass-ui.spec.ts" time="0.66">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled &quot;Add To Cart&quot; of a sold-out product cannot produce an order" classname="e2e/bypass-ui.spec.ts" time="0.912">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-chromium/test-failed-1.png]]
@@ -2121,9 +2164,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step" classname="e2e/bypass-ui.spec.ts" time="0.815">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step" classname="e2e/bypass-ui.spec.ts" time="0.838">
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order" classname="e2e/bypass-ui.spec.ts" time="8.792">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order" classname="e2e/bypass-ui.spec.ts" time="8.807">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-chromium/test-failed-1.png]]
@@ -2175,7 +2218,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking &quot;Place Order&quot; on a slow network creates exactly one order" classname="e2e/bypass-ui.spec.ts" time="4.122">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking &quot;Place Order&quot; on a slow network creates exactly one order" classname="e2e/bypass-ui.spec.ts" time="4.08">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-chromium/test-failed-1.png]]
@@ -2192,7 +2235,7 @@
 
     Expected length: 1
     Received length: 2
-    Received array:  [{"__v": 0, "_id": "6b0937274de4fec5b80f0e01", "createdAt": "2026-11-27T07:54:15.354Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937274de4fec5b80f0e02", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:15.354Z", "user": "6b0937254de4fec5b80f0db3"}, {"__v": 0, "_id": "6b0937274de4fec5b80f0e04", "createdAt": "2026-11-27T07:54:15.355Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937274de4fec5b80f0e05", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:15.355Z", "user": "6b0937254de4fec5b80f0db3"}]
+    Received array:  [{"__v": 0, "_id": "6b0937d53833cd189d3e0717", "createdAt": "2026-11-27T07:57:09.900Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937d53833cd189d3e0718", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b0937c184520ac025d60822", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:57:09.900Z", "user": "6b0937d33833cd189d3e06cf"}, {"__v": 0, "_id": "6b0937d53833cd189d3e071a", "createdAt": "2026-11-27T07:57:09.901Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937d53833cd189d3e071b", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b0937c184520ac025d60822", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:57:09.901Z", "user": "6b0937d33833cd189d3e06cf"}]
 
       86 |     await expect(page).toHaveURL(/\/order\/[a-f\d]{24}$/, { timeout: 10_000 });
       87 |     await page.waitForTimeout(1500); // let any second submission land
@@ -2219,7 +2262,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-07 [value] removing type=&quot;email&quot; from the register form cannot create an account with a malformed email" classname="e2e/bypass-ui.spec.ts" time="0.396">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-07 [value] removing type=&quot;email&quot; from the register form cannot create an account with a malformed email" classname="e2e/bypass-ui.spec.ts" time="0.423">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-chromium/test-failed-1.png]]
@@ -2263,26 +2306,26 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="e2e/checkout.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="10" failures="1" skipped="0" time="13.216" errors="0">
-<testcase name="Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly" classname="e2e/checkout.spec.ts" time="0.732">
+<testsuite name="e2e/checkout.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="10" failures="1" skipped="0" time="13.119" errors="0">
+<testcase name="Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly" classname="e2e/checkout.spec.ts" time="0.733">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in" classname="e2e/checkout.spec.ts" time="0.333">
+<testcase name="Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in" classname="e2e/checkout.spec.ts" time="0.351">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads" classname="e2e/checkout.spec.ts" time="0.473">
+<testcase name="Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads" classname="e2e/checkout.spec.ts" time="0.468">
 </testcase>
 <testcase name="Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart" classname="e2e/checkout.spec.ts" time="0.231">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand" classname="e2e/checkout.spec.ts" time="0.224">
+<testcase name="Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand" classname="e2e/checkout.spec.ts" time="0.223">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused" classname="e2e/checkout.spec.ts" time="0.994">
+<testcase name="Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused" classname="e2e/checkout.spec.ts" time="0.983">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there" classname="e2e/checkout.spec.ts" time="0.567">
+<testcase name="Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there" classname="e2e/checkout.spec.ts" time="0.525">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered" classname="e2e/checkout.spec.ts" time="0.712">
+<testcase name="Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered" classname="e2e/checkout.spec.ts" time="0.727">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms" classname="e2e/checkout.spec.ts" time="0.462">
+<testcase name="Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms" classname="e2e/checkout.spec.ts" time="0.439">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate" classname="e2e/checkout.spec.ts" time="8.488">
+<testcase name="Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate" classname="e2e/checkout.spec.ts" time="8.439">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-chromium/test-failed-1.png]]
@@ -2333,14 +2376,14 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="e2e/network.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="12" failures="3" skipped="0" time="32.22" errors="0">
-<testcase name="Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable" classname="e2e/network.spec.ts" time="0.151">
+<testsuite name="e2e/network.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="12" failures="3" skipped="0" time="32.276" errors="0">
+<testcase name="Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable" classname="e2e/network.spec.ts" time="0.152">
 </testcase>
-<testcase name="Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="0.152">
+<testcase name="Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="0.146">
 </testcase>
-<testcase name="Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online" classname="e2e/network.spec.ts" time="0.62">
+<testcase name="Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online" classname="e2e/network.spec.ts" time="0.434">
 </testcase>
-<testcase name="Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash" classname="e2e/network.spec.ts" time="8.435">
+<testcase name="Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash" classname="e2e/network.spec.ts" time="8.437">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-chromium/test-failed-1.png]]
@@ -2390,9 +2433,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry" classname="e2e/network.spec.ts" time="0.541">
+<testcase name="Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry" classname="e2e/network.spec.ts" time="0.56">
 </testcase>
-<testcase name="Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="8.357">
+<testcase name="Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="8.396">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-chromium/test-failed-1.png]]
@@ -2442,7 +2485,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed)" classname="e2e/network.spec.ts" time="8.476">
+<testcase name="Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed)" classname="e2e/network.spec.ts" time="8.502">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--chromium/test-failed-1.png]]
@@ -2459,14 +2502,14 @@
 
     Locator: locator('body')
     Expected pattern: /Sign In|could not|failed|offline|network/i
-    Received string:  "ProShopSearch CartTester umwyoqxowa521e1opsProfileLogoutTest Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)Test Product pmwyoqista0n25mz4m ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)234ProShop © 2026"
+    Received string:  "ProShopSearch CartTester umwyouoeyavx1x8aq6ProfileLogoutTest Product pmwyoufygasd7zb8wv ($25.5)Test Product pmwyou963ar72qd93f ($25.5)Test Product pmwyou967ar62vi0q1 ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyou3k8ap02my3750 reviews$12Test Product pmwyou4d3apr2f6ier0 reviews$99.991(current)234ProShop © 2026"
     Timeout: 8000ms
 
     Call log:
       - Expect "toContainText" locator('body') with timeout 8000ms
       - waiting for locator('body')
         20 × locator resolved to <body>…</body>
-           - unexpected value "ProShopSearch CartTester umwyoqxowa521e1opsProfileLogoutTest Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)Test Product pmwyoqista0n25mz4m ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)234ProShop © 2026"
+           - unexpected value "ProShopSearch CartTester umwyouoeyavx1x8aq6ProfileLogoutTest Product pmwyoufygasd7zb8wv ($25.5)Test Product pmwyou963ar72qd93f ($25.5)Test Product pmwyou967ar62vi0q1 ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyou3k8ap02my3750 reviews$12Test Product pmwyou4d3apr2f6ier0 reviews$99.991(current)234ProShop © 2026"
 
 
       88 |     await context.setOffline(true);
@@ -2494,35 +2537,35 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product" classname="e2e/network.spec.ts" time="3.085">
+<testcase name="Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product" classname="e2e/network.spec.ts" time="3.059">
 </testcase>
-<testcase name="Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept" classname="e2e/network.spec.ts" time="0.938">
+<testcase name="Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept" classname="e2e/network.spec.ts" time="0.992">
 </testcase>
-<testcase name="Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits" classname="e2e/network.spec.ts" time="0.52">
+<testcase name="Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits" classname="e2e/network.spec.ts" time="0.747">
 </testcase>
-<testcase name="Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created" classname="e2e/network.spec.ts" time="0.717">
+<testcase name="Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created" classname="e2e/network.spec.ts" time="0.579">
 </testcase>
-<testcase name="Network failures › TC-NET-12 product that no longer exists shows &quot;Product not found&quot;" classname="e2e/network.spec.ts" time="0.228">
+<testcase name="Network failures › TC-NET-12 product that no longer exists shows &quot;Product not found&quot;" classname="e2e/network.spec.ts" time="0.272">
 </testcase>
 </testsuite>
-<testsuite name="e2e/session.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="11" failures="1" skipped="0" time="8.818" errors="0">
-<testcase name="Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out" classname="e2e/session.spec.ts" time="0.241">
+<testsuite name="e2e/session.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="11" failures="1" skipped="0" time="9.465" errors="0">
+<testcase name="Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out" classname="e2e/session.spec.ts" time="0.327">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data" classname="e2e/session.spec.ts" time="0.408">
+<testcase name="Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data" classname="e2e/session.spec.ts" time="0.693">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected" classname="e2e/session.spec.ts" time="0.949">
+<testcase name="Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected" classname="e2e/session.spec.ts" time="0.705">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example &quot;abc123&quot;) is rejected" classname="e2e/session.spec.ts" time="0.49">
+<testcase name="Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example &quot;abc123&quot;) is rejected" classname="e2e/session.spec.ts" time="0.398">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-05 unsigned &quot;alg: none&quot; token is rejected" classname="e2e/session.spec.ts" time="0.415">
+<testcase name="Session data manipulation › TC-SES-05 unsigned &quot;alg: none&quot; token is rejected" classname="e2e/session.spec.ts" time="0.57">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again" classname="e2e/session.spec.ts" time="0.92">
+<testcase name="Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again" classname="e2e/session.spec.ts" time="0.91">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in" classname="e2e/session.spec.ts" time="0.551">
+<testcase name="Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in" classname="e2e/session.spec.ts" time="0.905">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price" classname="e2e/session.spec.ts" time="1.143">
+<testcase name="Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price" classname="e2e/session.spec.ts" time="1.142">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server" classname="e2e/session.spec.ts" time="0.983">
+<testcase name="Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server" classname="e2e/session.spec.ts" time="1.035">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-chromium/test-failed-1.png]]
@@ -2567,19 +2610,19 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser" classname="e2e/session.spec.ts" time="1.355">
+<testcase name="Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser" classname="e2e/session.spec.ts" time="1.391">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user" classname="e2e/session.spec.ts" time="1.363">
+<testcase name="Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user" classname="e2e/session.spec.ts" time="1.389">
 </testcase>
 </testsuite>
-<testsuite name="e2e/unauthorized.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="5" failures="1" skipped="0" time="11.79" errors="0">
-<testcase name="Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page" classname="e2e/unauthorized.spec.ts" time="0.564">
+<testsuite name="e2e/unauthorized.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="5" failures="1" skipped="0" time="11.677" errors="0">
+<testcase name="Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page" classname="e2e/unauthorized.spec.ts" time="0.486">
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page" classname="e2e/unauthorized.spec.ts" time="0.733">
+<testcase name="Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page" classname="e2e/unauthorized.spec.ts" time="0.454">
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu" classname="e2e/unauthorized.spec.ts" time="1.005">
+<testcase name="Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu" classname="e2e/unauthorized.spec.ts" time="0.955">
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-04 customer cannot open another customer&apos;s order page" classname="e2e/unauthorized.spec.ts" time="8.848">
+<testcase name="Unauthorized access (UI) › TC-UA-04 customer cannot open another customer&apos;s order page" classname="e2e/unauthorized.spec.ts" time="8.857">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-chromium/test-failed-1.png]]
@@ -2594,14 +2637,14 @@
 
     Error: expect(locator).toHaveCount(expected) failed
 
-    Locator:  getByText('umwyor5xta5h94gne0@e2e.test')
+    Locator:  getByText('umwyoux3aawb8stj5g@e2e.test')
     Expected: 0
     Received: 1
     Timeout:  8000ms
 
     Call log:
-      - Expect "toHaveCount" getByText('umwyor5xta5h94gne0@e2e.test') with timeout 8000ms
-      - waiting for getByText('umwyor5xta5h94gne0@e2e.test')
+      - Expect "toHaveCount" getByText('umwyoux3aawb8stj5g@e2e.test') with timeout 8000ms
+      - waiting for getByText('umwyoux3aawb8stj5g@e2e.test')
         20 × locator resolved to 1 element
            - unexpected value "1"
 
@@ -2631,15 +2674,15 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile" classname="e2e/unauthorized.spec.ts" time="0.64">
+<testcase name="Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile" classname="e2e/unauthorized.spec.ts" time="0.925">
 </testcase>
 </testsuite>
-<testsuite name="e2e/validation.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="chromium" tests="11" failures="6" skipped="0" time="21.871" errors="0">
-<testcase name="Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.312">
+<testsuite name="e2e/validation.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="chromium" tests="11" failures="6" skipped="0" time="23.18" errors="0">
+<testcase name="Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.481">
 </testcase>
-<testcase name="Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.33">
+<testcase name="Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.352">
 </testcase>
-<testcase name="Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error" classname="e2e/validation.spec.ts" time="0.272">
+<testcase name="Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error" classname="e2e/validation.spec.ts" time="0.302">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-bf4e7--message-not-a-server-error-chromium/test-failed-1.png]]
@@ -2684,9 +2727,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-04 shipping form requires every field" classname="e2e/validation.spec.ts" time="0.543">
+<testcase name="Form validation › TC-VAL-04 shipping form requires every field" classname="e2e/validation.spec.ts" time="0.485">
 </testcase>
-<testcase name="Form validation › TC-VAL-05 shipping address made only of spaces is rejected" classname="e2e/validation.spec.ts" time="9.032">
+<testcase name="Form validation › TC-VAL-05 shipping address made only of spaces is rejected" classname="e2e/validation.spec.ts" time="9.384">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-chromium/test-failed-1.png]]
@@ -2736,11 +2779,11 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-06 review form requires a rating and a comment" classname="e2e/validation.spec.ts" time="0.789">
+<testcase name="Form validation › TC-VAL-06 review form requires a rating and a comment" classname="e2e/validation.spec.ts" time="0.777">
 </testcase>
-<testcase name="Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise" classname="e2e/validation.spec.ts" time="0.507">
+<testcase name="Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise" classname="e2e/validation.spec.ts" time="0.627">
 </testcase>
-<testcase name="Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error" classname="e2e/validation.spec.ts" time="0.61">
+<testcase name="Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error" classname="e2e/validation.spec.ts" time="0.759">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-f092e--message-not-a-server-error-chromium/test-failed-1.png]]
@@ -2783,7 +2826,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock" classname="e2e/validation.spec.ts" time="0.502">
+<testcase name="Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock" classname="e2e/validation.spec.ts" time="0.734">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-chromium/test-failed-1.png]]
@@ -2833,7 +2876,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message" classname="e2e/validation.spec.ts" time="0.552">
+<testcase name="Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message" classname="e2e/validation.spec.ts" time="0.683">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-07d30--a-clear-validation-message-chromium/test-failed-1.png]]
@@ -2876,7 +2919,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-11 searching for text with special characters such as &quot;(&quot; works like any other search" classname="e2e/validation.spec.ts" time="8.422">
+<testcase name="Form validation › TC-VAL-11 searching for text with special characters such as &quot;(&quot; works like any other search" classname="e2e/validation.spec.ts" time="8.596">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-d939b-works-like-any-other-search-chromium/test-failed-1.png]]
@@ -2886,31 +2929,29 @@
 [[ATTACHMENT|../test-results/validation-Form-validation-d939b-works-like-any-other-search-chromium/trace.zip]]
 ]]>
 </system-out>
-<failure message="expect(locator).toHaveCount(expected) failed" type="expect.toHaveCount">
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
 <![CDATA[  [chromium] › e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation 
 
-    Error: expect(locator).toHaveCount(expected) failed
+    Error: expect(locator).toBeVisible() failed
 
-    Locator:  locator('.alert-danger')
-    Expected: 0
-    Received: 1
-    Timeout:  8000ms
+    Locator: getByRole('heading', { name: 'Latest Products' })
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
 
     Call log:
-      - Expect "toHaveCount" locator('.alert-danger') with timeout 8000ms
-      - waiting for locator('.alert-danger')
-        20 × locator resolved to 1 element
-           - unexpected value "1"
+      - Expect "toBeVisible" getByRole('heading', { name: 'Latest Products' }) with timeout 8000ms
+      - waiting for getByRole('heading', { name: 'Latest Products' })
 
 
+      125 |     await page.goto('/');
       126 |     await shop.header.search('Camera (');
-      127 |     await expect(page.getByRole('heading', { name: 'Latest Products' })).toBeVisible();
-    > 128 |     await expect(shop.errorAlert).toHaveCount(0);
-          |                                   ^
+    > 127 |     await expect(page.getByRole('heading', { name: 'Latest Products' })).toBeVisible();
+          |                                                                          ^
+      128 |     await expect(shop.errorAlert).toHaveCount(0);
       129 |   });
       130 | });
-      131 |
-        at ./tests/e2e/validation.spec.ts:128:35
+        at ./tests/e2e/validation.spec.ts:127:74
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../test-results/validation-Form-validation-d939b-works-like-any-other-search-chromium/test-failed-1.png
@@ -2929,42 +2970,85 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="e2e/admin.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="5" failures="0" skipped="0" time="4.335" errors="0">
-<testcase name="Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details" classname="e2e/admin.spec.ts" time="1.553">
+<testsuite name="e2e/admin.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="6" failures="1" skipped="0" time="5.859" errors="0">
+<testcase name="Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details" classname="e2e/admin.spec.ts" time="1.705">
 </testcase>
-<testcase name="Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue" classname="e2e/admin.spec.ts" time="0.598">
+<testcase name="Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue" classname="e2e/admin.spec.ts" time="0.62">
 </testcase>
-<testcase name="Admin management › TC-ADM-03 admin renames a customer and grants admin rights" classname="e2e/admin.spec.ts" time="0.961">
+<testcase name="Admin management › TC-ADM-03 admin renames a customer and grants admin rights" classname="e2e/admin.spec.ts" time="1.024">
 </testcase>
-<testcase name="Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action" classname="e2e/admin.spec.ts" time="0.623">
+<testcase name="Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action" classname="e2e/admin.spec.ts" time="0.693">
 </testcase>
-<testcase name="Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total" classname="e2e/admin.spec.ts" time="0.6">
+<testcase name="Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image" classname="e2e/admin.spec.ts" time="1.208">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-webkit/error-context.md]]
+
+[[ATTACHMENT|../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-webkit/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [webkit] › e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image @admin 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "image/png"
+    Received: "text/html; charset=UTF-8"
+
+      104 |     const image = await page.request.get(imagePath);
+      105 |     expect(image.status()).toBe(200);
+    > 106 |     expect(image.headers()['content-type']).toBe('image/png');
+          |                                             ^
+      107 |     expect((await adminApi.product(product._id)).image).toBe(imagePath);
+      108 |   });
+      109 |
+        at ./tests/e2e/admin.spec.ts:106:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/admin-Admin-management-TC--965aa--the-shop-serves-that-image-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total" classname="e2e/admin.spec.ts" time="0.609">
 </testcase>
 </testsuite>
-<testsuite name="e2e/auth.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="12" failures="1" skipped="0" time="19.831" errors="0">
-<testcase name="Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database" classname="e2e/auth.spec.ts" time="0.905">
+<testsuite name="e2e/auth.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="12" failures="1" skipped="0" time="20.915" errors="0">
+<testcase name="Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database" classname="e2e/auth.spec.ts" time="0.754">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict" classname="e2e/auth.spec.ts" time="0.727">
+<testcase name="Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict" classname="e2e/auth.spec.ts" time="0.672">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again" classname="e2e/auth.spec.ts" time="0.881">
+<testcase name="Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again" classname="e2e/auth.spec.ts" time="1.348">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message" classname="e2e/auth.spec.ts" time="0.616">
+<testcase name="Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message" classname="e2e/auth.spec.ts" time="0.557">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration)" classname="e2e/auth.spec.ts" time="0.788">
+<testcase name="Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration)" classname="e2e/auth.spec.ts" time="0.83">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-06 registering an email that already exists is refused" classname="e2e/auth.spec.ts" time="0.546">
+<testcase name="Registration and authentication › TC-AUTH-06 registering an email that already exists is refused" classname="e2e/auth.spec.ts" time="0.772">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent" classname="e2e/auth.spec.ts" time="0.5">
+<testcase name="Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent" classname="e2e/auth.spec.ts" time="0.938">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point)" classname="e2e/auth.spec.ts" time="0.666">
+<testcase name="Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point)" classname="e2e/auth.spec.ts" time="0.889">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted" classname="e2e/auth.spec.ts" time="1.39">
+<testcase name="Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted" classname="e2e/auth.spec.ts" time="1.655">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works" classname="e2e/auth.spec.ts" time="1.699">
+<testcase name="Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works" classname="e2e/auth.spec.ts" time="1.85">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab" classname="e2e/auth.spec.ts" time="1.664">
+<testcase name="Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab" classname="e2e/auth.spec.ts" time="1.656">
 </testcase>
-<testcase name="Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login" classname="e2e/auth.spec.ts" time="9.449">
+<testcase name="Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login" classname="e2e/auth.spec.ts" time="8.994">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-webkit/test-failed-1.png]]
@@ -3015,8 +3099,8 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="e2e/bypass-ui.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="7" failures="6" skipped="0" time="22.385" errors="0">
-<testcase name="Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused" classname="e2e/bypass-ui.spec.ts" time="2.198">
+<testsuite name="e2e/bypass-ui.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="7" failures="6" skipped="0" time="19.923" errors="0">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused" classname="e2e/bypass-ui.spec.ts" time="1.333">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-webkit/test-failed-1.png]]
@@ -3059,7 +3143,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock" classname="e2e/bypass-ui.spec.ts" time="1.74">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock" classname="e2e/bypass-ui.spec.ts" time="1.472">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-webkit/test-failed-1.png]]
@@ -3104,7 +3188,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled &quot;Add To Cart&quot; of a sold-out product cannot produce an order" classname="e2e/bypass-ui.spec.ts" time="1.529">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled &quot;Add To Cart&quot; of a sold-out product cannot produce an order" classname="e2e/bypass-ui.spec.ts" time="1.151">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-webkit/test-failed-1.png]]
@@ -3149,9 +3233,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step" classname="e2e/bypass-ui.spec.ts" time="1.553">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step" classname="e2e/bypass-ui.spec.ts" time="1.413">
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order" classname="e2e/bypass-ui.spec.ts" time="9.668">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order" classname="e2e/bypass-ui.spec.ts" time="9.433">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-webkit/test-failed-1.png]]
@@ -3203,7 +3287,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking &quot;Place Order&quot; on a slow network creates exactly one order" classname="e2e/bypass-ui.spec.ts" time="5.098">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking &quot;Place Order&quot; on a slow network creates exactly one order" classname="e2e/bypass-ui.spec.ts" time="4.567">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-webkit/test-failed-1.png]]
@@ -3220,7 +3304,7 @@
 
     Expected length: 1
     Received length: 2
-    Received array:  [{"__v": 0, "_id": "6b09374c4de4fec5b80f138d", "createdAt": "2026-11-27T07:54:52.608Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b09374c4de4fec5b80f138e", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:52.608Z", "user": "6b09374a4de4fec5b80f1349"}, {"__v": 0, "_id": "6b09374c4de4fec5b80f1392", "createdAt": "2026-11-27T07:54:52.613Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b09374c4de4fec5b80f1393", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:52.613Z", "user": "6b09374a4de4fec5b80f1349"}]
+    Received array:  [{"__v": 0, "_id": "6b0937fc3833cd189d3e0cbe", "createdAt": "2026-11-27T07:57:48.123Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937fc3833cd189d3e0cbf", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b0937c184520ac025d60822", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:57:48.123Z", "user": "6b0937f93833cd189d3e0c7e"}, {"__v": 0, "_id": "6b0937fc3833cd189d3e0cc3", "createdAt": "2026-11-27T07:57:48.131Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937fc3833cd189d3e0cc4", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b0937c184520ac025d60822", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:57:48.131Z", "user": "6b0937f93833cd189d3e0c7e"}]
 
       86 |     await expect(page).toHaveURL(/\/order\/[a-f\d]{24}$/, { timeout: 10_000 });
       87 |     await page.waitForTimeout(1500); // let any second submission land
@@ -3247,7 +3331,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Bypass testing via the UI › TC-BYP-UI-07 [value] removing type=&quot;email&quot; from the register form cannot create an account with a malformed email" classname="e2e/bypass-ui.spec.ts" time="0.599">
+<testcase name="Bypass testing via the UI › TC-BYP-UI-07 [value] removing type=&quot;email&quot; from the register form cannot create an account with a malformed email" classname="e2e/bypass-ui.spec.ts" time="0.554">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-webkit/test-failed-1.png]]
@@ -3291,26 +3375,26 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="e2e/checkout.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="10" failures="1" skipped="0" time="17.242" errors="0">
-<testcase name="Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly" classname="e2e/checkout.spec.ts" time="1.137">
+<testsuite name="e2e/checkout.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="10" failures="1" skipped="0" time="17.263" errors="0">
+<testcase name="Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly" classname="e2e/checkout.spec.ts" time="1.226">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in" classname="e2e/checkout.spec.ts" time="0.607">
+<testcase name="Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in" classname="e2e/checkout.spec.ts" time="0.541">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads" classname="e2e/checkout.spec.ts" time="0.814">
+<testcase name="Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads" classname="e2e/checkout.spec.ts" time="0.719">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart" classname="e2e/checkout.spec.ts" time="0.941">
+<testcase name="Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart" classname="e2e/checkout.spec.ts" time="0.767">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand" classname="e2e/checkout.spec.ts" time="0.457">
+<testcase name="Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand" classname="e2e/checkout.spec.ts" time="0.416">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused" classname="e2e/checkout.spec.ts" time="1.444">
+<testcase name="Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused" classname="e2e/checkout.spec.ts" time="1.172">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there" classname="e2e/checkout.spec.ts" time="1.143">
+<testcase name="Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there" classname="e2e/checkout.spec.ts" time="0.779">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered" classname="e2e/checkout.spec.ts" time="0.984">
+<testcase name="Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered" classname="e2e/checkout.spec.ts" time="1.634">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms" classname="e2e/checkout.spec.ts" time="0.629">
+<testcase name="Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms" classname="e2e/checkout.spec.ts" time="0.888">
 </testcase>
-<testcase name="Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate" classname="e2e/checkout.spec.ts" time="9.086">
+<testcase name="Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate" classname="e2e/checkout.spec.ts" time="9.121">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-webkit/test-failed-1.png]]
@@ -3361,14 +3445,14 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="e2e/network.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="12" failures="3" skipped="0" time="36.437" errors="0">
-<testcase name="Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable" classname="e2e/network.spec.ts" time="0.452">
+<testsuite name="e2e/network.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="12" failures="3" skipped="0" time="37.713" errors="0">
+<testcase name="Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable" classname="e2e/network.spec.ts" time="0.511">
 </testcase>
-<testcase name="Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="0.494">
+<testcase name="Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="0.515">
 </testcase>
-<testcase name="Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online" classname="e2e/network.spec.ts" time="0.935">
+<testcase name="Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online" classname="e2e/network.spec.ts" time="0.793">
 </testcase>
-<testcase name="Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash" classname="e2e/network.spec.ts" time="9.036">
+<testcase name="Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash" classname="e2e/network.spec.ts" time="8.928">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-webkit/test-failed-1.png]]
@@ -3418,9 +3502,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry" classname="e2e/network.spec.ts" time="0.954">
+<testcase name="Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry" classname="e2e/network.spec.ts" time="0.82">
 </testcase>
-<testcase name="Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="8.691">
+<testcase name="Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page" classname="e2e/network.spec.ts" time="8.863">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-webkit/test-failed-1.png]]
@@ -3470,7 +3554,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed)" classname="e2e/network.spec.ts" time="8.768">
+<testcase name="Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed)" classname="e2e/network.spec.ts" time="8.783">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--webkit/test-failed-1.png]]
@@ -3487,14 +3571,14 @@
 
     Locator: locator('body')
     Expected pattern: /Sign In|could not|failed|offline|network/i
-    Received string:  "ProShopSearch CartTester umwyorrvjadh2iuoy2ProfileLogoutTest Product pmwyorgdxa8d6ie31s ($25.5)Test Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)2345ProShop © 2026"
+    Received string:  "ProShopSearch CartTester umwyovibvb2e9ph8pbProfileLogoutTest Product pmwyov8u4azo4ofj22 ($25.5)Test Product pmwyoufygasd7zb8wv ($25.5)Test Product pmwyou963ar72qd93f ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyou3k8ap02my3750 reviews$12Test Product pmwyou4d3apr2f6ier0 reviews$99.991(current)23456ProShop © 2026"
     Timeout: 8000ms
 
     Call log:
       - Expect "toContainText" locator('body') with timeout 8000ms
       - waiting for locator('body')
         20 × locator resolved to <body>…</body>
-           - unexpected value "ProShopSearch CartTester umwyorrvjadh2iuoy2ProfileLogoutTest Product pmwyorgdxa8d6ie31s ($25.5)Test Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)2345ProShop © 2026"
+           - unexpected value "ProShopSearch CartTester umwyovibvb2e9ph8pbProfileLogoutTest Product pmwyov8u4azo4ofj22 ($25.5)Test Product pmwyoufygasd7zb8wv ($25.5)Test Product pmwyou963ar72qd93f ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyou3k8ap02my3750 reviews$12Test Product pmwyou4d3apr2f6ier0 reviews$99.991(current)23456ProShop © 2026"
 
 
       88 |     await context.setOffline(true);
@@ -3522,35 +3606,35 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product" classname="e2e/network.spec.ts" time="3.453">
+<testcase name="Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product" classname="e2e/network.spec.ts" time="3.404">
 </testcase>
-<testcase name="Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept" classname="e2e/network.spec.ts" time="1.276">
+<testcase name="Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept" classname="e2e/network.spec.ts" time="1.015">
 </testcase>
-<testcase name="Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits" classname="e2e/network.spec.ts" time="1.071">
+<testcase name="Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits" classname="e2e/network.spec.ts" time="1.584">
 </testcase>
-<testcase name="Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created" classname="e2e/network.spec.ts" time="0.815">
+<testcase name="Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created" classname="e2e/network.spec.ts" time="1.875">
 </testcase>
-<testcase name="Network failures › TC-NET-12 product that no longer exists shows &quot;Product not found&quot;" classname="e2e/network.spec.ts" time="0.492">
+<testcase name="Network failures › TC-NET-12 product that no longer exists shows &quot;Product not found&quot;" classname="e2e/network.spec.ts" time="0.622">
 </testcase>
 </testsuite>
-<testsuite name="e2e/session.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="11" failures="1" skipped="0" time="14.636" errors="0">
-<testcase name="Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out" classname="e2e/session.spec.ts" time="1.009">
+<testsuite name="e2e/session.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="11" failures="1" skipped="0" time="13.001" errors="0">
+<testcase name="Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out" classname="e2e/session.spec.ts" time="0.882">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data" classname="e2e/session.spec.ts" time="1.464">
+<testcase name="Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data" classname="e2e/session.spec.ts" time="1.368">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected" classname="e2e/session.spec.ts" time="1.425">
+<testcase name="Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected" classname="e2e/session.spec.ts" time="1.217">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example &quot;abc123&quot;) is rejected" classname="e2e/session.spec.ts" time="0.981">
+<testcase name="Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example &quot;abc123&quot;) is rejected" classname="e2e/session.spec.ts" time="0.655">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-05 unsigned &quot;alg: none&quot; token is rejected" classname="e2e/session.spec.ts" time="0.704">
+<testcase name="Session data manipulation › TC-SES-05 unsigned &quot;alg: none&quot; token is rejected" classname="e2e/session.spec.ts" time="0.598">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again" classname="e2e/session.spec.ts" time="1.283">
+<testcase name="Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again" classname="e2e/session.spec.ts" time="1.215">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in" classname="e2e/session.spec.ts" time="1.486">
+<testcase name="Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in" classname="e2e/session.spec.ts" time="1.092">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price" classname="e2e/session.spec.ts" time="1.602">
+<testcase name="Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price" classname="e2e/session.spec.ts" time="1.258">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server" classname="e2e/session.spec.ts" time="1.339">
+<testcase name="Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server" classname="e2e/session.spec.ts" time="1.256">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-webkit/test-failed-1.png]]
@@ -3595,19 +3679,19 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser" classname="e2e/session.spec.ts" time="1.717">
+<testcase name="Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser" classname="e2e/session.spec.ts" time="1.707">
 </testcase>
-<testcase name="Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user" classname="e2e/session.spec.ts" time="1.626">
+<testcase name="Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user" classname="e2e/session.spec.ts" time="1.753">
 </testcase>
 </testsuite>
-<testsuite name="e2e/unauthorized.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="5" failures="1" skipped="0" time="14.919" errors="0">
-<testcase name="Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page" classname="e2e/unauthorized.spec.ts" time="0.769">
+<testsuite name="e2e/unauthorized.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="5" failures="1" skipped="0" time="14.313" errors="0">
+<testcase name="Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page" classname="e2e/unauthorized.spec.ts" time="0.746">
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page" classname="e2e/unauthorized.spec.ts" time="1.306">
+<testcase name="Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page" classname="e2e/unauthorized.spec.ts" time="1.01">
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu" classname="e2e/unauthorized.spec.ts" time="1.999">
+<testcase name="Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu" classname="e2e/unauthorized.spec.ts" time="1.942">
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-04 customer cannot open another customer&apos;s order page" classname="e2e/unauthorized.spec.ts" time="9.505">
+<testcase name="Unauthorized access (UI) › TC-UA-04 customer cannot open another customer&apos;s order page" classname="e2e/unauthorized.spec.ts" time="9.365">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-webkit/test-failed-1.png]]
@@ -3622,14 +3706,14 @@
 
     Error: expect(locator).toHaveCount(expected) failed
 
-    Locator:  getByText('umwyos2nsaed7jsgvn@e2e.test')
+    Locator:  getByText('umwyovtw3b5q5m72zd@e2e.test')
     Expected: 0
     Received: 1
     Timeout:  8000ms
 
     Call log:
-      - Expect "toHaveCount" getByText('umwyos2nsaed7jsgvn@e2e.test') with timeout 8000ms
-      - waiting for getByText('umwyos2nsaed7jsgvn@e2e.test')
+      - Expect "toHaveCount" getByText('umwyovtw3b5q5m72zd@e2e.test') with timeout 8000ms
+      - waiting for getByText('umwyovtw3b5q5m72zd@e2e.test')
         20 × locator resolved to 1 element
            - unexpected value "1"
 
@@ -3659,15 +3743,15 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile" classname="e2e/unauthorized.spec.ts" time="1.34">
+<testcase name="Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile" classname="e2e/unauthorized.spec.ts" time="1.25">
 </testcase>
 </testsuite>
-<testsuite name="e2e/validation.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="webkit" tests="11" failures="6" skipped="0" time="27.341" errors="0">
-<testcase name="Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.987">
+<testsuite name="e2e/validation.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="webkit" tests="11" failures="6" skipped="0" time="33.254" errors="0">
+<testcase name="Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.776">
 </testcase>
-<testcase name="Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.904">
+<testcase name="Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent" classname="e2e/validation.spec.ts" time="0.654">
 </testcase>
-<testcase name="Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error" classname="e2e/validation.spec.ts" time="0.473">
+<testcase name="Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error" classname="e2e/validation.spec.ts" time="0.466">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-bf4e7--message-not-a-server-error-webkit/test-failed-1.png]]
@@ -3712,9 +3796,9 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-04 shipping form requires every field" classname="e2e/validation.spec.ts" time="1.458">
+<testcase name="Form validation › TC-VAL-04 shipping form requires every field" classname="e2e/validation.spec.ts" time="0.898">
 </testcase>
-<testcase name="Form validation › TC-VAL-05 shipping address made only of spaces is rejected" classname="e2e/validation.spec.ts" time="9.723">
+<testcase name="Form validation › TC-VAL-05 shipping address made only of spaces is rejected" classname="e2e/validation.spec.ts" time="10.311">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-webkit/test-failed-1.png]]
@@ -3764,11 +3848,11 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-06 review form requires a rating and a comment" classname="e2e/validation.spec.ts" time="1.317">
+<testcase name="Form validation › TC-VAL-06 review form requires a rating and a comment" classname="e2e/validation.spec.ts" time="1.155">
 </testcase>
-<testcase name="Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise" classname="e2e/validation.spec.ts" time="0.763">
+<testcase name="Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise" classname="e2e/validation.spec.ts" time="1.614">
 </testcase>
-<testcase name="Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error" classname="e2e/validation.spec.ts" time="0.954">
+<testcase name="Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error" classname="e2e/validation.spec.ts" time="1.453">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-f092e--message-not-a-server-error-webkit/test-failed-1.png]]
@@ -3811,7 +3895,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock" classname="e2e/validation.spec.ts" time="0.976">
+<testcase name="Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock" classname="e2e/validation.spec.ts" time="6.224">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-webkit/test-failed-1.png]]
@@ -3861,7 +3945,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message" classname="e2e/validation.spec.ts" time="1.008">
+<testcase name="Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message" classname="e2e/validation.spec.ts" time="1.066">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-07d30--a-clear-validation-message-webkit/test-failed-1.png]]
@@ -3904,7 +3988,7 @@
 ]]>
 </failure>
 </testcase>
-<testcase name="Form validation › TC-VAL-11 searching for text with special characters such as &quot;(&quot; works like any other search" classname="e2e/validation.spec.ts" time="8.778">
+<testcase name="Form validation › TC-VAL-11 searching for text with special characters such as &quot;(&quot; works like any other search" classname="e2e/validation.spec.ts" time="8.637">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/validation-Form-validation-d939b-works-like-any-other-search-webkit/test-failed-1.png]]
@@ -3955,8 +4039,8 @@
 </failure>
 </testcase>
 </testsuite>
-<testsuite name="destructive/upload-robustness.spec.ts" timestamp="2026-11-27T07:53:54.221Z" hostname="destructive" tests="1" failures="1" skipped="0" time="1.587" errors="0">
-<testcase name="TC-DES-01 upload request without a file is rejected with 400 and the server keeps running" classname="destructive/upload-robustness.spec.ts" time="1.587">
+<testsuite name="destructive/upload-robustness.spec.ts" timestamp="2026-11-27T07:56:48.210Z" hostname="destructive" tests="1" failures="1" skipped="0" time="1.593" errors="0">
+<testcase name="TC-DES-01 upload request without a file is rejected with 400 and the server keeps running" classname="destructive/upload-robustness.spec.ts" time="1.593">
 <system-out>
 <![CDATA[
 [[ATTACHMENT|../test-results/upload-robustness-TC-DES-0-d68ee-nd-the-server-keeps-running-destructive/error-context.md]]
@@ -3971,8 +4055,8 @@
 
     expect(received).toBe(expected) // Object.is equality
 
-    Expected: 4
-    Received: 5
+    Expected: 5
+    Received: 6
 
       11 |   await new Promise((r) => setTimeout(r, 1500));
       12 |

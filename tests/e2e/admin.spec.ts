@@ -84,6 +84,29 @@ test.describe('Admin management', { tag: '@admin' }, () => {
     expect((await api.ctx.post('/api/users/auth', { data: { email, password: customer.credentials!.password } })).status()).toBe(401);
   });
 
+  test('TC-ADM-06 admin uploads a product image and the shop serves that image', async ({ page, shop, adminApi }) => {
+    const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+    const product = await adminApi.createProduct();
+    await page.goto(`/admin/product/${product._id}/edit`);
+    await expect(shop.admin.productField('Name')).toHaveValue(product.name);
+
+    const [upload] = await Promise.all([
+      page.waitForResponse('**/api/upload'),
+      page.locator('input[type="file"]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PNG_1X1 }),
+    ]);
+    expect(upload.status()).toBe(200);
+    await expect(shop.successToast.filter({ hasText: 'Image uploaded successfully' })).toBeVisible();
+    const imagePath = await page.getByPlaceholder('Enter image url').inputValue();
+    expect(imagePath).toMatch(/^\/uploads\/.+\.png$/);
+    await shop.admin.updateButton.click();
+    await expect(page).toHaveURL(/\/admin\/productlist$/);
+
+    const image = await page.request.get(imagePath);
+    expect(image.status()).toBe(200);
+    expect(image.headers()['content-type']).toBe('image/png');
+    expect((await adminApi.product(product._id)).image).toBe(imagePath);
+  });
+
   test('TC-ADM-05 admin order list shows every customer order with its buyer and total', async ({ page, shop, customer }) => {
     const product = await customer.productByName('Logitech G-Series Gaming Mouse');
     const order = await customer.placeOrderOk([{ product, qty: 1 }]);
