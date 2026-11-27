@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+app/frontend/build/
+
+# Playwright output (the archived runs in reports/baseline and reports/final are kept)
+test-results/
+playwright-report/
+blob-report/
+reports/html/
+reports/results.json
+reports/junit.xml
+reports/server-crashes.log
+reports/newman-results.json
+
+# misc
+.DS_Store
+*.log
+!reports/**/run.log
+*.tmp.mjs
+.env
+
+# course hand-out (not part of the submission repository)
+proj.pdf

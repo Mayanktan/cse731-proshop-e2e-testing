@@ -1,0 +1,27 @@
+{
+  "name": "proshop-e2e-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CSE731 Software Testing project: end-to-end functional testing of the ProShop v2 MERN e-commerce app with Playwright",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "app:start": "node scripts/test-env.mjs",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:chromium": "playwright test --project=api --project=chromium",
+    "test:report": "playwright show-report reports/html",
+    "postman": "newman run postman/ProShop-API-bypass.postman_collection.json -e postman/local.postman_environment.json --reporters cli,json --reporter-json-export reports/newman-results.json",
+    "report:summary": "node scripts/summarize-results.mjs",
+    "report:pdf": "node docs/build-report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb-memory-server": "^11.4.0",
+    "newman": "^6.2.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
