@@ -81,11 +81,14 @@ export async function verifyPayPalPayment(paypalTransactionId) {
       },
     }
   );
+  // An unknown transaction id is a payment that cannot be verified, not a server failure.
+  if (paypalResponse.status === 404) return { verified: false, value: null };
   if (!paypalResponse.ok) throw new Error('Failed to verify payment');
 
   const paypalData = await paypalResponse.json();
+  const unit = paypalData.purchase_units && paypalData.purchase_units[0];
   return {
-    verified: paypalData.status === 'COMPLETED',
-    value: paypalData.purchase_units[0].amount.value,
+    verified: paypalData.status === 'COMPLETED' && Boolean(unit),
+    value: unit ? unit.amount.value : null,
   };
 }

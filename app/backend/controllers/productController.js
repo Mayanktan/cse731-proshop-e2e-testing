@@ -1,17 +1,29 @@
 import asyncHandler from '../middleware/asyncHandler.js';
 import Product from '../models/productModel.js';
+import {
+  escapeRegex,
+  isNonEmptyString,
+  rejectInput,
+  toNumber,
+  toWholeNumber,
+} from '../utils/validation.js';
 
 // @desc    Fetch all products
 // @route   GET /api/products
 // @access  Public
 const getProducts = asyncHandler(async (req, res) => {
-  const pageSize = process.env.PAGINATION_LIMIT;
-  const page = Number(req.query.pageNumber) || 1;
+  const pageSize = Number(process.env.PAGINATION_LIMIT) || 8;
+  // FIX (BUG-14): page numbers below 1 (or not numbers at all) mean the first page.
+  const requestedPage = toWholeNumber(req.query.pageNumber);
+  const page = requestedPage >= 1 ? requestedPage : 1;
 
-  const keyword = req.query.keyword
+  // FIX (BUG-14): the search text is matched literally. It used to be used as a regular
+  // expression, so "(" or "*" crashed the request (and crafted patterns could be very slow).
+  const search = typeof req.query.keyword === 'string' ? req.query.keyword.trim() : '';
+  const keyword = search
     ? {
         name: {
-          $regex: req.query.keyword,
+          $regex: escapeRegex(search),
           $options: 'i',
         },
       }
@@ -67,18 +79,31 @@ const createProduct = asyncHandler(async (req, res) => {
 // @route   PUT /api/products/:id
 // @access  Private/Admin
 const updateProduct = asyncHandler(async (req, res) => {
-  const { name, price, description, image, brand, category, countInStock } =
-    req.body;
+  const { name, description, image, brand, category } = req.body;
+
+  // FIX (BUG-17): validate every field. Negative prices/stock used to be saved and blank or
+  // non-numeric values caused 500 errors with internal Mongoose messages.
+  const price = toNumber(req.body.price);
+  const countInStock = toWholeNumber(req.body.countInStock);
+  if (!isNonEmptyString(name, 200)) rejectInput(res, 'Name is required (up to 200 characters)');
+  if (!(price >= 0 && price <= 1000000)) rejectInput(res, 'Price must be a number of 0 or more');
+  if (!(countInStock >= 0 && countInStock <= 1000000)) {
+    rejectInput(res, 'Count in stock must be a whole number of 0 or more');
+  }
+  if (!isNonEmptyString(image, 500)) rejectInput(res, 'Image is required');
+  if (!isNonEmptyString(brand, 100)) rejectInput(res, 'Brand is required');
+  if (!isNonEmptyString(category, 100)) rejectInput(res, 'Category is required');
+  if (!isNonEmptyString(description, 2000)) rejectInput(res, 'Description is required');
 
   const product = await Product.findById(req.params.id);
 
   if (product) {
-    product.name = name;
-    product.price = price;
-    product.description = description;
-    product.image = image;
-    product.brand = brand;
-    product.category = category;
+    product.name = name.trim();
+    product.price = Math.round(price * 100) / 100;
+    product.description = description.trim();
+    product.image = image.trim();
+    product.brand = brand.trim();
+    product.category = category.trim();
     product.countInStock = countInStock;
 
     const updatedProduct = await product.save();
@@ -108,7 +133,13 @@ const deleteProduct = asyncHandler(async (req, res) => {
 // @route   POST /api/products/:id/reviews
 // @access  Private
 const createProductReview = asyncHandler(async (req, res) => {
-  const { rating, comment } = req.body;
+  const { comment } = req.body;
+
+  // FIX (BUG-06): the UI offers ratings 1-5 only; anything else (0, 6, 100, "abc") used to be
+  // stored and corrupted the product's average rating, or caused a 500 error.
+  const rating = toWholeNumber(req.body.rating);
+  if (!(rating >= 1 && rating <= 5)) rejectInput(res, 'Rating must be a whole number from 1 to 5');
+  if (!isNonEmptyString(comment, 1000)) rejectInput(res, 'Please write a comment (up to 1000 characters)');
 
   const product = await Product.findById(req.params.id);
 
@@ -124,8 +155,8 @@ const createProductReview = asyncHandler(async (req, res) => {
 
     const review = {
       name: req.user.name,
-      rating: Number(rating),
-      comment,
+      rating,
+      comment: comment.trim(),
       user: req.user._id,
     };
 
