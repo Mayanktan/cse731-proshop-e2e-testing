@@ -346,7 +346,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
   <li>session tokens keep working after logout;</li>
   <li>the frontend crashes when the network fails during checkout.</li>
 </ul>
-<p>Three more defects came from code review and installation. We fixed all ${BUGS.length} in the application (commits are listed in the repository history) and re-ran the identical suite, which now passes completely.</p>
+<p>One of these (BUG-29) was first spotted in code review, and its test was added and confirmed failing on the original code. Two more defects (BUG-30, BUG-31) came from installation and code review and have no automated test. We fixed all ${BUGS.length} in the application (commits are listed in the repository history) and re-ran the identical suite, which now passes completely.</p>
 
 <h2>2. Application under test</h2>
 <p><b>Choice of application.</b> ProShop v2 is a MERN application (MongoDB, Express, React, Node.js) from an open-source repository, which the brief allows. It meets every requirement of the brief:</p>

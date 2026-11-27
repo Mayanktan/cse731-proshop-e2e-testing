@@ -19,7 +19,7 @@ This repository holds:
 | Original ProShop (`reports/baseline`) | 219 | 130 | 89 | 59.4 % |
 | After fixes (`reports/final`) | 219 | 219 | 0 | 100 % |
 
-There are 31 defects, all fixed: 1 critical, 6 high, 16 medium and 8 low. 28 of them are detected by automated tests that fail on the original code and pass on the fixed code.
+There are 31 defects, all fixed: 1 critical, 6 high, 16 medium and 8 low. 29 of them are detected by automated tests that fail on the original code and pass on the fixed code. The other two came from installation and code review: the lockfile and a latent hook bug.
 
 ## Requirements
 
