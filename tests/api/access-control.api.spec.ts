@@ -43,8 +43,8 @@ test.describe('Access control (API)', { tag: '@security' }, () => {
     expect(res.status()).toBe(403);
   });
 
-  test('TC-AC-04 a customer cannot read another customer\'s order (IDOR)', async ({ customer, newApi }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-AC-04 a customer cannot read another customer\'s order (IDOR)', async ({ customer, newApi, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const other = await newApi();
     await other.register();
@@ -53,8 +53,8 @@ test.describe('Access control (API)', { tag: '@security' }, () => {
     expect(await res.text()).not.toContain(customer.credentials!.email);
   });
 
-  test('TC-AC-05 a customer cannot pay for or mark delivered another customer\'s order', async ({ customer, newApi }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-AC-05 a customer cannot pay for or mark delivered another customer\'s order', async ({ customer, newApi, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const other = await newApi();
     await other.register();
@@ -78,8 +78,8 @@ test.describe('Access control (API)', { tag: '@security' }, () => {
     expect([401, 403]).toContain(res.status());
   });
 
-  test('TC-AC-08 order list of a customer contains only their own orders', async ({ customer, newApi }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-AC-08 order list of a customer contains only their own orders', async ({ customer, newApi, stockedProduct }) => {
+    const airpods = stockedProduct;
     await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const other = await newApi();
     await other.register();

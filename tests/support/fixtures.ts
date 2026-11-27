@@ -1,8 +1,8 @@
 // Custom Playwright fixtures shared by all specs.
 import { test as base } from '@playwright/test';
 import type { Page, Request } from '@playwright/test';
-import { ShopApi } from './api';
-import { SEED_USERS } from './data';
+import { Product, ShopApi } from './api';
+import { SEED_PRODUCTS, SEED_USERS } from './data';
 import { Shop } from '../pages/shop';
 
 type Fixtures = {
@@ -12,6 +12,11 @@ type Fixtures = {
   adminApi: ShopApi;
   /** A freshly registered customer, with an API session of their own. */
   customer: ShopApi;
+  /**
+   * A product of this test's own, priced like the seeded AirPods ($89.99) and with plenty of stock.
+   * Tests that place orders use it so they never consume the small stock of the shared seed data.
+   */
+  stockedProduct: Product;
   /** Page objects for the storefront and admin screens of the current page. */
   shop: Shop;
 };
@@ -37,6 +42,10 @@ export const test = base.extend<Fixtures>({
     const api = await newApi();
     await api.register();
     await use(api);
+  },
+
+  stockedProduct: async ({ adminApi }, use) => {
+    await use(await adminApi.createProduct({ price: SEED_PRODUCTS.airpods.price, countInStock: 50 }));
   },
 
   shop: async ({ page }, use) => {

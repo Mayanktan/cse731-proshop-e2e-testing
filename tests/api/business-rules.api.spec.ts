@@ -3,8 +3,11 @@ import { test, expect } from '../support/fixtures';
 import { SEED_PRODUCTS, expectedTotals, newUser } from '../support/data';
 
 test.describe('Business rules (API)', { tag: '@workflow' }, () => {
-  test('TC-BR-01 multi-item order totals follow the pricing rules (items, 15% tax, shipping)', async ({ customer }) => {
-    const [a, m] = await Promise.all([customer.productByName(SEED_PRODUCTS.airpods.name), customer.productByName(SEED_PRODUCTS.mouse.name)]);
+  test('TC-BR-01 multi-item order totals follow the pricing rules (items, 15% tax, shipping)', async ({ customer, adminApi }) => {
+    const [a, m] = await Promise.all([
+      adminApi.createProduct({ price: SEED_PRODUCTS.airpods.price, countInStock: 20 }),
+      adminApi.createProduct({ price: SEED_PRODUCTS.mouse.price, countInStock: 20 }),
+    ]);
     const order = await customer.placeOrderOk([{ product: a, qty: 1 }, { product: m, qty: 3 }]);
     expect(order).toMatchObject(expectedTotals([{ price: a.price, qty: 1 }, { price: m.price, qty: 3 }]));
   });

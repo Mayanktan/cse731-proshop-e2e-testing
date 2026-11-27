@@ -6,16 +6,16 @@ import { SEED_PRODUCTS, SHIPPING, newUser } from '../support/data';
 test.describe('Bypass testing - value level', { tag: '@bypass' }, () => {
   // The quantity <select> only offers 1..countInStock.
   for (const qty of [0, -3, 1.5, 'two'] as const) {
-    test(`TC-BYP-V-01 order quantity ${JSON.stringify(qty)} is rejected`, async ({ customer }) => {
-      const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+    test(`TC-BYP-V-01 order quantity ${JSON.stringify(qty)} is rejected`, async ({ customer, stockedProduct }) => {
+      const airpods = stockedProduct;
       const res = await customer.placeOrder([{ product: airpods, qty: qty as number }]);
       expect(res.status()).toBe(400);
     });
   }
 
-  test('TC-BYP-V-02 order quantity above the stock on hand is rejected', async ({ customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
-    const res = await customer.placeOrder([{ product: airpods, qty: SEED_PRODUCTS.airpods.countInStock + 1 }]);
+  test('TC-BYP-V-02 order quantity above the stock on hand is rejected', async ({ customer, stockedProduct }) => {
+    const airpods = stockedProduct;
+    const res = await customer.placeOrder([{ product: airpods, qty: airpods.countInStock + 1 }]);
     expect(res.status()).toBe(400);
   });
 
@@ -101,8 +101,8 @@ test.describe('Bypass testing - value level', { tag: '@bypass' }, () => {
     }
   });
 
-  test('TC-BYP-V-13 shipping address made of blank strings is rejected', async ({ customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-V-13 shipping address made of blank strings is rejected', async ({ customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const res = await customer.placeOrder([{ product: airpods, qty: 1 }], {
       shippingAddress: { address: '  ', city: ' ', postalCode: ' ', country: ' ' },
     });

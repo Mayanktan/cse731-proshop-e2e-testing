@@ -107,8 +107,8 @@ test.describe('Admin management', { tag: '@admin' }, () => {
     expect((await adminApi.product(product._id)).image).toBe(imagePath);
   });
 
-  test('TC-ADM-05 admin order list shows every customer order with its buyer and total', async ({ page, shop, customer }) => {
-    const product = await customer.productByName('Logitech G-Series Gaming Mouse');
+  test('TC-ADM-05 admin order list shows every customer order with its buyer and total', async ({ page, shop, customer, stockedProduct }) => {
+    const product = stockedProduct;
     const order = await customer.placeOrderOk([{ product, qty: 1 }]);
     await page.goto('/admin/orderlist');
     const row = shop.admin.row(order._id);

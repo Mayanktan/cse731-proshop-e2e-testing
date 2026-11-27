@@ -32,8 +32,8 @@ test.describe('Unauthorized access (UI)', { tag: '@security' }, () => {
     await expect(page.getByText(SEED_USERS.admin.email)).toHaveCount(0);
   });
 
-  test('TC-UA-04 customer cannot open another customer\'s order page', async ({ page, shop, customer, newApi }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-UA-04 customer cannot open another customer\'s order page', async ({ page, shop, customer, newApi, stockedProduct }) => {
+    const airpods = stockedProduct;
     const victimOrder = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
 
     const attacker = await newApi();

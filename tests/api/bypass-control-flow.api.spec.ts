@@ -23,8 +23,8 @@ test.describe('Bypass testing - control-flow level', { tag: '@bypass' }, () => {
     expect((await customer.ctx.get('/api/orders/mine')).status()).toBe(401);
   });
 
-  test('TC-BYP-C-03 an order cannot be marked delivered before it has been paid', async ({ customer, adminApi }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-C-03 an order cannot be marked delivered before it has been paid', async ({ customer, adminApi, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const res = await adminApi.ctx.put(`/api/orders/${order._id}/deliver`);
     expect(res.status()).toBe(400);
@@ -32,22 +32,22 @@ test.describe('Bypass testing - control-flow level', { tag: '@bypass' }, () => {
     expect(after.isDelivered).toBe(false);
   });
 
-  test('TC-BYP-C-04 payment that PayPal reports as not completed does not mark the order paid', async ({ customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-C-04 payment that PayPal reports as not completed does not mark the order paid', async ({ customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     await customer.pay(order._id, order.totalPrice, 'PENDING');
     expect((await (await customer.ctx.get(`/api/orders/${order._id}`)).json()).isPaid).toBe(false);
   });
 
-  test('TC-BYP-C-05 payment for the wrong amount does not mark the order paid', async ({ customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-C-05 payment for the wrong amount does not mark the order paid', async ({ customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     await customer.pay(order._id, '1.00');
     expect((await (await customer.ctx.get(`/api/orders/${order._id}`)).json()).isPaid).toBe(false);
   });
 
-  test('TC-BYP-C-06 one PayPal transaction cannot pay for two orders', async ({ customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-C-06 one PayPal transaction cannot pay for two orders', async ({ customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const first = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const second = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const txn = `COMPLETED_${first.totalPrice}_reuse${Date.now()}`;
@@ -56,8 +56,8 @@ test.describe('Bypass testing - control-flow level', { tag: '@bypass' }, () => {
     expect((await (await customer.ctx.get(`/api/orders/${second._id}`)).json()).isPaid).toBe(false);
   });
 
-  test('TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500', async ({ customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500', async ({ customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const pending = await customer.pay(order._id, order.totalPrice, 'PENDING');
     const wrongAmount = await customer.pay(order._id, '1.00');
@@ -67,8 +67,8 @@ test.describe('Bypass testing - control-flow level', { tag: '@bypass' }, () => {
     expect.soft(wrongAmount.status(), 'wrong amount').toBeLessThan(500);
   });
 
-  test('TC-BYP-C-08 an order that is already paid cannot be paid again', async ({ customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-C-08 an order that is already paid cannot be paid again', async ({ customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const first = await customer.pay(order._id, order.totalPrice);
     expect(first.status()).toBe(200);

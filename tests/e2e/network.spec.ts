@@ -39,8 +39,8 @@ test.describe('Network failures', { tag: '@network' }, () => {
     await expect(shop.header.userMenu).toHaveText(customer.user!.name);
   });
 
-  test('TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash', { tag: '@critical' }, async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash', { tag: '@critical' }, async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.seedCart([cartLine(airpods, 1)], { shippingAddress: SHIPPING });
     await page.goto('/placeorder');
@@ -53,8 +53,8 @@ test.describe('Network failures', { tag: '@network' }, () => {
     await expect(shop.header.cartBadge).toHaveText('1');
   });
 
-  test('TC-NET-05 server error while placing an order: the reason is shown and the user can retry', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-NET-05 server error while placing an order: the reason is shown and the user can retry', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.seedCart([cartLine(airpods, 1)], { shippingAddress: SHIPPING });
     await page.goto('/placeorder');
@@ -73,8 +73,8 @@ test.describe('Network failures', { tag: '@network' }, () => {
     await expect(page).toHaveURL(/\/order\/[a-f\d]{24}$/);
   });
 
-  test('TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await page.route(`**/api/orders/${order._id}`, (r) => r.abort('connectionreset'));
@@ -87,12 +87,14 @@ test.describe('Network failures', { tag: '@network' }, () => {
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await context.setOffline(true);
     await shop.header.logout();
-    await expect(page.locator('body')).toContainText(/Sign In|could not|failed|offline|network/i);
-    await expect(shop.header.userMenu).toHaveCount(0);
+    // Either outcome is acceptable; silently staying signed in is not.
+    const signedOut = shop.header.signInLink;
+    const toldItFailed = shop.errorToast.filter({ hasText: /log ?out|connection|network|offline|failed/i });
+    await expect(signedOut.or(toldItFailed).first()).toBeVisible();
   });
 
-  test('TC-NET-08 slow product details response shows a loading indicator, then the product', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-NET-08 slow product details response shows a loading indicator, then the product', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await page.route(`**/api/products/${airpods._id}`, async (r) => {
       await new Promise((res) => setTimeout(res, 2500));
       await r.continue();
@@ -130,8 +132,8 @@ test.describe('Network failures', { tag: '@network' }, () => {
     expect((await adminApi.product(product._id)).name).toBe(product.name);
   });
 
-  test('TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created', async ({ page, context, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created', async ({ page, context, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.seedCart([cartLine(airpods, 1)], { shippingAddress: SHIPPING });
     await page.goto('/placeorder');

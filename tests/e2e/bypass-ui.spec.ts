@@ -22,8 +22,8 @@ test.describe('Bypass testing via the UI', { tag: '@bypass' }, () => {
     expect((await adminApi.product(product._id)).rating).toBeLessThanOrEqual(5);
   });
 
-  test('TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock', async ({ page, shop, customer }) => {
-    const mouse = await customer.productByName(SEED_PRODUCTS.mouse.name);
+  test('TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock', async ({ page, shop, customer, adminApi }) => {
+    const mouse = await adminApi.createProduct({ countInStock: 7 });
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.product.goto(mouse._id);
     await shop.product.qty.evaluate((select: HTMLSelectElement) => select.add(new Option('40', '40')));
@@ -73,8 +73,8 @@ test.describe('Bypass testing via the UI', { tag: '@bypass' }, () => {
     await expect(shop.checkout.placeOrderButton).toBeDisabled();
   });
 
-  test('TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.seedCart([cartLine(airpods, 1)], { shippingAddress: SHIPPING });
     await page.goto('/placeorder');

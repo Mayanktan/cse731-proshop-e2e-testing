@@ -49,8 +49,8 @@ test.describe('Shopping and checkout workflow', { tag: '@workflow' }, () => {
     expect(order.orderItems).toEqual([expect.objectContaining({ name: airpods.name, qty: 2, price: airpods.price })]);
   });
 
-  test('TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await shop.product.goto(airpods._id);
     await shop.product.add(1);
     await shop.cart.checkout.click();
@@ -116,8 +116,8 @@ test.describe('Shopping and checkout workflow', { tag: '@workflow' }, () => {
     expect(await adminApi.product(product._id)).toMatchObject({ numReviews: 1, rating: 4 });
   });
 
-  test('TC-WF-07 placed orders are listed in the customer profile and open from there', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-WF-07 placed orders are listed in the customer profile and open from there', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.profile.goto();
@@ -128,8 +128,8 @@ test.describe('Shopping and checkout workflow', { tag: '@workflow' }, () => {
     await expect(shop.order.heading).toHaveText(`Order ${order._id}`);
   });
 
-  test('TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered', { tag: '@critical' }, async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered', { tag: '@critical' }, async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
     const pay = await customer.pay(order._id, order.totalPrice);
     expect(pay.status(), await pay.text()).toBe(200);

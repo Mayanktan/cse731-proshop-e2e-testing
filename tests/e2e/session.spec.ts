@@ -71,8 +71,8 @@ test.describe('Session data manipulation', { tag: '@session' }, () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
-  test('TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.seedCart([{ ...cartLine(airpods, 1), price: 0.01 }], {
       shippingAddress: SHIPPING, itemsPrice: '0.01', shippingPrice: '0.00', taxPrice: '0.00', totalPrice: '0.01',
@@ -88,20 +88,20 @@ test.describe('Session data manipulation', { tag: '@session' }, () => {
     expect(order.orderItems[0].price).toBe(SEED_PRODUCTS.airpods.price);
   });
 
-  test('TC-SES-09 quantity above stock edited into the stored cart is refused by the server', async ({ page, shop, customer }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-SES-09 quantity above the stock edited into the stored cart is refused by the server', async ({ page, shop, customer, stockedProduct }) => {
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
-    await shop.seedCart([cartLine(airpods, 50)], { shippingAddress: SHIPPING });
+    await shop.seedCart([cartLine(airpods, airpods.countInStock + 1)], { shippingAddress: SHIPPING });
     await page.goto('/placeorder');
     const [res] = await Promise.all([
       page.waitForResponse((r) => r.url().endsWith('/api/orders') && r.request().method() === 'POST'),
       shop.checkout.placeOrderButton.click(),
     ]);
-    expect(res.status(), 'order for 50 units when only 10 are in stock').toBe(400);
+    expect(res.status(), `order for ${airpods.countInStock + 1} units when only ${airpods.countInStock} are in stock`).toBe(400);
   });
 
-  test('TC-SES-10 cart and shipping details are not inherited by the next user of the same browser', async ({ page, shop, customer, newApi }) => {
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+  test('TC-SES-10 cart and shipping details are not inherited by the next user of the same browser', async ({ page, shop, customer, newApi, stockedProduct }) => {
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.product.goto(airpods._id);
     await shop.product.add(2);
@@ -117,10 +117,10 @@ test.describe('Session data manipulation', { tag: '@session' }, () => {
     await expect(shop.cart.empty).toBeVisible();
   });
 
-  test('TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user', async ({ page, shop, customer, newApi }) => {
+  test('TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user', async ({ page, shop, customer, newApi, stockedProduct }) => {
     // 1. Record a real user session (user-session based testing).
     const calls = await recordUserSession(page);
-    const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+    const airpods = stockedProduct;
     await signIn(page, customer.credentials!.email, customer.credentials!.password);
     await shop.product.goto(airpods._id);
     await shop.product.add(1);
