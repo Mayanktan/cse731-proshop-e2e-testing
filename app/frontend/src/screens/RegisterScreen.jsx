@@ -55,7 +55,9 @@ const RegisterScreen = () => {
         <Form.Group className='my-2' controlId='name'>
           <Form.Label>Name</Form.Label>
           <Form.Control
-            type='name'
+            type='text'
+            required
+            maxLength={50}
             placeholder='Enter name'
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -66,6 +68,7 @@ const RegisterScreen = () => {
           <Form.Label>Email Address</Form.Label>
           <Form.Control
             type='email'
+            required
             placeholder='Enter email'
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -76,6 +79,8 @@ const RegisterScreen = () => {
           <Form.Label>Password</Form.Label>
           <Form.Control
             type='password'
+            required
+            minLength={6}
             placeholder='Enter password'
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -85,6 +90,7 @@ const RegisterScreen = () => {
           <Form.Label>Confirm Password</Form.Label>
           <Form.Control
             type='password'
+            required
             placeholder='Confirm password'
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}

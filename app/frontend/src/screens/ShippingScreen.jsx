@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import FormContainer from '../components/FormContainer';
 import CheckoutSteps from '../components/CheckoutSteps';
 import { saveShippingAddress } from '../slices/cartSlice';
+import { toast } from 'react-toastify';
 
 const ShippingScreen = () => {
   const cart = useSelector((state) => state.cart);
@@ -22,7 +23,18 @@ const ShippingScreen = () => {
 
   const submitHandler = (e) => {
     e.preventDefault();
-    dispatch(saveShippingAddress({ address, city, postalCode, country }));
+    // FIX (BUG-19): "required" accepts fields made only of spaces; trim and check them.
+    const values = {
+      address: address.trim(),
+      city: city.trim(),
+      postalCode: postalCode.trim(),
+      country: country.trim(),
+    };
+    if (Object.values(values).some((value) => !value)) {
+      toast.error('Please fill in every shipping field');
+      return;
+    }
+    dispatch(saveShippingAddress(values));
     navigate('/payment');
   };
 

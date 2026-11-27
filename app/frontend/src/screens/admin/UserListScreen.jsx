@@ -18,7 +18,7 @@ const UserListScreen = () => {
   const deleteHandler = async (id) => {
     if (window.confirm('Are you sure')) {
       try {
-        await deleteUser(id);
+        await deleteUser(id).unwrap();
         refetch();
       } catch (err) {
         toast.error(err?.data?.message || err.error);

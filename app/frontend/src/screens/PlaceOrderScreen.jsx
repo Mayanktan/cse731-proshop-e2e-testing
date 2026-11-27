@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { Button, Row, Col, ListGroup, Image, Card } from 'react-bootstrap';
@@ -25,7 +25,12 @@ const PlaceOrderScreen = () => {
   }, [cart.paymentMethod, cart.shippingAddress.address, navigate]);
 
   const dispatch = useDispatch();
+  // FIX (BUG-12): ignore further clicks while an order is being submitted (a double click used
+  // to create two orders).
+  const submitting = useRef(false);
   const placeOrderHandler = async () => {
+    if (submitting.current) return;
+    submitting.current = true;
     try {
       const res = await createOrder({
         orderItems: cart.cartItems,
@@ -39,7 +44,10 @@ const PlaceOrderScreen = () => {
       dispatch(clearCartItems());
       navigate(`/order/${res._id}`);
     } catch (err) {
-      toast.error(err);
+      // FIX (BUG-10): the error object itself was passed to toast().
+      toast.error(err?.data?.message || err?.error || 'Could not place the order');
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -130,15 +138,19 @@ const PlaceOrderScreen = () => {
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
+                {/* FIX (BUG-10): network errors have no `data`; reading
+                    error.data.message crashed the whole page. */}
                 {error && (
-                  <Message variant='danger'>{error.data.message}</Message>
+                  <Message variant='danger'>
+                    {error?.data?.message || error.error}
+                  </Message>
                 )}
               </ListGroup.Item>
               <ListGroup.Item>
                 <Button
                   type='button'
                   className='btn-block'
-                  disabled={cart.cartItems === 0}
+                  disabled={cart.cartItems.length === 0 || isLoading}
                   onClick={placeOrderHandler}
                 >
                   Place Order

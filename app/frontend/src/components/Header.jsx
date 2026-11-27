@@ -7,6 +7,7 @@ import { logout } from '../slices/authSlice';
 import SearchBox from './SearchBox';
 import logo from '../assets/logo.png';
 import { resetCart } from '../slices/cartSlice';
+import { toast } from 'react-toastify';
 
 const Header = () => {
   const { cartItems } = useSelector((state) => state.cart);
@@ -26,7 +27,8 @@ const Header = () => {
       dispatch(resetCart());
       navigate('/login');
     } catch (err) {
-      console.error(err);
+      // FIX (BUG-28): the failure used to be silent and the user stayed signed in unawares.
+      toast.error('Could not log out. Check your connection and try again.');
     }
   };
 
