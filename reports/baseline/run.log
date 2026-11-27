@@ -1,0 +1,2971 @@
+
+Running 217 tests using 4 workers
+
+(node:12924) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+MongoDB Connected: 127.0.0.1
+Data Imported!
+  ✓    1 [setup] › tests/global.setup.ts:4:1 › reset database with ProShop seed data (519ms)
+  ✘    3 [api] › tests/api/access-control.api.spec.ts:41:3 › Access control (API) › TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer @security (246ms)
+  ✓    2 [api] › tests/api/access-control.api.spec.ts:8:3 › Access control (API) › TC-AC-01 every protected endpoint answers 401 when there is no session @security (406ms)
+  ✓    4 [api] › tests/api/access-control.api.spec.ts:24:3 › Access control (API) › TC-AC-02 a customer is denied every admin operation and nothing changes @security (421ms)
+  ✘    5 [api] › tests/api/access-control.api.spec.ts:46:3 › Access control (API) › TC-AC-04 a customer cannot read another customer's order (IDOR) @security (416ms)
+  ✘    6 [api] › tests/api/access-control.api.spec.ts:66:3 › Access control (API) › TC-AC-06 image upload requires an admin session (guest) @security (24ms)
+  ✘    7 [api] › tests/api/access-control.api.spec.ts:74:3 › Access control (API) › TC-AC-07 image upload requires an admin session (signed-in customer) @security (104ms)
+  ✓    9 [api] › tests/api/business-rules.api.spec.ts:6:3 › Business rules (API) › TC-BR-01 multi-item order totals follow the pricing rules (items, 15% tax, shipping) @workflow (280ms)
+  ✘    8 [api] › tests/api/access-control.api.spec.ts:56:3 › Access control (API) › TC-AC-05 a customer cannot pay for or mark delivered another customer's order @security (499ms)
+  ✓   10 [api] › tests/api/access-control.api.spec.ts:81:3 › Access control (API) › TC-AC-08 order list of a customer contains only their own orders @security (568ms)
+  ✓   11 [api] › tests/api/business-rules.api.spec.ts:14:5 › Business rules (API) › TC-BR-02 items worth $99.99 pay $10 shipping @workflow (463ms)
+  ✓   12 [api] › tests/api/business-rules.api.spec.ts:14:5 › Business rules (API) › TC-BR-02 items worth $100 pay $10 shipping @workflow (319ms)
+  ✘   13 [api] › tests/api/business-rules.api.spec.ts:22:3 › Business rules (API) › TC-BR-03 placing an order reduces the stock of the products ordered @workflow (568ms)
+  ✓   16 [api] › tests/api/business-rules.api.spec.ts:14:5 › Business rules (API) › TC-BR-02 items worth $100.01 pay $0 shipping @workflow (531ms)
+  ✘   15 [api] › tests/api/business-rules.api.spec.ts:36:3 › Business rules (API) › TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid @workflow (654ms)
+  ✘   14 [api] › tests/api/business-rules.api.spec.ts:28:3 › Business rules (API) › TC-BR-04 the last units can be sold, after which the product is out of stock @workflow (670ms)
+  ✘   17 [api] › tests/api/business-rules.api.spec.ts:57:3 › Business rules (API) › TC-BR-07 an email address cannot be registered twice by changing its letter case @workflow (174ms)
+  ✘   20 [api] › tests/api/bypass-control-flow.api.spec.ts:8:3 › Bypass testing - control-flow level › TC-BYP-C-01 session cookie captured before logout no longer works after logout @bypass (382ms)
+  ✘   21 [api] › tests/api/bypass-control-flow.api.spec.ts:20:3 › Bypass testing - control-flow level › TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error @bypass (285ms)
+  ✓   19 [api] › tests/api/business-rules.api.spec.ts:63:3 › Business rules (API) › TC-BR-08 orders keep their item details after the product is deleted @workflow (534ms)
+  ✓   18 [api] › tests/api/business-rules.api.spec.ts:45:3 › Business rules (API) › TC-BR-06 product rating is the average of its reviews and numReviews counts them @workflow (788ms)
+  ✓   22 [api] › tests/api/bypass-control-flow.api.spec.ts:42:3 › Bypass testing - control-flow level › TC-BYP-C-05 payment for the wrong amount does not mark the order paid @bypass (175ms)
+  ✓   23 [api] › tests/api/bypass-control-flow.api.spec.ts:49:3 › Bypass testing - control-flow level › TC-BYP-C-06 one PayPal transaction cannot pay for two orders @bypass (382ms)
+  ✓   26 [api] › tests/api/bypass-control-flow.api.spec.ts:35:3 › Bypass testing - control-flow level › TC-BYP-C-04 payment that PayPal reports as not completed does not mark the order paid @bypass (193ms)
+  ✘   24 [api] › tests/api/bypass-control-flow.api.spec.ts:59:3 › Bypass testing - control-flow level › TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500 @bypass (378ms)
+  ✘   25 [api] › tests/api/bypass-control-flow.api.spec.ts:26:3 › Bypass testing - control-flow level › TC-BYP-C-03 an order cannot be marked delivered before it has been paid @bypass (276ms)
+  ✓   28 [api] › tests/api/bypass-control-flow.api.spec.ts:81:3 › Bypass testing - control-flow level › TC-BYP-C-09 two simultaneous reviews by the same user store only one review @bypass (228ms)
+  ✘   27 [api] › tests/api/bypass-control-flow.api.spec.ts:70:3 › Bypass testing - control-flow level › TC-BYP-C-08 an order that is already paid cannot be paid again @bypass (252ms)
+  ✓   29 [api] › tests/api/bypass-parameter.api.spec.ts:15:3 › Bypass testing - parameter level › TC-BYP-P-02 order totals sent by the client are ignored @bypass (101ms)
+  ✓   30 [api] › tests/api/bypass-parameter.api.spec.ts:27:3 › Bypass testing - parameter level › TC-BYP-P-04 isAdmin=true added to the registration request is ignored @bypass (84ms)
+  ✓   31 [api] › tests/api/bypass-parameter.api.spec.ts:35:3 › Bypass testing - parameter level › TC-BYP-P-05 isAdmin=true added to a profile update is ignored @bypass (349ms)
+  ✓   33 [api] › tests/api/bypass-parameter.api.spec.ts:8:3 › Bypass testing - parameter level › TC-BYP-P-01 item price sent by the client is ignored; the catalogue price is charged @bypass (452ms)
+  ✘   34 [api] › tests/api/bypass-parameter.api.spec.ts:21:3 › Bypass testing - parameter level › TC-BYP-P-03 item name and image sent by the client are ignored; catalogue values are stored @bypass (303ms)
+  ✓   35 [api] › tests/api/bypass-parameter.api.spec.ts:41:3 › Bypass testing - parameter level › TC-BYP-P-06 a "user" field in the order body cannot place an order on someone else's account @bypass (359ms)
+  ✘   32 [api] › tests/api/bypass-control-flow.api.spec.ts:88:3 › Bypass testing - control-flow level › TC-BYP-C-10 a product deleted by the admin can no longer be reviewed or ordered @bypass (708ms)
+  ✓   36 [api] › tests/api/bypass-parameter.api.spec.ts:50:3 › Bypass testing - parameter level › TC-BYP-P-07 review body cannot choose the reviewer name or user @bypass (298ms)
+  ✘   37 [api] › tests/api/bypass-parameter.api.spec.ts:65:3 › Bypass testing - parameter level › TC-BYP-P-09 order without the orderItems parameter gets 400 @bypass (93ms)
+  ✘   38 [api] › tests/api/bypass-parameter.api.spec.ts:77:3 › Bypass testing - parameter level › TC-BYP-P-11 payment method the UI does not offer is rejected @bypass (119ms)
+  ✘   39 [api] › tests/api/bypass-parameter.api.spec.ts:59:3 › Bypass testing - parameter level › TC-BYP-P-08 product that does not exist in the order gets 400/404, not a server error @bypass (161ms)
+  ✘   40 [api] › tests/api/bypass-parameter.api.spec.ts:70:3 › Bypass testing - parameter level › TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message @bypass (149ms)
+  ✘   41 [api] › tests/api/bypass-parameter.api.spec.ts:83:3 › Bypass testing - parameter level › TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error @bypass (133ms)
+  ✘   42 [api] › tests/api/bypass-parameter.api.spec.ts:88:3 › Bypass testing - parameter level › TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin @bypass (385ms)
+  ✓   43 [api] › tests/api/bypass-parameter.api.spec.ts:96:3 › Bypass testing - parameter level › TC-BYP-P-14 admin product update cannot overwrite rating or review counts @bypass (170ms)
+  ✓   44 [api] › tests/api/bypass-parameter.api.spec.ts:102:3 › Bypass testing - parameter level › TC-BYP-P-15 seeded admin cannot be deleted through the API @bypass (313ms)
+  ✘   45 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 1.5 is rejected @bypass (292ms)
+  ✘   46 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 0 is rejected @bypass (260ms)
+  ✘   47 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity "two" is rejected @bypass (131ms)
+  ✘   48 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity -3 is rejected @bypass (151ms)
+  ✘   50 [api] › tests/api/bypass-value.api.spec.ts:16:3 › Bypass testing - value level › TC-BYP-V-02 order quantity above the stock on hand is rejected @bypass (389ms)
+  ✘   49 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 0 is rejected and the product rating stays within 0-5 @bypass (472ms)
+  ✘   52 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 100 is rejected and the product rating stays within 0-5 @bypass (367ms)
+  ✘   51 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 6 is rejected and the product rating stays within 0-5 @bypass (474ms)
+  ✘   56 [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "plainaddress" is rejected @bypass (300ms)
+  ✘   53 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating -2 is rejected and the product rating stays within 0-5 @bypass (576ms)
+  ✘   54 [api] › tests/api/bypass-value.api.spec.ts:34:3 › Bypass testing - value level › TC-BYP-V-04 non-numeric review rating gets 400, not a server error @bypass (475ms)
+  ✘   55 [api] › tests/api/bypass-value.api.spec.ts:40:3 › Bypass testing - value level › TC-BYP-V-05 review without a comment gets 400, not a server error @bypass (407ms)
+  ✘   57 [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "a@b" is rejected @bypass (124ms)
+  ✘   58 [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "@missing-local.com" is rejected @bypass (127ms)
+  ✘   59 [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "spaces in@mail.com" is rejected @bypass (186ms)
+  ✘   60 [api] › tests/api/bypass-value.api.spec.ts:54:3 › Bypass testing - value level › TC-BYP-V-07 registration with missing name or password gets 400 with a readable message @bypass (165ms)
+  ✘   64 [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "[a-" is handled safely @bypass (61ms)
+  ✘   63 [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "(" is handled safely @bypass (69ms)
+  ✘   61 [api] › tests/api/bypass-value.api.spec.ts:65:3 › Bypass testing - value level › TC-BYP-V-08 admin product update with negative price or stock is rejected @bypass (239ms)
+  ✘   62 [api] › tests/api/bypass-value.api.spec.ts:72:3 › Bypass testing - value level › TC-BYP-V-09 admin product update with a non-numeric price gets 400, not a server error @bypass (154ms)
+  ✘   65 [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "\" is handled safely @bypass (48ms)
+  ✘   66 [api] › tests/api/bypass-value.api.spec.ts:86:3 › Bypass testing - value level › TC-BYP-V-11 negative page number is handled without a server error @bypass (119ms)
+  ✘   67 [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "*" is handled safely @bypass (118ms)
+  ✘   68 [api] › tests/api/bypass-value.api.spec.ts:92:3 › Bypass testing - value level › TC-BYP-V-12 operator objects in login fields ({"$gt": ""}) are rejected cleanly (NoSQL injection) @bypass (140ms)
+  ✘   69 [api] › tests/api/bypass-value.api.spec.ts:104:3 › Bypass testing - value level › TC-BYP-V-13 shipping address made of blank strings is rejected @bypass (207ms)
+  ✓   70 [api] › tests/api/bypass-value.api.spec.ts:112:3 › Bypass testing - value level › TC-BYP-V-14 valid boundary values are accepted (quantity = stock, rating 1 and 5) @bypass (318ms)
+  ✓   72 [chromium] › tests/e2e/admin.spec.ts:45:3 › Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue @admin (1.3s)
+  ✓   74 [chromium] › tests/e2e/admin.spec.ts:74:3 › Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action @admin (1.1s)
+  ✓   71 [chromium] › tests/e2e/admin.spec.ts:10:3 › Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details @admin (1.9s)
+  ✓   75 [chromium] › tests/e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total @admin (701ms)
+  ✓   73 [chromium] › tests/e2e/admin.spec.ts:55:3 › Admin management › TC-ADM-03 admin renames a customer and grants admin rights @admin (1.6s)
+  ✓   76 [chromium] › tests/e2e/auth.spec.ts:6:3 › Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database @auth (747ms)
+  ✓   78 [chromium] › tests/e2e/auth.spec.ts:36:3 › Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again @auth (950ms)
+  ✓   80 [chromium] › tests/e2e/auth.spec.ts:58:3 › Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration) @auth (352ms)
+  ✓   79 [chromium] › tests/e2e/auth.spec.ts:50:3 › Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message @auth (858ms)
+  ✓   77 [chromium] › tests/e2e/auth.spec.ts:22:3 › Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict @auth (1.1s)
+  ✓   82 [chromium] › tests/e2e/auth.spec.ts:71:3 › Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent @auth (525ms)
+  ✓   83 [chromium] › tests/e2e/auth.spec.ts:79:3 › Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point) @auth (762ms)
+  ✓   81 [chromium] › tests/e2e/auth.spec.ts:64:3 › Registration and authentication › TC-AUTH-06 registering an email that already exists is refused @auth (814ms)
+  ✓   84 [chromium] › tests/e2e/auth.spec.ts:86:3 › Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted @auth (1.2s)
+  ✓   86 [chromium] › tests/e2e/auth.spec.ts:116:3 › Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab @auth (876ms)
+  ✓   85 [chromium] › tests/e2e/auth.spec.ts:102:3 › Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works @auth (1.4s)
+  ✘   90 [chromium] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass (660ms)
+  ✘   89 [chromium] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass (992ms)
+  ✘   88 [chromium] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass (1.5s)
+  ✓   91 [chromium] › tests/e2e/bypass-ui.spec.ts:60:3 › Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step @bypass (815ms)
+  ✘   94 [chromium] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass (396ms)
+  ✓   95 [chromium] › tests/e2e/checkout.spec.ts:6:3 › Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly @workflow @critical (732ms)
+  ✓   96 [chromium] › tests/e2e/checkout.spec.ts:52:3 › Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in @workflow (333ms)
+  ✓   97 [chromium] › tests/e2e/checkout.spec.ts:64:3 › Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads @workflow (473ms)
+  ✓   98 [chromium] › tests/e2e/checkout.spec.ts:89:3 › Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart @workflow (231ms)
+  ✓   99 [chromium] › tests/e2e/checkout.spec.ts:97:3 › Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand @workflow (224ms)
+  ✘   93 [chromium] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass (4.1s)
+  ✓  100 [chromium] › tests/e2e/checkout.spec.ts:103:3 › Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused @workflow (994ms)
+  ✓  101 [chromium] › tests/e2e/checkout.spec.ts:119:3 › Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there @workflow (567ms)
+  ✓  102 [chromium] › tests/e2e/checkout.spec.ts:131:3 › Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered @workflow @critical (712ms)
+  ✓  103 [chromium] › tests/e2e/checkout.spec.ts:152:3 › Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms @workflow (462ms)
+  ✓  105 [chromium] › tests/e2e/network.spec.ts:10:3 › Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable @network (151ms)
+  ✘   87 [chromium] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth (8.7s)
+  ✓  106 [chromium] › tests/e2e/network.spec.ts:19:3 › Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page @network (152ms)
+  ✓  108 [chromium] › tests/e2e/network.spec.ts:27:3 › Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online @network (620ms)
+  ✓  109 [chromium] › tests/e2e/network.spec.ts:56:3 › Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry @network (541ms)
+  ✘   92 [chromium] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass (8.8s)
+  ✘  104 [chromium] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow (8.5s)
+  ✘  107 [chromium] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical (8.4s)
+  ✓  113 [chromium] › tests/e2e/network.spec.ts:106:3 › Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept @network (938ms)
+  ✘  110 [chromium] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network (8.4s)
+  ✓  114 [chromium] › tests/e2e/network.spec.ts:118:3 › Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits @network (520ms)
+  ✓  115 [chromium] › tests/e2e/network.spec.ts:145:3 › Network failures › TC-NET-12 product that no longer exists shows "Product not found" @network (228ms)
+  ✓  117 [chromium] › tests/e2e/session.spec.ts:10:3 › Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out @session (241ms)
+  ✓  112 [chromium] › tests/e2e/network.spec.ts:94:3 › Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product @network (3.1s)
+  ✓  116 [chromium] › tests/e2e/network.spec.ts:133:3 › Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created @network (717ms)
+  ✓  118 [chromium] › tests/e2e/session.spec.ts:22:3 › Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data @session (408ms)
+  ✘  111 [chromium] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network (8.5s)
+  ✓  119 [chromium] › tests/e2e/session.spec.ts:52:3 › Session data manipulation › TC-SES-05 unsigned "alg: none" token is rejected @session (415ms)
+  ✓  121 [chromium] › tests/e2e/session.spec.ts:46:3 › Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example "abc123") is rejected @session (490ms)
+  ✓  120 [chromium] › tests/e2e/session.spec.ts:35:3 › Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected @session (949ms)
+  ✓  122 [chromium] › tests/e2e/session.spec.ts:67:3 › Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in @session (551ms)
+  ✓  123 [chromium] › tests/e2e/session.spec.ts:74:3 › Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price @session (1.1s)
+  ✓  124 [chromium] › tests/e2e/session.spec.ts:58:3 › Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again @session (920ms)
+  ✘  125 [chromium] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server @session (983ms)
+  ✓  128 [chromium] › tests/e2e/unauthorized.spec.ts:9:3 › Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page @security (564ms)
+  ✓  126 [chromium] › tests/e2e/session.spec.ts:103:3 › Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser @session (1.4s)
+  ✓  127 [chromium] › tests/e2e/session.spec.ts:120:3 › Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user @session (1.4s)
+  ✓  129 [chromium] › tests/e2e/unauthorized.spec.ts:23:3 › Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu @security (1.0s)
+  ✓  131 [chromium] › tests/e2e/unauthorized.spec.ts:16:3 › Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page @security (733ms)
+  ✓  133 [chromium] › tests/e2e/validation.spec.ts:8:3 › Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent @validation (312ms)
+  ✓  132 [chromium] › tests/e2e/unauthorized.spec.ts:51:3 › Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile @security (640ms)
+  ✓  134 [chromium] › tests/e2e/validation.spec.ts:17:3 › Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent @validation (330ms)
+  ✘  135 [chromium] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation (272ms)
+  ✓  136 [chromium] › tests/e2e/validation.spec.ts:35:3 › Form validation › TC-VAL-04 shipping form requires every field @validation (543ms)
+  ✓  138 [chromium] › tests/e2e/validation.spec.ts:68:3 › Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise @validation (507ms)
+  ✓  139 [chromium] › tests/e2e/validation.spec.ts:54:3 › Form validation › TC-VAL-06 review form requires a rating and a comment @validation (789ms)
+  ✘  140 [chromium] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation (610ms)
+  ✘  141 [chromium] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation (502ms)
+  ✘  142 [chromium] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation (552ms)
+  ✓  144 [webkit] › tests/e2e/admin.spec.ts:10:3 › Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details @admin (1.6s)
+  ✓  145 [webkit] › tests/e2e/admin.spec.ts:45:3 › Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue @admin (598ms)
+  ✓  146 [webkit] › tests/e2e/admin.spec.ts:55:3 › Admin management › TC-ADM-03 admin renames a customer and grants admin rights @admin (961ms)
+  ✓  147 [webkit] › tests/e2e/admin.spec.ts:74:3 › Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action @admin (623ms)
+  ✘  130 [chromium] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security (8.8s)
+  ✓  148 [webkit] › tests/e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total @admin (600ms)
+  ✓  149 [webkit] › tests/e2e/auth.spec.ts:22:3 › Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict @auth (727ms)
+  ✓  150 [webkit] › tests/e2e/auth.spec.ts:6:3 › Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database @auth (905ms)
+  ✘  137 [chromium] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation (9.0s)
+  ✓  151 [webkit] › tests/e2e/auth.spec.ts:36:3 › Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again @auth (881ms)
+  ✓  152 [webkit] › tests/e2e/auth.spec.ts:50:3 › Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message @auth (616ms)
+  ✓  153 [webkit] › tests/e2e/auth.spec.ts:64:3 › Registration and authentication › TC-AUTH-06 registering an email that already exists is refused @auth (546ms)
+  ✓  155 [webkit] › tests/e2e/auth.spec.ts:71:3 › Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent @auth (500ms)
+  ✓  156 [webkit] › tests/e2e/auth.spec.ts:79:3 › Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point) @auth (666ms)
+  ✓  154 [webkit] › tests/e2e/auth.spec.ts:58:3 › Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration) @auth (788ms)
+  ✘  143 [chromium] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation (8.4s)
+  ✓  157 [webkit] › tests/e2e/auth.spec.ts:86:3 › Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted @auth (1.4s)
+  ✓  158 [webkit] › tests/e2e/auth.spec.ts:102:3 › Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works @auth (1.7s)
+  ✓  159 [webkit] › tests/e2e/auth.spec.ts:116:3 › Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab @auth (1.7s)
+  ✘  160 [webkit] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass (2.2s)
+  ✘  163 [webkit] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass (1.5s)
+  ✘  162 [webkit] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass (1.7s)
+  ✓  165 [webkit] › tests/e2e/bypass-ui.spec.ts:60:3 › Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step @bypass (1.6s)
+  ✘  167 [webkit] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass (599ms)
+  ✓  168 [webkit] › tests/e2e/checkout.spec.ts:6:3 › Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly @workflow @critical (1.1s)
+  ✓  169 [webkit] › tests/e2e/checkout.spec.ts:52:3 › Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in @workflow (607ms)
+  ✘  166 [webkit] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass (5.1s)
+  ✓  170 [webkit] › tests/e2e/checkout.spec.ts:64:3 › Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads @workflow (814ms)
+  ✓  171 [webkit] › tests/e2e/checkout.spec.ts:97:3 › Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand @workflow (457ms)
+  ✘  161 [webkit] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth (9.4s)
+  ✓  172 [webkit] › tests/e2e/checkout.spec.ts:89:3 › Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart @workflow (941ms)
+  ✓  173 [webkit] › tests/e2e/checkout.spec.ts:103:3 › Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused @workflow (1.4s)
+  ✓  174 [webkit] › tests/e2e/checkout.spec.ts:131:3 › Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered @workflow @critical (984ms)
+  ✓  176 [webkit] › tests/e2e/checkout.spec.ts:152:3 › Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms @workflow (629ms)
+  ✓  178 [webkit] › tests/e2e/network.spec.ts:10:3 › Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable @network (452ms)
+  ✓  179 [webkit] › tests/e2e/network.spec.ts:19:3 › Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page @network (494ms)
+  ✓  175 [webkit] › tests/e2e/checkout.spec.ts:119:3 › Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there @workflow (1.1s)
+  ✘  164 [webkit] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass (9.7s)
+  ✓  180 [webkit] › tests/e2e/network.spec.ts:27:3 › Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online @network (935ms)
+  ✓  183 [webkit] › tests/e2e/network.spec.ts:56:3 › Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry @network (954ms)
+  ✘  177 [webkit] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow (9.1s)
+  ✘  181 [webkit] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical (9.0s)
+  ✘  182 [webkit] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network (8.7s)
+  ✓  186 [webkit] › tests/e2e/network.spec.ts:106:3 › Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept @network (1.3s)
+  ✓  187 [webkit] › tests/e2e/network.spec.ts:118:3 › Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits @network (1.1s)
+  ✘  184 [webkit] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network (8.8s)
+  ✓  189 [webkit] › tests/e2e/network.spec.ts:145:3 › Network failures › TC-NET-12 product that no longer exists shows "Product not found" @network (492ms)
+  ✓  188 [webkit] › tests/e2e/network.spec.ts:133:3 › Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created @network (815ms)
+  ✓  185 [webkit] › tests/e2e/network.spec.ts:94:3 › Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product @network (3.5s)
+  ✓  192 [webkit] › tests/e2e/session.spec.ts:46:3 › Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example "abc123") is rejected @session (981ms)
+  ✓  190 [webkit] › tests/e2e/session.spec.ts:22:3 › Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data @session (1.5s)
+  ✓  193 [webkit] › tests/e2e/session.spec.ts:10:3 › Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out @session (1.0s)
+  ✓  191 [webkit] › tests/e2e/session.spec.ts:35:3 › Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected @session (1.4s)
+  ✓  194 [webkit] › tests/e2e/session.spec.ts:52:3 › Session data manipulation › TC-SES-05 unsigned "alg: none" token is rejected @session (704ms)
+  ✓  195 [webkit] › tests/e2e/session.spec.ts:58:3 › Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again @session (1.3s)
+  ✓  196 [webkit] › tests/e2e/session.spec.ts:67:3 › Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in @session (1.5s)
+  ✓  197 [webkit] › tests/e2e/session.spec.ts:74:3 › Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price @session (1.6s)
+  ✘  198 [webkit] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server @session (1.3s)
+  ✓  201 [webkit] › tests/e2e/unauthorized.spec.ts:9:3 › Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page @security (769ms)
+  ✓  199 [webkit] › tests/e2e/session.spec.ts:103:3 › Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser @session (1.7s)
+  ✓  200 [webkit] › tests/e2e/session.spec.ts:120:3 › Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user @session (1.6s)
+  ✓  202 [webkit] › tests/e2e/unauthorized.spec.ts:23:3 › Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu @security (2.0s)
+  ✓  205 [webkit] › tests/e2e/unauthorized.spec.ts:51:3 › Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile @security (1.3s)
+  ✓  203 [webkit] › tests/e2e/unauthorized.spec.ts:16:3 › Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page @security (1.3s)
+  ✘  208 [webkit] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation (473ms)
+  ✓  207 [webkit] › tests/e2e/validation.spec.ts:17:3 › Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent @validation (904ms)
+  ✓  206 [webkit] › tests/e2e/validation.spec.ts:8:3 › Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent @validation (987ms)
+  ✓  210 [webkit] › tests/e2e/validation.spec.ts:54:3 › Form validation › TC-VAL-06 review form requires a rating and a comment @validation (1.3s)
+  ✓  211 [webkit] › tests/e2e/validation.spec.ts:35:3 › Form validation › TC-VAL-04 shipping form requires every field @validation (1.5s)
+  ✓  212 [webkit] › tests/e2e/validation.spec.ts:68:3 › Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise @validation (763ms)
+  ✘  213 [webkit] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation (954ms)
+  ✘  214 [webkit] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation (976ms)
+  ✘  216 [webkit] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation (1.0s)
+  ✘  204 [webkit] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security (9.5s)
+  ✘  209 [webkit] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation (9.7s)
+  ✘  215 [webkit] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation (8.8s)
+  ✘  217 [destructive] › tests/destructive/upload-robustness.spec.ts:6:1 › TC-DES-01 upload request without a file is rejected with 400 and the server keeps running @security (1.6s)
+
+
+  1) [api] › tests/api/access-control.api.spec.ts:41:3 › Access control (API) › TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer @security 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      41 |   test('TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer', async ({ customer }) => {
+      42 |     const res = await customer.ctx.get('/api/users');
+    > 43 |     expect(res.status()).toBe(403);
+         |                          ^
+      44 |   });
+      45 |
+      46 |   test('TC-AC-04 a customer cannot read another customer\'s order (IDOR)', async ({ customer, newApi }) => {
+        at ./tests/api/access-control.api.spec.ts:43:26
+
+    Error Context: test-results/access-control.api-Access--6f930-401-to-a-signed-in-customer-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/access-control.api-Access--6f930-401-to-a-signed-in-customer-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/access-control.api-Access--6f930-401-to-a-signed-in-customer-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [api] › tests/api/access-control.api.spec.ts:46:3 › Access control (API) › TC-AC-04 a customer cannot read another customer's order (IDOR) @security 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [403, 404]
+
+      50 |     await other.register();
+      51 |     const res = await other.ctx.get(`/api/orders/${order._id}`);
+    > 52 |     expect([403, 404]).toContain(res.status());
+         |                        ^
+      53 |     expect(await res.text()).not.toContain(customer.credentials!.email);
+      54 |   });
+      55 |
+        at ./tests/api/access-control.api.spec.ts:52:24
+
+    Error Context: test-results/access-control.api-Access--8ab71-ther-customer-s-order-IDOR--api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/access-control.api-Access--8ab71-ther-customer-s-order-IDOR--api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/access-control.api-Access--8ab71-ther-customer-s-order-IDOR--api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [api] › tests/api/access-control.api.spec.ts:56:3 › Access control (API) › TC-AC-05 a customer cannot pay for or mark delivered another customer's order @security 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [403, 404]
+
+      61 |     expect((await other.ctx.put(`/api/orders/${order._id}/deliver`)).ok()).toBe(false);
+      62 |     const pay = await other.pay(order._id, order.totalPrice);
+    > 63 |     expect([403, 404]).toContain(pay.status());
+         |                        ^
+      64 |   });
+      65 |
+      66 |   test('TC-AC-06 image upload requires an admin session (guest)', async ({ newApi }) => {
+        at ./tests/api/access-control.api.spec.ts:63:24
+
+    Error Context: test-results/access-control.api-Access--f301a-ed-another-customer-s-order-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/access-control.api-Access--f301a-ed-another-customer-s-order-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/access-control.api-Access--f301a-ed-another-customer-s-order-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [api] › tests/api/access-control.api.spec.ts:66:3 › Access control (API) › TC-AC-06 image upload requires an admin session (guest) @security 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      69 |       multipart: { image: { name: 'pixel.png', mimeType: 'image/png', buffer: Buffer.from('89504e470d0a1a0a', 'hex') } },
+      70 |     });
+    > 71 |     expect(res.status()).toBe(401);
+         |                          ^
+      72 |   });
+      73 |
+      74 |   test('TC-AC-07 image upload requires an admin session (signed-in customer)', async ({ customer }) => {
+        at ./tests/api/access-control.api.spec.ts:71:26
+
+    Error Context: test-results/access-control.api-Access--3ed74-res-an-admin-session-guest--api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/access-control.api-Access--3ed74-res-an-admin-session-guest--api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/access-control.api-Access--3ed74-res-an-admin-session-guest--api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [api] › tests/api/access-control.api.spec.ts:74:3 › Access control (API) › TC-AC-07 image upload requires an admin session (signed-in customer) @security 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [401, 403]
+
+      76 |       multipart: { image: { name: 'pixel.png', mimeType: 'image/png', buffer: Buffer.from('89504e470d0a1a0a', 'hex') } },
+      77 |     });
+    > 78 |     expect([401, 403]).toContain(res.status());
+         |                        ^
+      79 |   });
+      80 |
+      81 |   test('TC-AC-08 order list of a customer contains only their own orders', async ({ customer, newApi }) => {
+        at ./tests/api/access-control.api.spec.ts:78:24
+
+    Error Context: test-results/access-control.api-Access--c5f62-session-signed-in-customer--api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/access-control.api-Access--c5f62-session-signed-in-customer--api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/access-control.api-Access--c5f62-session-signed-in-customer--api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [api] › tests/api/business-rules.api.spec.ts:22:3 › Business rules (API) › TC-BR-03 placing an order reduces the stock of the products ordered @workflow 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 5
+
+      23 |     const product = await adminApi.createProduct({ countInStock: 5 });
+      24 |     await customer.placeOrderOk([{ product, qty: 2 }]);
+    > 25 |     expect((await adminApi.product(product._id)).countInStock).toBe(3);
+         |                                                                ^
+      26 |   });
+      27 |
+      28 |   test('TC-BR-04 the last units can be sold, after which the product is out of stock', async ({ customer, adminApi, newApi }) => {
+        at ./tests/api/business-rules.api.spec.ts:25:64
+
+    Error Context: test-results/business-rules.api-Busines-f1438-ock-of-the-products-ordered-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/business-rules.api-Busines-f1438-ock-of-the-products-ordered-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/business-rules.api-Busines-f1438-ock-of-the-products-ordered-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [api] › tests/api/business-rules.api.spec.ts:28:3 › Business rules (API) › TC-BR-04 the last units can be sold, after which the product is out of stock @workflow 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      31 |     const late = await newApi();
+      32 |     await late.register();
+    > 33 |     expect((await late.placeOrder([{ product, qty: 1 }])).status()).toBe(400);
+         |                                                                     ^
+      34 |   });
+      35 |
+      36 |   test('TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid', async ({ customer, adminApi }) => {
+        at ./tests/api/business-rules.api.spec.ts:33:69
+
+    Error Context: test-results/business-rules.api-Busines-aabd5-the-product-is-out-of-stock-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/business-rules.api-Busines-aabd5-the-product-is-out-of-stock-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/business-rules.api-Busines-aabd5-the-product-is-out-of-stock-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [api] › tests/api/business-rules.api.spec.ts:36:3 › Business rules (API) › TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid @workflow 
+
+    Error: {"message":"Incorrect amount paid","stack":null}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      39 |     expect(order.totalPrice).toBe(33);
+      40 |     const res = await customer.pay(order._id, '33.00');
+    > 41 |     expect(res.status(), await res.text()).toBe(200);
+         |                                            ^
+      42 |     expect((await res.json()).isPaid).toBe(true);
+      43 |   });
+      44 |
+        at ./tests/api/business-rules.api.spec.ts:41:44
+
+    Error Context: test-results/business-rules.api-Busines-6145f-mount-e-g-33-00-can-be-paid-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/business-rules.api-Busines-6145f-mount-e-g-33-00-can-be-paid-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/business-rules.api-Busines-6145f-mount-e-g-33-00-can-be-paid-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [api] › tests/api/business-rules.api.spec.ts:57:3 › Business rules (API) › TC-BR-07 an email address cannot be registered twice by changing its letter case @workflow 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      58 |     const api = await newApi();
+      59 |     const res = await api.ctx.post('/api/users', { data: { ...newUser(), email: customer.credentials!.email.toUpperCase() } });
+    > 60 |     expect(res.status()).toBe(400);
+         |                          ^
+      61 |   });
+      62 |
+      63 |   test('TC-BR-08 orders keep their item details after the product is deleted', async ({ customer, adminApi }) => {
+        at ./tests/api/business-rules.api.spec.ts:60:26
+
+    Error Context: test-results/business-rules.api-Busines-5e7eb-by-changing-its-letter-case-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/business-rules.api-Busines-5e7eb-by-changing-its-letter-case-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/business-rules.api-Busines-5e7eb-by-changing-its-letter-case-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [api] › tests/api/bypass-control-flow.api.spec.ts:8:3 › Bypass testing - control-flow level › TC-BYP-C-01 session cookie captured before logout no longer works after logout @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      12 |     try {
+      13 |       const res = await replay.ctx.get('/api/users/profile', { headers: { cookie: `jwt=${cookie}` } });
+    > 14 |       expect(res.status()).toBe(401);
+         |                            ^
+      15 |     } finally {
+      16 |       await replay.dispose();
+      17 |     }
+        at ./tests/api/bypass-control-flow.api.spec.ts:14:28
+
+    Error Context: test-results/bypass-control-flow.api-By-eb9a3-o-longer-works-after-logout-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-control-flow.api-By-eb9a3-o-longer-works-after-logout-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-control-flow.api-By-eb9a3-o-longer-works-after-logout-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [api] › tests/api/bypass-control-flow.api.spec.ts:20:3 › Bypass testing - control-flow level › TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 500
+
+      20 |   test('TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error', async ({ customer, adminApi }) => {
+      21 |     expect((await adminApi.ctx.delete(`/api/users/${customer.user!._id}`)).ok()).toBe(true);
+    > 22 |     expect((await customer.ctx.get('/api/users/profile')).status()).toBe(401);
+         |                                                                     ^
+      23 |     expect((await customer.ctx.get('/api/orders/mine')).status()).toBe(401);
+      24 |   });
+      25 |
+        at ./tests/api/bypass-control-flow.api.spec.ts:22:69
+
+    Error Context: test-results/bypass-control-flow.api-By-f51e0-with-401-not-a-server-error-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-control-flow.api-By-f51e0-with-401-not-a-server-error-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-control-flow.api-By-f51e0-with-401-not-a-server-error-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [api] › tests/api/bypass-control-flow.api.spec.ts:26:3 › Bypass testing - control-flow level › TC-BYP-C-03 an order cannot be marked delivered before it has been paid @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      28 |     const order = await customer.placeOrderOk([{ product: airpods, qty: 1 }]);
+      29 |     const res = await adminApi.ctx.put(`/api/orders/${order._id}/deliver`);
+    > 30 |     expect(res.status()).toBe(400);
+         |                          ^
+      31 |     const after = await (await adminApi.ctx.get(`/api/orders/${order._id}`)).json();
+      32 |     expect(after.isDelivered).toBe(false);
+      33 |   });
+        at ./tests/api/bypass-control-flow.api.spec.ts:30:26
+
+    Error Context: test-results/bypass-control-flow.api-By-0f75e-red-before-it-has-been-paid-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-control-flow.api-By-0f75e-red-before-it-has-been-paid-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-control-flow.api-By-0f75e-red-before-it-has-been-paid-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [api] › tests/api/bypass-control-flow.api.spec.ts:59:3 › Bypass testing - control-flow level › TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500 @bypass 
+
+    Error: unverified payment
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      63 |     const wrongAmount = await customer.pay(order._id, '1.00');
+      64 |     expect.soft(pending.status(), 'unverified payment').toBeGreaterThanOrEqual(400);
+    > 65 |     expect.soft(pending.status(), 'unverified payment').toBeLessThan(500);
+         |                                                         ^
+      66 |     expect.soft(wrongAmount.status(), 'wrong amount').toBeGreaterThanOrEqual(400);
+      67 |     expect.soft(wrongAmount.status(), 'wrong amount').toBeLessThan(500);
+      68 |   });
+        at ./tests/api/bypass-control-flow.api.spec.ts:65:57
+
+    Error: wrong amount
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      65 |     expect.soft(pending.status(), 'unverified payment').toBeLessThan(500);
+      66 |     expect.soft(wrongAmount.status(), 'wrong amount').toBeGreaterThanOrEqual(400);
+    > 67 |     expect.soft(wrongAmount.status(), 'wrong amount').toBeLessThan(500);
+         |                                                       ^
+      68 |   });
+      69 |
+      70 |   test('TC-BYP-C-08 an order that is already paid cannot be paid again', async ({ customer }) => {
+        at ./tests/api/bypass-control-flow.api.spec.ts:67:55
+
+    Error Context: test-results/bypass-control-flow.api-By-ec9be-h-4xx-client-errors-not-500-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-control-flow.api-By-ec9be-h-4xx-client-errors-not-500-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-control-flow.api-By-ec9be-h-4xx-client-errors-not-500-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [api] › tests/api/bypass-control-flow.api.spec.ts:70:3 › Bypass testing - control-flow level › TC-BYP-C-08 an order that is already paid cannot be paid again @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      75 |     const paidAt = (await first.json()).paidAt;
+      76 |     const again = await customer.pay(order._id, order.totalPrice);
+    > 77 |     expect(again.status()).toBe(400);
+         |                            ^
+      78 |     expect((await (await customer.ctx.get(`/api/orders/${order._id}`)).json()).paidAt).toBe(paidAt);
+      79 |   });
+      80 |
+        at ./tests/api/bypass-control-flow.api.spec.ts:77:28
+
+    Error Context: test-results/bypass-control-flow.api-By-7cdc0-y-paid-cannot-be-paid-again-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-control-flow.api-By-7cdc0-y-paid-cannot-be-paid-again-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-control-flow.api-By-7cdc0-y-paid-cannot-be-paid-again-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [api] › tests/api/bypass-control-flow.api.spec.ts:88:3 › Bypass testing - control-flow level › TC-BYP-C-10 a product deleted by the admin can no longer be reviewed or ordered @bypass 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      91 |     expect((await customer.ctx.post(`/api/products/${product._id}/reviews`, { data: { rating: 4, comment: 'gone' } })).status()).toBe(404);
+      92 |     expect((await customer.placeOrder([{ product, qty: 1 }])).status()).toBeGreaterThanOrEqual(400);
+    > 93 |     expect((await customer.placeOrder([{ product, qty: 1 }])).status()).toBeLessThan(500);
+         |                                                                         ^
+      94 |   });
+      95 | });
+      96 |
+        at ./tests/api/bypass-control-flow.api.spec.ts:93:73
+
+    Error Context: test-results/bypass-control-flow.api-By-4c1ec-nger-be-reviewed-or-ordered-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-control-flow.api-By-4c1ec-nger-be-reviewed-or-ordered-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-control-flow.api-By-4c1ec-nger-be-reviewed-or-ordered-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [api] › tests/api/bypass-parameter.api.spec.ts:21:3 › Bypass testing - parameter level › TC-BYP-P-03 item name and image sent by the client are ignored; catalogue values are stored @bypass 
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "image": "/images/airpods.jpg",
+    -   "name": "Airpods Wireless Bluetooth Headphones",
+    +   "image": "/images/evil.jpg",
+    +   "name": "FREE GIFT - do not charge",
+      }
+
+      22 |     const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      23 |     const order = await customer.placeOrderOk([{ product: airpods, qty: 1, overrides: { name: 'FREE GIFT - do not charge', image: '/images/evil.jpg' } }]);
+    > 24 |     expect(order.orderItems[0]).toMatchObject({ name: airpods.name, image: airpods.image });
+         |                                 ^
+      25 |   });
+      26 |
+      27 |   test('TC-BYP-P-04 isAdmin=true added to the registration request is ignored', async ({ newApi }) => {
+        at ./tests/api/bypass-parameter.api.spec.ts:24:33
+
+    Error Context: test-results/bypass-parameter.api-Bypas-4c97f-catalogue-values-are-stored-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-parameter.api-Bypas-4c97f-catalogue-values-are-stored-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-parameter.api-Bypas-4c97f-catalogue-values-are-stored-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [api] › tests/api/bypass-parameter.api.spec.ts:59:3 › Bypass testing - parameter level › TC-BYP-P-08 product that does not exist in the order gets 400/404, not a server error @bypass 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 500
+    Received array: [400, 404]
+
+      60 |     const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      61 |     const res = await customer.placeOrder([{ product: { ...airpods, _id: '64b000000000000000000000' }, qty: 1 }]);
+    > 62 |     expect([400, 404]).toContain(res.status());
+         |                        ^
+      63 |   });
+      64 |
+      65 |   test('TC-BYP-P-09 order without the orderItems parameter gets 400', async ({ customer }) => {
+        at ./tests/api/bypass-parameter.api.spec.ts:62:24
+
+    Error Context: test-results/bypass-parameter.api-Bypas-bea77--400-404-not-a-server-error-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-parameter.api-Bypas-bea77--400-404-not-a-server-error-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-parameter.api-Bypas-bea77--400-404-not-a-server-error-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [api] › tests/api/bypass-parameter.api.spec.ts:65:3 › Bypass testing - parameter level › TC-BYP-P-09 order without the orderItems parameter gets 400 @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      65 |   test('TC-BYP-P-09 order without the orderItems parameter gets 400', async ({ customer }) => {
+      66 |     const res = await customer.ctx.post('/api/orders', { data: { shippingAddress: SHIPPING, paymentMethod: 'PayPal' } });
+    > 67 |     expect(res.status()).toBe(400);
+         |                          ^
+      68 |   });
+      69 |
+      70 |   test('TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message', async ({ customer }) => {
+        at ./tests/api/bypass-parameter.api.spec.ts:67:26
+
+    Error Context: test-results/bypass-parameter.api-Bypas-0b917-derItems-parameter-gets-400-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-parameter.api-Bypas-0b917-derItems-parameter-gets-400-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-parameter.api-Bypas-0b917-derItems-parameter-gets-400-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [api] › tests/api/bypass-parameter.api.spec.ts:70:3 › Bypass testing - parameter level › TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      71 |     const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      72 |     const res = await customer.ctx.post('/api/orders', { data: { orderItems: [cartLine(airpods, 1)], paymentMethod: 'PayPal' } });
+    > 73 |     expect(res.status()).toBe(400);
+         |                          ^
+      74 |     expect(await res.text()).not.toMatch(/validation failed|Path `/);
+      75 |   });
+      76 |
+        at ./tests/api/bypass-parameter.api.spec.ts:73:26
+
+    Error Context: test-results/bypass-parameter.api-Bypas-d98b2-400-with-a-readable-message-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-parameter.api-Bypas-d98b2-400-with-a-readable-message-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-parameter.api-Bypas-d98b2-400-with-a-readable-message-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [api] › tests/api/bypass-parameter.api.spec.ts:77:3 › Bypass testing - parameter level › TC-BYP-P-11 payment method the UI does not offer is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      78 |     const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      79 |     const res = await customer.placeOrder([{ product: airpods, qty: 1 }], { paymentMethod: 'CashOnDelivery' });
+    > 80 |     expect(res.status()).toBe(400);
+         |                          ^
+      81 |   });
+      82 |
+      83 |   test('TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error', async ({ customer }) => {
+        at ./tests/api/bypass-parameter.api.spec.ts:80:26
+
+    Error Context: test-results/bypass-parameter.api-Bypas-5e8e9--does-not-offer-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-parameter.api-Bypas-5e8e9--does-not-offer-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-parameter.api-Bypas-5e8e9--does-not-offer-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [api] › tests/api/bypass-parameter.api.spec.ts:83:3 › Bypass testing - parameter level › TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error @bypass 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 500
+    Received array: [400, 404]
+
+      83 |   test('TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error', async ({ customer }) => {
+      84 |     const res = await customer.ctx.get('/api/orders/not-an-id');
+    > 85 |     expect([400, 404]).toContain(res.status());
+         |                        ^
+      86 |   });
+      87 |
+      88 |   test('TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin', async ({ adminApi, newApi }) => {
+        at ./tests/api/bypass-parameter.api.spec.ts:85:24
+
+    Error Context: test-results/bypass-parameter.api-Bypas-1f1d8--400-404-not-a-server-error-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-parameter.api-Bypas-1f1d8--400-404-not-a-server-error-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-parameter.api-Bypas-1f1d8--400-404-not-a-server-error-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [api] › tests/api/bypass-parameter.api.spec.ts:88:3 › Bypass testing - parameter level › TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      91 |     expect((await adminApi.ctx.put(`/api/users/${u._id}`, { data: { isAdmin: true } })).ok()).toBe(true);
+      92 |     const res = await adminApi.ctx.put(`/api/users/${u._id}`, { data: { name: 'Renamed Admin' } });
+    > 93 |     expect((await res.json()).isAdmin).toBe(true);
+         |                                        ^
+      94 |   });
+      95 |
+      96 |   test('TC-BYP-P-14 admin product update cannot overwrite rating or review counts', async ({ adminApi }) => {
+        at ./tests/api/bypass-parameter.api.spec.ts:93:40
+
+    Error Context: test-results/bypass-parameter.api-Bypas-7b4ae-ot-silently-demote-an-admin-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-parameter.api-Bypas-7b4ae-ot-silently-demote-an-admin-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-parameter.api-Bypas-7b4ae-ot-silently-demote-an-admin-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 0 is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      10 |       const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      11 |       const res = await customer.placeOrder([{ product: airpods, qty: qty as number }]);
+    > 12 |       expect(res.status()).toBe(400);
+         |                            ^
+      13 |     });
+      14 |   }
+      15 |
+        at ./tests/api/bypass-value.api.spec.ts:12:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-05579-rder-quantity-0-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-05579-rder-quantity-0-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-05579-rder-quantity-0-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity -3 is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      10 |       const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      11 |       const res = await customer.placeOrder([{ product: airpods, qty: qty as number }]);
+    > 12 |       expect(res.status()).toBe(400);
+         |                            ^
+      13 |     });
+      14 |   }
+      15 |
+        at ./tests/api/bypass-value.api.spec.ts:12:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-b5958-der-quantity--3-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-b5958-der-quantity--3-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-b5958-der-quantity--3-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 1.5 is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      10 |       const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      11 |       const res = await customer.placeOrder([{ product: airpods, qty: qty as number }]);
+    > 12 |       expect(res.status()).toBe(400);
+         |                            ^
+      13 |     });
+      14 |   }
+      15 |
+        at ./tests/api/bypass-value.api.spec.ts:12:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-1ee8b-er-quantity-1-5-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-1ee8b-er-quantity-1-5-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-1ee8b-er-quantity-1-5-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity "two" is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      10 |       const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      11 |       const res = await customer.placeOrder([{ product: airpods, qty: qty as number }]);
+    > 12 |       expect(res.status()).toBe(400);
+         |                            ^
+      13 |     });
+      14 |   }
+      15 |
+        at ./tests/api/bypass-value.api.spec.ts:12:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-1fabb-er-quantity-two-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-1fabb-er-quantity-two-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-1fabb-er-quantity-two-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) [api] › tests/api/bypass-value.api.spec.ts:16:3 › Bypass testing - value level › TC-BYP-V-02 order quantity above the stock on hand is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      17 |     const airpods = await customer.productByName(SEED_PRODUCTS.airpods.name);
+      18 |     const res = await customer.placeOrder([{ product: airpods, qty: SEED_PRODUCTS.airpods.countInStock + 1 }]);
+    > 19 |     expect(res.status()).toBe(400);
+         |                          ^
+      20 |   });
+      21 |
+      22 |   // The rating <select> only offers 1..5.
+        at ./tests/api/bypass-value.api.spec.ts:19:26
+
+    Error Context: test-results/bypass-value.api-Bypass-te-c1538-e-stock-on-hand-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-c1538-e-stock-on-hand-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-c1538-e-stock-on-hand-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28) [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 0 is rejected and the product rating stays within 0-5 @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      25 |       const product = await adminApi.createProduct();
+      26 |       const res = await customer.ctx.post(`/api/products/${product._id}/reviews`, { data: { rating, comment: 'bypass' } });
+    > 27 |       expect(res.status()).toBe(400);
+         |                            ^
+      28 |       const after = await adminApi.product(product._id);
+      29 |       expect(after.rating).toBeGreaterThanOrEqual(0);
+      30 |       expect(after.rating).toBeLessThanOrEqual(5);
+        at ./tests/api/bypass-value.api.spec.ts:27:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-83f21-uct-rating-stays-within-0-5-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-83f21-uct-rating-stays-within-0-5-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-83f21-uct-rating-stays-within-0-5-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  29) [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 6 is rejected and the product rating stays within 0-5 @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      25 |       const product = await adminApi.createProduct();
+      26 |       const res = await customer.ctx.post(`/api/products/${product._id}/reviews`, { data: { rating, comment: 'bypass' } });
+    > 27 |       expect(res.status()).toBe(400);
+         |                            ^
+      28 |       const after = await adminApi.product(product._id);
+      29 |       expect(after.rating).toBeGreaterThanOrEqual(0);
+      30 |       expect(after.rating).toBeLessThanOrEqual(5);
+        at ./tests/api/bypass-value.api.spec.ts:27:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-009d2-uct-rating-stays-within-0-5-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-009d2-uct-rating-stays-within-0-5-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-009d2-uct-rating-stays-within-0-5-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  30) [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 100 is rejected and the product rating stays within 0-5 @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      25 |       const product = await adminApi.createProduct();
+      26 |       const res = await customer.ctx.post(`/api/products/${product._id}/reviews`, { data: { rating, comment: 'bypass' } });
+    > 27 |       expect(res.status()).toBe(400);
+         |                            ^
+      28 |       const after = await adminApi.product(product._id);
+      29 |       expect(after.rating).toBeGreaterThanOrEqual(0);
+      30 |       expect(after.rating).toBeLessThanOrEqual(5);
+        at ./tests/api/bypass-value.api.spec.ts:27:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-2b4c1-uct-rating-stays-within-0-5-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-2b4c1-uct-rating-stays-within-0-5-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-2b4c1-uct-rating-stays-within-0-5-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  31) [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating -2 is rejected and the product rating stays within 0-5 @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      25 |       const product = await adminApi.createProduct();
+      26 |       const res = await customer.ctx.post(`/api/products/${product._id}/reviews`, { data: { rating, comment: 'bypass' } });
+    > 27 |       expect(res.status()).toBe(400);
+         |                            ^
+      28 |       const after = await adminApi.product(product._id);
+      29 |       expect(after.rating).toBeGreaterThanOrEqual(0);
+      30 |       expect(after.rating).toBeLessThanOrEqual(5);
+        at ./tests/api/bypass-value.api.spec.ts:27:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-bd27a-uct-rating-stays-within-0-5-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-bd27a-uct-rating-stays-within-0-5-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-bd27a-uct-rating-stays-within-0-5-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  32) [api] › tests/api/bypass-value.api.spec.ts:34:3 › Bypass testing - value level › TC-BYP-V-04 non-numeric review rating gets 400, not a server error @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      35 |     const product = await adminApi.createProduct();
+      36 |     const res = await customer.ctx.post(`/api/products/${product._id}/reviews`, { data: { rating: 'excellent', comment: 'x' } });
+    > 37 |     expect(res.status()).toBe(400);
+         |                          ^
+      38 |   });
+      39 |
+      40 |   test('TC-BYP-V-05 review without a comment gets 400, not a server error', async ({ customer, adminApi }) => {
+        at ./tests/api/bypass-value.api.spec.ts:37:26
+
+    Error Context: test-results/bypass-value.api-Bypass-te-59004-gets-400-not-a-server-error-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-59004-gets-400-not-a-server-error-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-59004-gets-400-not-a-server-error-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  33) [api] › tests/api/bypass-value.api.spec.ts:40:3 › Bypass testing - value level › TC-BYP-V-05 review without a comment gets 400, not a server error @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      41 |     const product = await adminApi.createProduct();
+      42 |     const res = await customer.ctx.post(`/api/products/${product._id}/reviews`, { data: { rating: 4 } });
+    > 43 |     expect(res.status()).toBe(400);
+         |                          ^
+      44 |   });
+      45 |
+      46 |   for (const email of ['plainaddress', 'a@b', '@missing-local.com', 'spaces in@mail.com']) {
+        at ./tests/api/bypass-value.api.spec.ts:43:26
+
+    Error Context: test-results/bypass-value.api-Bypass-te-68e63-gets-400-not-a-server-error-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-68e63-gets-400-not-a-server-error-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-68e63-gets-400-not-a-server-error-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  34) [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "plainaddress" is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      48 |       const api = await newApi();
+      49 |       const res = await api.ctx.post('/api/users', { data: { ...newUser(), email: `${Date.now()}${email}` } });
+    > 50 |       expect(res.status()).toBe(400);
+         |                            ^
+      51 |     });
+      52 |   }
+      53 |
+        at ./tests/api/bypass-value.api.spec.ts:50:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-e4646-il-plainaddress-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-e4646-il-plainaddress-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-e4646-il-plainaddress-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  35) [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "a@b" is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      48 |       const api = await newApi();
+      49 |       const res = await api.ctx.post('/api/users', { data: { ...newUser(), email: `${Date.now()}${email}` } });
+    > 50 |       expect(res.status()).toBe(400);
+         |                            ^
+      51 |     });
+      52 |   }
+      53 |
+        at ./tests/api/bypass-value.api.spec.ts:50:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-15eb6-ormed-email-a-b-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-15eb6-ormed-email-a-b-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-15eb6-ormed-email-a-b-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  36) [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "@missing-local.com" is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      48 |       const api = await newApi();
+      49 |       const res = await api.ctx.post('/api/users', { data: { ...newUser(), email: `${Date.now()}${email}` } });
+    > 50 |       expect(res.status()).toBe(400);
+         |                            ^
+      51 |     });
+      52 |   }
+      53 |
+        at ./tests/api/bypass-value.api.spec.ts:50:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-2dc29-ssing-local-com-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-2dc29-ssing-local-com-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-2dc29-ssing-local-com-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  37) [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "spaces in@mail.com" is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      48 |       const api = await newApi();
+      49 |       const res = await api.ctx.post('/api/users', { data: { ...newUser(), email: `${Date.now()}${email}` } });
+    > 50 |       expect(res.status()).toBe(400);
+         |                            ^
+      51 |     });
+      52 |   }
+      53 |
+        at ./tests/api/bypass-value.api.spec.ts:50:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-f2400-ces-in-mail-com-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-f2400-ces-in-mail-com-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-f2400-ces-in-mail-com-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  38) [api] › tests/api/bypass-value.api.spec.ts:54:3 › Bypass testing - value level › TC-BYP-V-07 registration with missing name or password gets 400 with a readable message @bypass 
+
+    Error: without name
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      58 |       delete data[missing];
+      59 |       const res = await api.ctx.post('/api/users', { data });
+    > 60 |       expect.soft(res.status(), `without ${missing}`).toBe(400);
+         |                                                       ^
+      61 |       expect.soft(await res.text(), `without ${missing}`).not.toMatch(/validation failed|Path `/);
+      62 |     }
+      63 |   });
+        at ./tests/api/bypass-value.api.spec.ts:60:55
+
+    Error: without name
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /validation failed|Path `/
+    Received string:      "{\"message\":\"User validation failed: name: Path `name` is required.\",\"stack\":null}"
+
+      59 |       const res = await api.ctx.post('/api/users', { data });
+      60 |       expect.soft(res.status(), `without ${missing}`).toBe(400);
+    > 61 |       expect.soft(await res.text(), `without ${missing}`).not.toMatch(/validation failed|Path `/);
+         |                                                               ^
+      62 |     }
+      63 |   });
+      64 |
+        at ./tests/api/bypass-value.api.spec.ts:61:63
+
+    Error: without password
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      58 |       delete data[missing];
+      59 |       const res = await api.ctx.post('/api/users', { data });
+    > 60 |       expect.soft(res.status(), `without ${missing}`).toBe(400);
+         |                                                       ^
+      61 |       expect.soft(await res.text(), `without ${missing}`).not.toMatch(/validation failed|Path `/);
+      62 |     }
+      63 |   });
+        at ./tests/api/bypass-value.api.spec.ts:60:55
+
+    Error: without password
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /validation failed|Path `/
+    Received string:      "{\"message\":\"User validation failed: password: Path `password` is required.\",\"stack\":null}"
+
+      59 |       const res = await api.ctx.post('/api/users', { data });
+      60 |       expect.soft(res.status(), `without ${missing}`).toBe(400);
+    > 61 |       expect.soft(await res.text(), `without ${missing}`).not.toMatch(/validation failed|Path `/);
+         |                                                               ^
+      62 |     }
+      63 |   });
+      64 |
+        at ./tests/api/bypass-value.api.spec.ts:61:63
+
+    Error Context: test-results/bypass-value.api-Bypass-te-33ccf-400-with-a-readable-message-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-33ccf-400-with-a-readable-message-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-33ccf-400-with-a-readable-message-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  39) [api] › tests/api/bypass-value.api.spec.ts:65:3 › Bypass testing - value level › TC-BYP-V-08 admin product update with negative price or stock is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      66 |     const product = await adminApi.createProduct({ price: 10, countInStock: 3 });
+      67 |     const res = await adminApi.ctx.put(`/api/products/${product._id}`, { data: { ...product, price: -50, countInStock: -2 } });
+    > 68 |     expect(res.status()).toBe(400);
+         |                          ^
+      69 |     expect(await adminApi.product(product._id)).toMatchObject({ price: 10, countInStock: 3 });
+      70 |   });
+      71 |
+        at ./tests/api/bypass-value.api.spec.ts:68:26
+
+    Error Context: test-results/bypass-value.api-Bypass-te-2f1a0--price-or-stock-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-2f1a0--price-or-stock-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-2f1a0--price-or-stock-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  40) [api] › tests/api/bypass-value.api.spec.ts:72:3 › Bypass testing - value level › TC-BYP-V-09 admin product update with a non-numeric price gets 400, not a server error @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      73 |     const product = await adminApi.createProduct();
+      74 |     const res = await adminApi.ctx.put(`/api/products/${product._id}`, { data: { ...product, price: 'ten dollars' } });
+    > 75 |     expect(res.status()).toBe(400);
+         |                          ^
+      76 |   });
+      77 |
+      78 |   for (const keyword of ['(', '[a-', '*', '\\']) {
+        at ./tests/api/bypass-value.api.spec.ts:75:26
+
+    Error Context: test-results/bypass-value.api-Bypass-te-9a81f-gets-400-not-a-server-error-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-9a81f-gets-400-not-a-server-error-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-9a81f-gets-400-not-a-server-error-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  41) [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "(" is handled safely @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      80 |       const api = await newApi();
+      81 |       const res = await api.ctx.get('/api/products', { params: { keyword } });
+    > 82 |       expect(res.status()).toBe(200);
+         |                            ^
+      83 |     });
+      84 |   }
+      85 |
+        at ./tests/api/bypass-value.api.spec.ts:82:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  42) [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "[a-" is handled safely @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      80 |       const api = await newApi();
+      81 |       const res = await api.ctx.get('/api/products', { params: { keyword } });
+    > 82 |       expect(res.status()).toBe(200);
+         |                            ^
+      83 |     });
+      84 |   }
+      85 |
+        at ./tests/api/bypass-value.api.spec.ts:82:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-c03c6-ch-for-a--is-handled-safely-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-c03c6-ch-for-a--is-handled-safely-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-c03c6-ch-for-a--is-handled-safely-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  43) [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "*" is handled safely @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      80 |       const api = await newApi();
+      81 |       const res = await api.ctx.get('/api/products', { params: { keyword } });
+    > 82 |       expect(res.status()).toBe(200);
+         |                            ^
+      83 |     });
+      84 |   }
+      85 |
+        at ./tests/api/bypass-value.api.spec.ts:82:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  44) [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "\" is handled safely @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      80 |       const api = await newApi();
+      81 |       const res = await api.ctx.get('/api/products', { params: { keyword } });
+    > 82 |       expect(res.status()).toBe(200);
+         |                            ^
+      83 |     });
+      84 |   }
+      85 |
+        at ./tests/api/bypass-value.api.spec.ts:82:28
+
+    Error Context: test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-ac139-earch-for-is-handled-safely-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  45) [api] › tests/api/bypass-value.api.spec.ts:86:3 › Bypass testing - value level › TC-BYP-V-11 negative page number is handled without a server error @bypass 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      87 |     const api = await newApi();
+      88 |     const res = await api.ctx.get('/api/products', { params: { pageNumber: -1 } });
+    > 89 |     expect(res.status()).toBeLessThan(500);
+         |                          ^
+      90 |   });
+      91 |
+      92 |   test('TC-BYP-V-12 operator objects in login fields ({"$gt": ""}) are rejected cleanly (NoSQL injection)', async ({ newApi }) => {
+        at ./tests/api/bypass-value.api.spec.ts:89:26
+
+    Error Context: test-results/bypass-value.api-Bypass-te-92b3a-dled-without-a-server-error-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-92b3a-dled-without-a-server-error-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-92b3a-dled-without-a-server-error-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  46) [api] › tests/api/bypass-value.api.spec.ts:92:3 › Bypass testing - value level › TC-BYP-V-12 operator objects in login fields ({"$gt": ""}) are rejected cleanly (NoSQL injection) @bypass 
+
+    Error: {"email":{"$gt":""},"password":{"$gt":""}}
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 500
+    Received array: [400, 401]
+
+       98 |     ]) {
+       99 |       const res = await api.ctx.post('/api/users/auth', { data });
+    > 100 |       expect.soft([400, 401], JSON.stringify(data)).toContain(res.status());
+          |                                                     ^
+      101 |     }
+      102 |   });
+      103 |
+        at ./tests/api/bypass-value.api.spec.ts:100:53
+
+    Error: {"email":"admin@email.com","password":{"$ne":null}}
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 500
+    Received array: [400, 401]
+
+       98 |     ]) {
+       99 |       const res = await api.ctx.post('/api/users/auth', { data });
+    > 100 |       expect.soft([400, 401], JSON.stringify(data)).toContain(res.status());
+          |                                                     ^
+      101 |     }
+      102 |   });
+      103 |
+        at ./tests/api/bypass-value.api.spec.ts:100:53
+
+    Error Context: test-results/bypass-value.api-Bypass-te-8bd95-ed-cleanly-NoSQL-injection--api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-8bd95-ed-cleanly-NoSQL-injection--api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-8bd95-ed-cleanly-NoSQL-injection--api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  47) [api] › tests/api/bypass-value.api.spec.ts:104:3 › Bypass testing - value level › TC-BYP-V-13 shipping address made of blank strings is rejected @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      107 |       shippingAddress: { address: '  ', city: ' ', postalCode: ' ', country: ' ' },
+      108 |     });
+    > 109 |     expect(res.status()).toBe(400);
+          |                          ^
+      110 |   });
+      111 |
+      112 |   test('TC-BYP-V-14 valid boundary values are accepted (quantity = stock, rating 1 and 5)', async ({ customer, adminApi, newApi }) => {
+        at ./tests/api/bypass-value.api.spec.ts:109:26
+
+    Error Context: test-results/bypass-value.api-Bypass-te-10179-f-blank-strings-is-rejected-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-value.api-Bypass-te-10179-f-blank-strings-is-rejected-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-value.api-Bypass-te-10179-f-blank-strings-is-rejected-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  48) [chromium] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected: "http://localhost:5055/"
+    Received: "http://localhost:5055/login"
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 8000ms
+        20 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5055/login"
+
+
+      133 |     await shop.login.goto();
+      134 |     await shop.login.login(mixedCase.toLowerCase(), u.password);
+    > 135 |     await expect(page).toHaveURL('/');
+          |                        ^
+      136 |     await expect(shop.header.userMenu).toHaveText(u.name);
+      137 |   });
+      138 | });
+        at ./tests/e2e/auth.spec.ts:135:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  49) [chromium] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      19 |       shop.product.review(5, 'Tampered rating'),
+      20 |     ]);
+    > 21 |     expect(res.status()).toBe(400);
+         |                          ^
+      22 |     expect((await adminApi.product(product._id)).rating).toBeLessThanOrEqual(5);
+      23 |   });
+      24 |
+        at ./tests/e2e/bypass-ui.spec.ts:21:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  50) [chromium] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass 
+
+    Error: ordering 40 units when 7 are in stock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      36 |       shop.checkout.placeOrderButton.click(),
+      37 |     ]);
+    > 38 |     expect(res.status(), 'ordering 40 units when 7 are in stock').toBe(400);
+         |                                                                   ^
+      39 |   });
+      40 |
+      41 |   test('TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order', async ({ page, shop, customer }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:38:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  51) [chromium] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass 
+
+    Error: ordering an out-of-stock product
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      55 |       shop.checkout.placeOrderButton.click(),
+      56 |     ]);
+    > 57 |     expect(res.status(), 'ordering an out-of-stock product').toBe(400);
+         |                                                              ^
+      58 |   });
+      59 |
+      60 |   test('TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step', async ({ page, customer }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:57:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  52) [chromium] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Place Order' })
+    Expected: disabled
+    Received: enabled
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Place Order' }) with timeout 8000ms
+      - waiting for getByRole('button', { name: 'Place Order' })
+        20 × locator resolved to <button type="button" class="btn-block btn btn-primary">Place Order</button>
+           - unexpected value "enabled"
+
+
+      71 |     await page.goto('/placeorder');
+      72 |     await expect(page.getByText('Your cart is empty')).toBeVisible();
+    > 73 |     await expect(shop.checkout.placeOrderButton).toBeDisabled();
+         |                                                  ^
+      74 |   });
+      75 |
+      76 |   test('TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order', async ({ page, shop, customer }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:73:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  53) [chromium] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"__v": 0, "_id": "6b0937274de4fec5b80f0e01", "createdAt": "2026-11-27T07:54:15.354Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937274de4fec5b80f0e02", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:15.354Z", "user": "6b0937254de4fec5b80f0db3"}, {"__v": 0, "_id": "6b0937274de4fec5b80f0e04", "createdAt": "2026-11-27T07:54:15.355Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b0937274de4fec5b80f0e05", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:15.355Z", "user": "6b0937254de4fec5b80f0db3"}]
+
+      86 |     await expect(page).toHaveURL(/\/order\/[a-f\d]{24}$/, { timeout: 10_000 });
+      87 |     await page.waitForTimeout(1500); // let any second submission land
+    > 88 |     expect(await (await customer.ctx.get('/api/orders/mine')).json()).toHaveLength(1);
+         |                                                                       ^
+      89 |   });
+      90 |
+      91 |   test('TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email', async ({ page, shop }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:88:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  54) [chromium] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+       96 |       shop.register.register({ name: 'Bypass Tester', email: `no-at-sign-${Date.now()}`, password: 'Passw0rd!' }),
+       97 |     ]);
+    >  98 |     expect(res.status()).toBe(400);
+          |                          ^
+       99 |   });
+      100 | });
+      101 |
+        at ./tests/e2e/bypass-ui.spec.ts:98:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  55) [chromium] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/page\/2$/
+    Received string:  "http://localhost:5055/"
+    Timeout: 8000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 8000ms
+        20 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5055/"
+
+
+      180 |     await page.goto('/');
+      181 |     await page.locator('.pagination .page-link').filter({ hasText: /^2$/ }).click();
+    > 182 |     await expect(page).toHaveURL(/\/page\/2$/);
+          |                        ^
+      183 |   });
+      184 | });
+      185 |
+        at ./tests/e2e/checkout.spec.ts:182:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  56) [chromium] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.Toastify__toast--error, .alert-danger').first()
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.Toastify__toast--error, .alert-danger').first() with timeout 8000ms
+      - waiting for locator('.Toastify__toast--error, .alert-danger').first()
+
+
+      48 |
+      49 |     await shop.checkout.placeOrderButton.click();
+    > 50 |     await expect(page.locator('.Toastify__toast--error, .alert-danger').first()).toBeVisible();
+         |                                                                                  ^
+      51 |     await expect(page).toHaveURL(/\/placeorder$/);
+      52 |     await expect(shop.checkout.placeOrderButton).toBeVisible();
+      53 |     await expect(shop.header.cartBadge).toHaveText('1');
+        at ./tests/e2e/network.spec.ts:50:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  57) [chromium] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.alert-danger').first()
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.alert-danger').first() with timeout 8000ms
+      - waiting for locator('.alert-danger').first()
+
+
+      80 |     await page.route(`**/api/orders/${order._id}`, (r) => r.abort('connectionreset'));
+      81 |     await shop.order.goto(order._id);
+    > 82 |     await expect(shop.errorAlert.first()).toBeVisible();
+         |                                           ^
+      83 |     await expect(shop.header.userMenu).toBeVisible();
+      84 |   });
+      85 |
+        at ./tests/e2e/network.spec.ts:82:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  58) [chromium] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('body')
+    Expected pattern: /Sign In|could not|failed|offline|network/i
+    Received string:  "ProShopSearch CartTester umwyoqxowa521e1opsProfileLogoutTest Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)Test Product pmwyoqista0n25mz4m ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)234ProShop © 2026"
+    Timeout: 8000ms
+
+    Call log:
+      - Expect "toContainText" locator('body') with timeout 8000ms
+      - waiting for locator('body')
+        20 × locator resolved to <body>…</body>
+           - unexpected value "ProShopSearch CartTester umwyoqxowa521e1opsProfileLogoutTest Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)Test Product pmwyoqista0n25mz4m ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)234ProShop © 2026"
+
+
+      88 |     await context.setOffline(true);
+      89 |     await shop.header.logout();
+    > 90 |     await expect(page.locator('body')).toContainText(/Sign In|could not|failed|offline|network/i);
+         |                                        ^
+      91 |     await expect(shop.header.userMenu).toHaveCount(0);
+      92 |   });
+      93 |
+        at ./tests/e2e/network.spec.ts:90:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  59) [chromium] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server @session 
+
+    Error: order for 50 units when only 10 are in stock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+       98 |       shop.checkout.placeOrderButton.click(),
+       99 |     ]);
+    > 100 |     expect(res.status(), 'order for 50 units when only 10 are in stock').toBe(400);
+          |                                                                          ^
+      101 |   });
+      102 |
+      103 |   test('TC-SES-10 cart and shipping details are not inherited by the next user of the same browser', async ({ page, shop, customer, newApi }) => {
+        at ./tests/e2e/session.spec.ts:100:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  60) [chromium] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByText('umwyor5xta5h94gne0@e2e.test')
+    Expected: 0
+    Received: 1
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toHaveCount" getByText('umwyor5xta5h94gne0@e2e.test') with timeout 8000ms
+      - waiting for getByText('umwyor5xta5h94gne0@e2e.test')
+        20 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      44 |     // The victim's personal data must not be shown to someone else; an error is shown instead.
+      45 |     await expect(shop.header.userMenu).toHaveText(attacker.user!.name);
+    > 46 |     await expect(page.getByText(customer.credentials!.email)).toHaveCount(0);
+         |                                                               ^
+      47 |     await expect(page.getByText('26/C Hosur Road')).toHaveCount(0);
+      48 |     await expect(shop.order.heading).toHaveCount(0);
+      49 |   });
+        at ./tests/e2e/unauthorized.spec.ts:46:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  61) [chromium] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation 
+
+    Error: server must answer an invalid registration with 400, not 5xx
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      28 |     await shop.register.submit.click();
+      29 |     const res = await response;
+    > 30 |     if (res) expect(res.status(), 'server must answer an invalid registration with 400, not 5xx').toBe(400);
+         |                                                                                                   ^
+      31 |     await expect(page).toHaveURL(/\/register$/);
+      32 |     await expect(page.locator('body')).not.toContainText(/validation failed|Path `/);
+      33 |   });
+        at ./tests/e2e/validation.spec.ts:30:99
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-bf4e7--message-not-a-server-error-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-bf4e7--message-not-a-server-error-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-bf4e7--message-not-a-server-error-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-bf4e7--message-not-a-server-error-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  62) [chromium] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/shipping$/
+    Received string:  "http://localhost:5055/payment"
+    Timeout: 8000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 8000ms
+        20 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5055/payment"
+
+
+      48 |     await shop.checkout.fillShipping({ address: '   ', city: '   ', postalCode: '   ', country: '   ' });
+      49 |     await page.waitForTimeout(500); // a "stays on this page" check needs the click to settle first
+    > 50 |     await expect(page).toHaveURL(/\/shipping$/);
+         |                        ^
+      51 |     await expect(page.getByRole('heading', { name: 'Payment Method' })).toHaveCount(0);
+      52 |   });
+      53 |
+        at ./tests/e2e/validation.spec.ts:50:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  63) [chromium] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      85 |       shop.profile.update.click(),
+      86 |     ]);
+    > 87 |     expect(res.status()).toBeLessThan(500);
+         |                          ^
+      88 |     await expect(shop.errorToast).toBeVisible();
+      89 |     await expect(shop.errorToast).not.toContainText(/E11000|duplicate key|index/);
+      90 |   });
+        at ./tests/e2e/validation.spec.ts:87:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-f092e--message-not-a-server-error-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-f092e--message-not-a-server-error-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-f092e--message-not-a-server-error-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-f092e--message-not-a-server-error-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  64) [chromium] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation 
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "countInStock": 4,
+    -   "price": 10,
+    +   "countInStock": -3,
+    +   "price": -15,
+      }
+
+      103 |     await saved;
+      104 |
+    > 105 |     expect(await adminApi.product(product._id)).toMatchObject({ price: 10, countInStock: 4 });
+          |                                                 ^
+      106 |     await expect(page).toHaveURL(`/admin/product/${product._id}/edit`);
+      107 |   });
+      108 |
+        at ./tests/e2e/validation.spec.ts:105:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  65) [chromium] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      117 |       shop.admin.updateButton.click(),
+      118 |     ]).catch(() => [null]);
+    > 119 |     if (res) expect(res.status()).toBe(400);
+          |                                   ^
+      120 |     await expect(page).toHaveURL(`/admin/product/${product._id}/edit`);
+      121 |     await expect(page.locator('body')).not.toContainText(/validation failed|Path `/);
+      122 |   });
+        at ./tests/e2e/validation.spec.ts:119:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-07d30--a-clear-validation-message-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-07d30--a-clear-validation-message-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-07d30--a-clear-validation-message-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-07d30--a-clear-validation-message-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  66) [chromium] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.alert-danger')
+    Expected: 0
+    Received: 1
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.alert-danger') with timeout 8000ms
+      - waiting for locator('.alert-danger')
+        20 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      126 |     await shop.header.search('Camera (');
+      127 |     await expect(page.getByRole('heading', { name: 'Latest Products' })).toBeVisible();
+    > 128 |     await expect(shop.errorAlert).toHaveCount(0);
+          |                                   ^
+      129 |   });
+      130 | });
+      131 |
+        at ./tests/e2e/validation.spec.ts:128:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-d939b-works-like-any-other-search-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-d939b-works-like-any-other-search-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-d939b-works-like-any-other-search-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-d939b-works-like-any-other-search-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  67) [webkit] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected: "http://localhost:5055/"
+    Received: "http://localhost:5055/login"
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 8000ms
+        20 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5055/login"
+
+
+      133 |     await shop.login.goto();
+      134 |     await shop.login.login(mixedCase.toLowerCase(), u.password);
+    > 135 |     await expect(page).toHaveURL('/');
+          |                        ^
+      136 |     await expect(shop.header.userMenu).toHaveText(u.name);
+      137 |   });
+      138 | });
+        at ./tests/e2e/auth.spec.ts:135:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auth-Registration-and-auth-125bb-e-case-insensitive-at-login-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  68) [webkit] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      19 |       shop.product.review(5, 'Tampered rating'),
+      20 |     ]);
+    > 21 |     expect(res.status()).toBe(400);
+         |                          ^
+      22 |     expect((await adminApi.product(product._id)).rating).toBeLessThanOrEqual(5);
+      23 |   });
+      24 |
+        at ./tests/e2e/bypass-ui.spec.ts:21:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-da7d9--only-offers-1-5-is-refused-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  69) [webkit] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass 
+
+    Error: ordering 40 units when 7 are in stock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      36 |       shop.checkout.placeOrderButton.click(),
+      37 |     ]);
+    > 38 |     expect(res.status(), 'ordering 40 units when 7 are in stock').toBe(400);
+         |                                                                   ^
+      39 |   });
+      40 |
+      41 |   test('TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order', async ({ page, shop, customer }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:38:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-7e634-t-order-more-than-the-stock-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  70) [webkit] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass 
+
+    Error: ordering an out-of-stock product
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      55 |       shop.checkout.placeOrderButton.click(),
+      56 |     ]);
+    > 57 |     expect(res.status(), 'ordering an out-of-stock product').toBe(400);
+         |                                                              ^
+      58 |   });
+      59 |
+      60 |   test('TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step', async ({ page, customer }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:57:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-00093-uct-cannot-produce-an-order-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  71) [webkit] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Place Order' })
+    Expected: disabled
+    Received: enabled
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Place Order' }) with timeout 8000ms
+      - waiting for getByRole('button', { name: 'Place Order' })
+        20 × locator resolved to <button type="button" class="btn-block btn btn-primary">Place Order</button>
+           - unexpected value "enabled"
+
+
+      71 |     await page.goto('/placeorder');
+      72 |     await expect(page.getByText('Your cart is empty')).toBeVisible();
+    > 73 |     await expect(shop.checkout.placeOrderButton).toBeDisabled();
+         |                                                  ^
+      74 |   });
+      75 |
+      76 |   test('TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order', async ({ page, shop, customer }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:73:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-2fcb0-ot-be-submitted-as-an-order-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  72) [webkit] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"__v": 0, "_id": "6b09374c4de4fec5b80f138d", "createdAt": "2026-11-27T07:54:52.608Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b09374c4de4fec5b80f138e", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:52.608Z", "user": "6b09374a4de4fec5b80f1349"}, {"__v": 0, "_id": "6b09374c4de4fec5b80f1392", "createdAt": "2026-11-27T07:54:52.613Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b09374c4de4fec5b80f1393", "image": "/images/airpods.jpg", "name": "Airpods Wireless Bluetooth Headphones", "price": 89.99, "product": "6b09371342a7db12f1a11225", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T07:54:52.613Z", "user": "6b09374a4de4fec5b80f1349"}]
+
+      86 |     await expect(page).toHaveURL(/\/order\/[a-f\d]{24}$/, { timeout: 10_000 });
+      87 |     await page.waitForTimeout(1500); // let any second submission land
+    > 88 |     expect(await (await customer.ctx.get('/api/orders/mine')).json()).toHaveLength(1);
+         |                                                                       ^
+      89 |   });
+      90 |
+      91 |   test('TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email', async ({ page, shop }) => {
+        at ./tests/e2e/bypass-ui.spec.ts:88:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-0021d-k-creates-exactly-one-order-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  73) [webkit] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+       96 |       shop.register.register({ name: 'Bypass Tester', email: `no-at-sign-${Date.now()}`, password: 'Passw0rd!' }),
+       97 |     ]);
+    >  98 |     expect(res.status()).toBe(400);
+          |                          ^
+       99 |   });
+      100 | });
+      101 |
+        at ./tests/e2e/bypass-ui.spec.ts:98:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypass-testing-v-5710c-ount-with-a-malformed-email-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  74) [webkit] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/page\/2$/
+    Received string:  "http://localhost:5055/"
+    Timeout: 8000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 8000ms
+        20 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5055/"
+
+
+      180 |     await page.goto('/');
+      181 |     await page.locator('.pagination .page-link').filter({ hasText: /^2$/ }).click();
+    > 182 |     await expect(page).toHaveURL(/\/page\/2$/);
+          |                        ^
+      183 |   });
+      184 | });
+      185 |
+        at ./tests/e2e/checkout.spec.ts:182:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  75) [webkit] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.Toastify__toast--error, .alert-danger').first()
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.Toastify__toast--error, .alert-danger').first() with timeout 8000ms
+      - waiting for locator('.Toastify__toast--error, .alert-danger').first()
+
+
+      48 |
+      49 |     await shop.checkout.placeOrderButton.click();
+    > 50 |     await expect(page.locator('.Toastify__toast--error, .alert-danger').first()).toBeVisible();
+         |                                                                                  ^
+      51 |     await expect(page).toHaveURL(/\/placeorder$/);
+      52 |     await expect(shop.checkout.placeOrderButton).toBeVisible();
+      53 |     await expect(shop.header.cartBadge).toHaveText('1');
+        at ./tests/e2e/network.spec.ts:50:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-44277-n-the-cart-is-kept-no-crash-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  76) [webkit] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.alert-danger').first()
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.alert-danger').first() with timeout 8000ms
+      - waiting for locator('.alert-danger').first()
+
+
+      80 |     await page.route(`**/api/orders/${order._id}`, (r) => r.abort('connectionreset'));
+      81 |     await shop.order.goto(order._id);
+    > 82 |     await expect(shop.errorAlert.first()).toBeVisible();
+         |                                           ^
+      83 |     await expect(shop.header.userMenu).toBeVisible();
+      84 |   });
+      85 |
+        at ./tests/e2e/network.spec.ts:82:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-05d69-own-instead-of-a-blank-page-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  77) [webkit] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('body')
+    Expected pattern: /Sign In|could not|failed|offline|network/i
+    Received string:  "ProShopSearch CartTester umwyorrvjadh2iuoy2ProfileLogoutTest Product pmwyorgdxa8d6ie31s ($25.5)Test Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)2345ProShop © 2026"
+    Timeout: 8000ms
+
+    Call log:
+      - Expect "toContainText" locator('body') with timeout 8000ms
+      - waiting for locator('body')
+        20 × locator resolved to <body>…</body>
+           - unexpected value "ProShopSearch CartTester umwyorrvjadh2iuoy2ProfileLogoutTest Product pmwyorgdxa8d6ie31s ($25.5)Test Product pmwyoqp5ja1v5klflz ($25.5)Test Product pmwyoqisra0o283f5s ($25.5)PreviousNextLatest ProductsAirpods Wireless Bluetooth Headphones12 reviews$89.99iPhone 13 Pro 256GB Memory8 reviews$599.99Cannon EOS 80D DSLR Camera12 reviews$929.99Sony Playstation 512 reviews$399.99Logitech G-Series Gaming Mouse10 reviews$49.99Amazon Echo Dot 3rd Generation12 reviews$29.99Test Product pmwyoqdaf9z221okl90 reviews$12Test Product pmwyoqe549zc2j0cl10 reviews$99.991(current)2345ProShop © 2026"
+
+
+      88 |     await context.setOffline(true);
+      89 |     await shop.header.logout();
+    > 90 |     await expect(page.locator('body')).toContainText(/Sign In|could not|failed|offline|network/i);
+         |                                        ^
+      91 |     await expect(shop.header.userMenu).toHaveCount(0);
+      92 |   });
+      93 |
+        at ./tests/e2e/network.spec.ts:90:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-829dd-ly-or-tells-them-it-failed--webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  78) [webkit] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server @session 
+
+    Error: order for 50 units when only 10 are in stock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+       98 |       shop.checkout.placeOrderButton.click(),
+       99 |     ]);
+    > 100 |     expect(res.status(), 'order for 50 units when only 10 are in stock').toBe(400);
+          |                                                                          ^
+      101 |   });
+      102 |
+      103 |   test('TC-SES-10 cart and shipping details are not inherited by the next user of the same browser', async ({ page, shop, customer, newApi }) => {
+        at ./tests/e2e/session.spec.ts:100:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/session-Session-data-manip-a626e-rt-is-refused-by-the-server-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  79) [webkit] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByText('umwyos2nsaed7jsgvn@e2e.test')
+    Expected: 0
+    Received: 1
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toHaveCount" getByText('umwyos2nsaed7jsgvn@e2e.test') with timeout 8000ms
+      - waiting for getByText('umwyos2nsaed7jsgvn@e2e.test')
+        20 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      44 |     // The victim's personal data must not be shown to someone else; an error is shown instead.
+      45 |     await expect(shop.header.userMenu).toHaveText(attacker.user!.name);
+    > 46 |     await expect(page.getByText(customer.credentials!.email)).toHaveCount(0);
+         |                                                               ^
+      47 |     await expect(page.getByText('26/C Hosur Road')).toHaveCount(0);
+      48 |     await expect(shop.order.heading).toHaveCount(0);
+      49 |   });
+        at ./tests/e2e/unauthorized.spec.ts:46:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/unauthorized-Unauthorized--d45ef-other-customer-s-order-page-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  80) [webkit] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation 
+
+    Error: server must answer an invalid registration with 400, not 5xx
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      28 |     await shop.register.submit.click();
+      29 |     const res = await response;
+    > 30 |     if (res) expect(res.status(), 'server must answer an invalid registration with 400, not 5xx').toBe(400);
+         |                                                                                                   ^
+      31 |     await expect(page).toHaveURL(/\/register$/);
+      32 |     await expect(page.locator('body')).not.toContainText(/validation failed|Path `/);
+      33 |   });
+        at ./tests/e2e/validation.spec.ts:30:99
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-bf4e7--message-not-a-server-error-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-bf4e7--message-not-a-server-error-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-bf4e7--message-not-a-server-error-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-bf4e7--message-not-a-server-error-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  81) [webkit] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/shipping$/
+    Received string:  "http://localhost:5055/payment"
+    Timeout: 8000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 8000ms
+        20 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5055/payment"
+
+
+      48 |     await shop.checkout.fillShipping({ address: '   ', city: '   ', postalCode: '   ', country: '   ' });
+      49 |     await page.waitForTimeout(500); // a "stays on this page" check needs the click to settle first
+    > 50 |     await expect(page).toHaveURL(/\/shipping$/);
+         |                        ^
+      51 |     await expect(page.getByRole('heading', { name: 'Payment Method' })).toHaveCount(0);
+      52 |   });
+      53 |
+        at ./tests/e2e/validation.spec.ts:50:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-11f58--only-of-spaces-is-rejected-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  82) [webkit] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      85 |       shop.profile.update.click(),
+      86 |     ]);
+    > 87 |     expect(res.status()).toBeLessThan(500);
+         |                          ^
+      88 |     await expect(shop.errorToast).toBeVisible();
+      89 |     await expect(shop.errorToast).not.toContainText(/E11000|duplicate key|index/);
+      90 |   });
+        at ./tests/e2e/validation.spec.ts:87:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-f092e--message-not-a-server-error-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-f092e--message-not-a-server-error-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-f092e--message-not-a-server-error-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-f092e--message-not-a-server-error-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  83) [webkit] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation 
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "countInStock": 4,
+    -   "price": 10,
+    +   "countInStock": -3,
+    +   "price": -15,
+      }
+
+      103 |     await saved;
+      104 |
+    > 105 |     expect(await adminApi.product(product._id)).toMatchObject({ price: 10, countInStock: 4 });
+          |                                                 ^
+      106 |     await expect(page).toHaveURL(`/admin/product/${product._id}/edit`);
+      107 |   });
+      108 |
+        at ./tests/e2e/validation.spec.ts:105:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-9d8a7-h-a-negative-price-or-stock-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  84) [webkit] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      117 |       shop.admin.updateButton.click(),
+      118 |     ]).catch(() => [null]);
+    > 119 |     if (res) expect(res.status()).toBe(400);
+          |                                   ^
+      120 |     await expect(page).toHaveURL(`/admin/product/${product._id}/edit`);
+      121 |     await expect(page.locator('body')).not.toContainText(/validation failed|Path `/);
+      122 |   });
+        at ./tests/e2e/validation.spec.ts:119:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-07d30--a-clear-validation-message-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-07d30--a-clear-validation-message-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-07d30--a-clear-validation-message-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-07d30--a-clear-validation-message-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  85) [webkit] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Latest Products' })
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Latest Products' }) with timeout 8000ms
+      - waiting for getByRole('heading', { name: 'Latest Products' })
+
+
+      125 |     await page.goto('/');
+      126 |     await shop.header.search('Camera (');
+    > 127 |     await expect(page.getByRole('heading', { name: 'Latest Products' })).toBeVisible();
+          |                                                                          ^
+      128 |     await expect(shop.errorAlert).toHaveCount(0);
+      129 |   });
+      130 | });
+        at ./tests/e2e/validation.spec.ts:127:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-d939b-works-like-any-other-search-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/validation-Form-validation-d939b-works-like-any-other-search-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/validation-Form-validation-d939b-works-like-any-other-search-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/validation-Form-validation-d939b-works-like-any-other-search-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  86) [destructive] › tests/destructive/upload-robustness.spec.ts:6:1 › TC-DES-01 upload request without a file is rejected with 400 and the server keeps running @security 
+
+    Error: backend process crashed
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 5
+
+      11 |   await new Promise((r) => setTimeout(r, 1500));
+      12 |
+    > 13 |   expect(await backendCrashCount(), 'backend process crashed').toBe(crashesBefore);
+         |                                                                ^
+      14 |   expect([400, 401]).toContain(res.status());
+      15 | });
+      16 |
+        at ./tests/destructive/upload-robustness.spec.ts:13:64
+
+    Error Context: test-results/upload-robustness-TC-DES-0-d68ee-nd-the-server-keeps-running-destructive/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/upload-robustness-TC-DES-0-d68ee-nd-the-server-keeps-running-destructive/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/upload-robustness-TC-DES-0-d68ee-nd-the-server-keeps-running-destructive/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  86 failed
+    [api] › tests/api/access-control.api.spec.ts:41:3 › Access control (API) › TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer @security 
+    [api] › tests/api/access-control.api.spec.ts:46:3 › Access control (API) › TC-AC-04 a customer cannot read another customer's order (IDOR) @security 
+    [api] › tests/api/access-control.api.spec.ts:56:3 › Access control (API) › TC-AC-05 a customer cannot pay for or mark delivered another customer's order @security 
+    [api] › tests/api/access-control.api.spec.ts:66:3 › Access control (API) › TC-AC-06 image upload requires an admin session (guest) @security 
+    [api] › tests/api/access-control.api.spec.ts:74:3 › Access control (API) › TC-AC-07 image upload requires an admin session (signed-in customer) @security 
+    [api] › tests/api/business-rules.api.spec.ts:22:3 › Business rules (API) › TC-BR-03 placing an order reduces the stock of the products ordered @workflow 
+    [api] › tests/api/business-rules.api.spec.ts:28:3 › Business rules (API) › TC-BR-04 the last units can be sold, after which the product is out of stock @workflow 
+    [api] › tests/api/business-rules.api.spec.ts:36:3 › Business rules (API) › TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid @workflow 
+    [api] › tests/api/business-rules.api.spec.ts:57:3 › Business rules (API) › TC-BR-07 an email address cannot be registered twice by changing its letter case @workflow 
+    [api] › tests/api/bypass-control-flow.api.spec.ts:8:3 › Bypass testing - control-flow level › TC-BYP-C-01 session cookie captured before logout no longer works after logout @bypass 
+    [api] › tests/api/bypass-control-flow.api.spec.ts:20:3 › Bypass testing - control-flow level › TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error @bypass 
+    [api] › tests/api/bypass-control-flow.api.spec.ts:26:3 › Bypass testing - control-flow level › TC-BYP-C-03 an order cannot be marked delivered before it has been paid @bypass 
+    [api] › tests/api/bypass-control-flow.api.spec.ts:59:3 › Bypass testing - control-flow level › TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500 @bypass 
+    [api] › tests/api/bypass-control-flow.api.spec.ts:70:3 › Bypass testing - control-flow level › TC-BYP-C-08 an order that is already paid cannot be paid again @bypass 
+    [api] › tests/api/bypass-control-flow.api.spec.ts:88:3 › Bypass testing - control-flow level › TC-BYP-C-10 a product deleted by the admin can no longer be reviewed or ordered @bypass 
+    [api] › tests/api/bypass-parameter.api.spec.ts:21:3 › Bypass testing - parameter level › TC-BYP-P-03 item name and image sent by the client are ignored; catalogue values are stored @bypass 
+    [api] › tests/api/bypass-parameter.api.spec.ts:59:3 › Bypass testing - parameter level › TC-BYP-P-08 product that does not exist in the order gets 400/404, not a server error @bypass 
+    [api] › tests/api/bypass-parameter.api.spec.ts:65:3 › Bypass testing - parameter level › TC-BYP-P-09 order without the orderItems parameter gets 400 @bypass 
+    [api] › tests/api/bypass-parameter.api.spec.ts:70:3 › Bypass testing - parameter level › TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message @bypass 
+    [api] › tests/api/bypass-parameter.api.spec.ts:77:3 › Bypass testing - parameter level › TC-BYP-P-11 payment method the UI does not offer is rejected @bypass 
+    [api] › tests/api/bypass-parameter.api.spec.ts:83:3 › Bypass testing - parameter level › TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error @bypass 
+    [api] › tests/api/bypass-parameter.api.spec.ts:88:3 › Bypass testing - parameter level › TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 0 is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity -3 is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 1.5 is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity "two" is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:16:3 › Bypass testing - value level › TC-BYP-V-02 order quantity above the stock on hand is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 0 is rejected and the product rating stays within 0-5 @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 6 is rejected and the product rating stays within 0-5 @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 100 is rejected and the product rating stays within 0-5 @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating -2 is rejected and the product rating stays within 0-5 @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:34:3 › Bypass testing - value level › TC-BYP-V-04 non-numeric review rating gets 400, not a server error @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:40:3 › Bypass testing - value level › TC-BYP-V-05 review without a comment gets 400, not a server error @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "plainaddress" is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "a@b" is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "@missing-local.com" is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:47:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "spaces in@mail.com" is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:54:3 › Bypass testing - value level › TC-BYP-V-07 registration with missing name or password gets 400 with a readable message @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:65:3 › Bypass testing - value level › TC-BYP-V-08 admin product update with negative price or stock is rejected @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:72:3 › Bypass testing - value level › TC-BYP-V-09 admin product update with a non-numeric price gets 400, not a server error @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "(" is handled safely @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "[a-" is handled safely @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "*" is handled safely @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:79:5 › Bypass testing - value level › TC-BYP-V-10 product search for "\" is handled safely @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:86:3 › Bypass testing - value level › TC-BYP-V-11 negative page number is handled without a server error @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:92:3 › Bypass testing - value level › TC-BYP-V-12 operator objects in login fields ({"$gt": ""}) are rejected cleanly (NoSQL injection) @bypass 
+    [api] › tests/api/bypass-value.api.spec.ts:104:3 › Bypass testing - value level › TC-BYP-V-13 shipping address made of blank strings is rejected @bypass 
+    [chromium] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth 
+    [chromium] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass 
+    [chromium] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass 
+    [chromium] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass 
+    [chromium] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass 
+    [chromium] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass 
+    [chromium] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass 
+    [chromium] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+    [chromium] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical 
+    [chromium] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network 
+    [chromium] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network 
+    [chromium] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server @session 
+    [chromium] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security 
+    [chromium] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation 
+    [chromium] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation 
+    [chromium] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation 
+    [chromium] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation 
+    [chromium] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation 
+    [chromium] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation 
+    [webkit] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth 
+    [webkit] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass 
+    [webkit] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass 
+    [webkit] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass 
+    [webkit] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass 
+    [webkit] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass 
+    [webkit] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass 
+    [webkit] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+    [webkit] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical 
+    [webkit] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network 
+    [webkit] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network 
+    [webkit] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above stock edited into the stored cart is refused by the server @session 
+    [webkit] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security 
+    [webkit] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation 
+    [webkit] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation 
+    [webkit] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation 
+    [webkit] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation 
+    [webkit] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation 
+    [webkit] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation 
+    [destructive] › tests/destructive/upload-robustness.spec.ts:6:1 › TC-DES-01 upload request without a file is rejected with 400 and the server keeps running @security 
+  131 passed (1.6m)
