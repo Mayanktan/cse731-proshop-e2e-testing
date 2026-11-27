@@ -88,5 +88,14 @@ test.describe('Access control (API)', { tag: '@security' }, () => {
     expect(mine).toHaveLength(1);
     expect(mine.every((o: any) => o.user === customer.user!._id)).toBe(true);
   });
+
+  // Added while fixing (code review of userController.getUsers); confirmed failing on the original code.
+  test('TC-AC-09 the admin user list does not expose password hashes', async ({ adminApi }) => {
+    const res = await adminApi.ctx.get('/api/users');
+    expect(res.status()).toBe(200);
+    const users = await res.json();
+    expect(users.length).toBeGreaterThan(0);
+    for (const u of users) expect.soft(u, `user ${u.email}`).not.toHaveProperty('password');
+  });
 });
 

@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export const APP_DIR = path.join(root, 'app');
+// APP_DIR can point at another checkout of the app (used to re-run the suite against the original code).
+export const APP_DIR = process.env.APP_DIR ? path.resolve(process.env.APP_DIR) : path.join(root, 'app');
 export const REPORTS_DIR = path.join(root, 'reports');
 
 export const APP_PORT = Number(process.env.APP_PORT || 5055);

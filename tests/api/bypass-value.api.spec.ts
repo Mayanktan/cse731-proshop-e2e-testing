@@ -43,10 +43,12 @@ test.describe('Bypass testing - value level', { tag: '@bypass' }, () => {
     expect(res.status()).toBe(400);
   });
 
-  for (const email of ['plainaddress', 'a@b', '@missing-local.com', 'spaces in@mail.com']) {
-    test(`TC-BYP-V-06 registration with malformed email "${email}" is rejected`, async ({ newApi }) => {
+  // {n} is replaced by a unique number placed so that the address stays malformed (and a
+  // repeated run cannot pass merely because the address is "already registered").
+  for (const email of ['plainaddress{n}', 'a{n}@b', '@missing-local{n}.com', 'spaces in{n}@mail.com']) {
+    test(`TC-BYP-V-06 registration with malformed email "${email.replace('{n}', '')}" is rejected`, async ({ newApi }) => {
       const api = await newApi();
-      const res = await api.ctx.post('/api/users', { data: { ...newUser(), email: `${Date.now()}${email}` } });
+      const res = await api.ctx.post('/api/users', { data: { ...newUser(), email: email.replace('{n}', String(Date.now())) } });
       expect(res.status()).toBe(400);
     });
   }
