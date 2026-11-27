@@ -147,6 +147,8 @@ const PlaceOrderScreen = () => {
                 )}
               </ListGroup.Item>
               <ListGroup.Item>
+                {/* FIX (BUG-11): was `cart.cartItems === 0` (array compared with a number),
+                    so the button was never disabled for an empty cart. */}
                 <Button
                   type='button'
                   className='btn-block'
