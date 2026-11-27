@@ -9,6 +9,7 @@ import userRoutes from './routes/userRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
+import { UPLOADS_DIR } from './config/uploads.js';
 
 const port = process.env.PORT || 5000;
 
@@ -29,17 +30,21 @@ app.get('/api/config/paypal', (req, res) =>
   res.send({ clientId: process.env.PAYPAL_CLIENT_ID })
 );
 
+// Unknown API routes are JSON 404s, never the React app's index.html.
+app.use('/api', notFound);
+
+// FIX (BUG-25): serve images from the folder the upload route writes to (it used to be a
+// hard-coded /var/data/uploads in production). Missing images give 404 instead of index.html.
+app.use('/uploads', express.static(UPLOADS_DIR, { fallthrough: false }));
+
 if (process.env.NODE_ENV === 'production') {
   const __dirname = path.resolve();
-  app.use('/uploads', express.static('/var/data/uploads'));
   app.use(express.static(path.join(__dirname, '/frontend/build')));
 
   app.get('*', (req, res) =>
     res.sendFile(path.resolve(__dirname, 'frontend', 'build', 'index.html'))
   );
 } else {
-  const __dirname = path.resolve();
-  app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
   app.get('/', (req, res) => {
     res.send('API is running....');
   });

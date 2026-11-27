@@ -1,8 +1,11 @@
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 
 const generateToken = (res, userId) => {
+  // Every token gets a unique id (jti) so that this one session can be revoked on logout.
   const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
     expiresIn: '30d',
+    jwtid: crypto.randomUUID(),
   });
 
   // Set JWT as an HTTP-Only cookie
