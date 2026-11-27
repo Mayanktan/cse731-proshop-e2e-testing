@@ -64,6 +64,8 @@ npx playwright test --project=chromium     # one browser (plus the API tests it 
 npx playwright test --grep @bypass         # one technique: @auth @workflow @admin @security @session @network @validation @bypass
 npm run test:report                        # open the HTML report (traces and screenshots of failures)
 node scripts/summarize-results.mjs         # pass/fail summary of the last run
+node scripts/archive-results.mjs final     # copy the last run to reports/final (local paths removed)
+npm run report:pdf                         # rebuild the PDF report from reports/baseline + reports/final
 ```
 
 Playwright starts the test environment by itself, or reuses one that `npm run app:start` already started. A setup project re-seeds the database before every run. Tests that place orders create their own products, so runs are independent and can run in parallel.
