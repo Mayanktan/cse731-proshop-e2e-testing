@@ -3,14 +3,15 @@ import { test, expect, signIn } from '../support/fixtures';
 import { SEED_PRODUCTS, SEED_USERS, SHIPPING, expectedTotals, money, newUser } from '../support/data';
 
 test.describe('Shopping and checkout workflow', { tag: '@workflow' }, () => {
-  test('TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly', { tag: '@critical' }, async ({ page, shop }) => {
-    const { airpods } = SEED_PRODUCTS;
+  test('TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly', { tag: '@critical' }, async ({ page, shop, stockedProduct }) => {
+    // The test's own product (same price as the seeded AirPods), so the shared seed stock is never used up.
+    const airpods = stockedProduct;
     await shop.register.goto();
     await shop.register.register(newUser());
     await expect(page).toHaveURL('/');
 
-    await shop.header.search('Airpods');
-    await expect(page).toHaveURL(/\/search\/Airpods$/);
+    await shop.header.search(airpods.name);
+    await expect(page).toHaveURL(/\/search\//);
     await page.getByRole('link', { name: airpods.name }).click();
     await expect(shop.product.title).toHaveText(airpods.name);
     await shop.product.add(2);
@@ -61,9 +62,12 @@ test.describe('Shopping and checkout workflow', { tag: '@workflow' }, () => {
     await expect(shop.header.cartBadge).toHaveText('1');
   });
 
-  test('TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads', async ({ page, shop, customer }) => {
-    const { airpods, mouse } = SEED_PRODUCTS;
-    const [a, m] = await Promise.all([customer.productByName(airpods.name), customer.productByName(mouse.name)]);
+  test('TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads', async ({ page, shop, adminApi }) => {
+    const [airpods, mouse] = await Promise.all([
+      adminApi.createProduct({ price: SEED_PRODUCTS.airpods.price, countInStock: 10 }),
+      adminApi.createProduct({ price: SEED_PRODUCTS.mouse.price, countInStock: 10 }),
+    ]);
+    const [a, m] = [airpods, mouse];
     await shop.product.goto(a._id);
     await shop.product.add(1);
     await shop.product.goto(m._id);

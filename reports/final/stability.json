@@ -1,0 +1,8 @@
+{
+  "command": "npx playwright test --project=api --project=chromium --project=webkit --repeat-each=3",
+  "repeats": 3,
+  "total": 656,
+  "passed": 656,
+  "failed": 0,
+  "note": "Three consecutive repetitions of the suite against the fixed app (Playwright's count includes the setup and robustness projects)."
+}

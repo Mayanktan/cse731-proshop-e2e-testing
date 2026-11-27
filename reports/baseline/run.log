@@ -1,131 +1,133 @@
-[WebServer] (node:16593) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[WebServer] (node:19038) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 [WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
-[WebServer] [proshop] (node:16594) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[WebServer] [proshop] (node:19039) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 [WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
 
 Running 220 tests using 4 workers
 
-(node:16599) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:19044) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 MongoDB Connected: 127.0.0.1
 Data Imported!
-  ✓    1 [setup] › tests/global.setup.ts:4:1 › reset database with ProShop seed data (406ms)
-  ✘    3 [api] › tests/api/access-control.api.spec.ts:41:3 › Access control (API) › TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer @security (277ms)
-  ✓    5 [api] › tests/api/access-control.api.spec.ts:8:3 › Access control (API) › TC-AC-01 every protected endpoint answers 401 when there is no session @security (419ms)
-  ✓    2 [api] › tests/api/access-control.api.spec.ts:24:3 › Access control (API) › TC-AC-02 a customer is denied every admin operation and nothing changes @security (545ms)
-  ✘    6 [api] › tests/api/access-control.api.spec.ts:66:3 › Access control (API) › TC-AC-06 image upload requires an admin session (guest) @security (79ms)
-  ✘    4 [api] › tests/api/access-control.api.spec.ts:46:3 › Access control (API) › TC-AC-04 a customer cannot read another customer's order (IDOR) @security (541ms)
-  ✘    7 [api] › tests/api/access-control.api.spec.ts:74:3 › Access control (API) › TC-AC-07 image upload requires an admin session (signed-in customer) @security (134ms)
-  ✘    8 [api] › tests/api/access-control.api.spec.ts:56:3 › Access control (API) › TC-AC-05 a customer cannot pay for or mark delivered another customer's order @security (518ms)
-  ✘   10 [api] › tests/api/access-control.api.spec.ts:93:3 › Access control (API) › TC-AC-09 the admin user list does not expose password hashes @security (297ms)
-  ✓   11 [api] › tests/api/business-rules.api.spec.ts:6:3 › Business rules (API) › TC-BR-01 multi-item order totals follow the pricing rules (items, 15% tax, shipping) @workflow (419ms)
-  ✓    9 [api] › tests/api/access-control.api.spec.ts:81:3 › Access control (API) › TC-AC-08 order list of a customer contains only their own orders @security (515ms)
-  ✓   12 [api] › tests/api/business-rules.api.spec.ts:17:5 › Business rules (API) › TC-BR-02 items worth $100.01 pay $0 shipping @workflow (443ms)
-  ✘   13 [api] › tests/api/business-rules.api.spec.ts:25:3 › Business rules (API) › TC-BR-03 placing an order reduces the stock of the products ordered @workflow (584ms)
-  ✓   15 [api] › tests/api/business-rules.api.spec.ts:17:5 › Business rules (API) › TC-BR-02 items worth $100 pay $10 shipping @workflow (471ms)
-  ✓   14 [api] › tests/api/business-rules.api.spec.ts:17:5 › Business rules (API) › TC-BR-02 items worth $99.99 pay $10 shipping @workflow (596ms)
-  ✘   16 [api] › tests/api/business-rules.api.spec.ts:31:3 › Business rules (API) › TC-BR-04 the last units can be sold, after which the product is out of stock @workflow (530ms)
-  ✘   18 [api] › tests/api/business-rules.api.spec.ts:60:3 › Business rules (API) › TC-BR-07 an email address cannot be registered twice by changing its letter case @workflow (306ms)
-  ✓   17 [api] › tests/api/business-rules.api.spec.ts:48:3 › Business rules (API) › TC-BR-06 product rating is the average of its reviews and numReviews counts them @workflow (715ms)
-  ✘   19 [api] › tests/api/business-rules.api.spec.ts:39:3 › Business rules (API) › TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid @workflow (456ms)
-  ✓   20 [api] › tests/api/business-rules.api.spec.ts:66:3 › Business rules (API) › TC-BR-08 orders keep their item details after the product is deleted @workflow (447ms)
-  ✘   21 [api] › tests/api/bypass-control-flow.api.spec.ts:20:3 › Bypass testing - control-flow level › TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error @bypass (402ms)
-  ✘   22 [api] › tests/api/bypass-control-flow.api.spec.ts:8:3 › Bypass testing - control-flow level › TC-BYP-C-01 session cookie captured before logout no longer works after logout @bypass (369ms)
-  ✓   23 [api] › tests/api/bypass-control-flow.api.spec.ts:35:3 › Bypass testing - control-flow level › TC-BYP-C-04 payment that PayPal reports as not completed does not mark the order paid @bypass (346ms)
-  ✘   24 [api] › tests/api/bypass-control-flow.api.spec.ts:26:3 › Bypass testing - control-flow level › TC-BYP-C-03 an order cannot be marked delivered before it has been paid @bypass (311ms)
-  ✓   27 [api] › tests/api/bypass-control-flow.api.spec.ts:42:3 › Bypass testing - control-flow level › TC-BYP-C-05 payment for the wrong amount does not mark the order paid @bypass (396ms)
-  ✓   26 [api] › tests/api/bypass-control-flow.api.spec.ts:49:3 › Bypass testing - control-flow level › TC-BYP-C-06 one PayPal transaction cannot pay for two orders @bypass (421ms)
-  ✘   25 [api] › tests/api/bypass-control-flow.api.spec.ts:59:3 › Bypass testing - control-flow level › TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500 @bypass (502ms)
-  ✓   29 [api] › tests/api/bypass-control-flow.api.spec.ts:81:3 › Bypass testing - control-flow level › TC-BYP-C-09 two simultaneous reviews by the same user store only one review @bypass (451ms)
-  ✘   30 [api] › tests/api/bypass-control-flow.api.spec.ts:88:3 › Bypass testing - control-flow level › TC-BYP-C-10 a product deleted by the admin can no longer be reviewed or ordered @bypass (453ms)
-  ✘   28 [api] › tests/api/bypass-control-flow.api.spec.ts:70:3 › Bypass testing - control-flow level › TC-BYP-C-08 an order that is already paid cannot be paid again @bypass (512ms)
-  ✓   32 [api] › tests/api/bypass-parameter.api.spec.ts:15:3 › Bypass testing - parameter level › TC-BYP-P-02 order totals sent by the client are ignored @bypass (327ms)
-  ✓   31 [api] › tests/api/bypass-parameter.api.spec.ts:8:3 › Bypass testing - parameter level › TC-BYP-P-01 item price sent by the client is ignored; the catalogue price is charged @bypass (367ms)
-  ✓   33 [api] › tests/api/bypass-parameter.api.spec.ts:35:3 › Bypass testing - parameter level › TC-BYP-P-05 isAdmin=true added to a profile update is ignored @bypass (283ms)
-  ✓   36 [api] › tests/api/bypass-parameter.api.spec.ts:27:3 › Bypass testing - parameter level › TC-BYP-P-04 isAdmin=true added to the registration request is ignored @bypass (420ms)
-  ✘   35 [api] › tests/api/bypass-parameter.api.spec.ts:21:3 › Bypass testing - parameter level › TC-BYP-P-03 item name and image sent by the client are ignored; catalogue values are stored @bypass (666ms)
-  ✓   34 [api] › tests/api/bypass-parameter.api.spec.ts:41:3 › Bypass testing - parameter level › TC-BYP-P-06 a "user" field in the order body cannot place an order on someone else's account @bypass (834ms)
-  ✓   37 [api] › tests/api/bypass-parameter.api.spec.ts:50:3 › Bypass testing - parameter level › TC-BYP-P-07 review body cannot choose the reviewer name or user @bypass (554ms)
-  ✘   38 [api] › tests/api/bypass-parameter.api.spec.ts:59:3 › Bypass testing - parameter level › TC-BYP-P-08 product that does not exist in the order gets 400/404, not a server error @bypass (296ms)
-  ✘   40 [api] › tests/api/bypass-parameter.api.spec.ts:70:3 › Bypass testing - parameter level › TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message @bypass (329ms)
-  ✘   39 [api] › tests/api/bypass-parameter.api.spec.ts:77:3 › Bypass testing - parameter level › TC-BYP-P-11 payment method the UI does not offer is rejected @bypass (334ms)
-  ✘   41 [api] › tests/api/bypass-parameter.api.spec.ts:65:3 › Bypass testing - parameter level › TC-BYP-P-09 order without the orderItems parameter gets 400 @bypass (144ms)
-  ✘   42 [api] › tests/api/bypass-parameter.api.spec.ts:83:3 › Bypass testing - parameter level › TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error @bypass (138ms)
-  ✓   43 [api] › tests/api/bypass-parameter.api.spec.ts:96:3 › Bypass testing - parameter level › TC-BYP-P-14 admin product update cannot overwrite rating or review counts @bypass (327ms)
-  ✓   45 [api] › tests/api/bypass-parameter.api.spec.ts:102:3 › Bypass testing - parameter level › TC-BYP-P-15 seeded admin cannot be deleted through the API @bypass (382ms)
-  ✘   44 [api] › tests/api/bypass-parameter.api.spec.ts:88:3 › Bypass testing - parameter level › TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin @bypass (712ms)
-  ✘   46 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 0 is rejected @bypass (677ms)
-  ✘   47 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity -3 is rejected @bypass (629ms)
-  ✘   48 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 1.5 is rejected @bypass (370ms)
-  ✘   49 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity "two" is rejected @bypass (261ms)
-  ✘   52 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 6 is rejected and the product rating stays within 0-5 @bypass (537ms)
-  ✘   51 [api] › tests/api/bypass-value.api.spec.ts:16:3 › Bypass testing - value level › TC-BYP-V-02 order quantity above the stock on hand is rejected @bypass (547ms)
-  ✘   50 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 0 is rejected and the product rating stays within 0-5 @bypass (553ms)
-  ✘   53 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 100 is rejected and the product rating stays within 0-5 @bypass (242ms)
-  ✘   57 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "plainaddress" is rejected @bypass (340ms)
-  ✘   54 [api] › tests/api/bypass-value.api.spec.ts:40:3 › Bypass testing - value level › TC-BYP-V-05 review without a comment gets 400, not a server error @bypass (541ms)
-  ✘   55 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating -2 is rejected and the product rating stays within 0-5 @bypass (540ms)
-  ✘   56 [api] › tests/api/bypass-value.api.spec.ts:34:3 › Bypass testing - value level › TC-BYP-V-04 non-numeric review rating gets 400, not a server error @bypass (540ms)
-  ✘   58 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "a@b" is rejected @bypass (125ms)
-  ✘   59 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "@missing-local.com" is rejected @bypass (117ms)
-  ✘   60 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "spaces in@mail.com" is rejected @bypass (176ms)
-  ✘   61 [api] › tests/api/bypass-value.api.spec.ts:56:3 › Bypass testing - value level › TC-BYP-V-07 registration with missing name or password gets 400 with a readable message @bypass (179ms)
-  ✘   62 [api] › tests/api/bypass-value.api.spec.ts:67:3 › Bypass testing - value level › TC-BYP-V-08 admin product update with negative price or stock is rejected @bypass (179ms)
-  ✘   64 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "(" is handled safely @bypass (62ms)
-  ✘   63 [api] › tests/api/bypass-value.api.spec.ts:74:3 › Bypass testing - value level › TC-BYP-V-09 admin product update with a non-numeric price gets 400, not a server error @bypass (167ms)
-  ✘   65 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "[a-" is handled safely @bypass (61ms)
-  ✘   66 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "*" is handled safely @bypass (59ms)
-  ✘   67 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "\" is handled safely @bypass (55ms)
-  ✘   68 [api] › tests/api/bypass-value.api.spec.ts:88:3 › Bypass testing - value level › TC-BYP-V-11 negative page number is handled without a server error @bypass (60ms)
-  ✘   69 [api] › tests/api/bypass-value.api.spec.ts:94:3 › Bypass testing - value level › TC-BYP-V-12 operator objects in login fields ({"$gt": ""}) are rejected cleanly (NoSQL injection) @bypass (138ms)
-  ✘   70 [api] › tests/api/bypass-value.api.spec.ts:106:3 › Bypass testing - value level › TC-BYP-V-13 shipping address made of blank strings is rejected @bypass (364ms)
-  ✓   71 [api] › tests/api/bypass-value.api.spec.ts:114:3 › Bypass testing - value level › TC-BYP-V-14 valid boundary values are accepted (quantity = stock, rating 1 and 5) @bypass (428ms)
-  ✓   73 [chromium] › tests/e2e/admin.spec.ts:45:3 › Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue @admin (1.5s)
-  ✓   72 [chromium] › tests/e2e/admin.spec.ts:10:3 › Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details @admin (1.8s)
-  ✓   75 [chromium] › tests/e2e/admin.spec.ts:74:3 › Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action @admin (1.2s)
+  ✓    1 [setup] › tests/global.setup.ts:4:1 › reset database with ProShop seed data (398ms)
+  ✘    2 [api] › tests/api/access-control.api.spec.ts:41:3 › Access control (API) › TC-AC-03 admin-only endpoints answer 403 Forbidden (not 401) to a signed-in customer @security (266ms)
+  ✓    3 [api] › tests/api/access-control.api.spec.ts:8:3 › Access control (API) › TC-AC-01 every protected endpoint answers 401 when there is no session @security (409ms)
+  ✓    5 [api] › tests/api/access-control.api.spec.ts:24:3 › Access control (API) › TC-AC-02 a customer is denied every admin operation and nothing changes @security (508ms)
+  ✘    6 [api] › tests/api/access-control.api.spec.ts:66:3 › Access control (API) › TC-AC-06 image upload requires an admin session (guest) @security (88ms)
+  ✘    4 [api] › tests/api/access-control.api.spec.ts:46:3 › Access control (API) › TC-AC-04 a customer cannot read another customer's order (IDOR) @security (514ms)
+  ✘    7 [api] › tests/api/access-control.api.spec.ts:74:3 › Access control (API) › TC-AC-07 image upload requires an admin session (signed-in customer) @security (115ms)
+  ✘    8 [api] › tests/api/access-control.api.spec.ts:56:3 › Access control (API) › TC-AC-05 a customer cannot pay for or mark delivered another customer's order @security (443ms)
+  ✘   10 [api] › tests/api/access-control.api.spec.ts:93:3 › Access control (API) › TC-AC-09 the admin user list does not expose password hashes @security (312ms)
+  ✓   11 [api] › tests/api/business-rules.api.spec.ts:6:3 › Business rules (API) › TC-BR-01 multi-item order totals follow the pricing rules (items, 15% tax, shipping) @workflow (433ms)
+  ✓    9 [api] › tests/api/access-control.api.spec.ts:81:3 › Access control (API) › TC-AC-08 order list of a customer contains only their own orders @security (522ms)
+  ✓   12 [api] › tests/api/business-rules.api.spec.ts:17:5 › Business rules (API) › TC-BR-02 items worth $100.01 pay $0 shipping @workflow (513ms)
+  ✘   13 [api] › tests/api/business-rules.api.spec.ts:25:3 › Business rules (API) › TC-BR-03 placing an order reduces the stock of the products ordered @workflow (569ms)
+  ✓   14 [api] › tests/api/business-rules.api.spec.ts:17:5 › Business rules (API) › TC-BR-02 items worth $99.99 pay $10 shipping @workflow (616ms)
+  ✓   15 [api] › tests/api/business-rules.api.spec.ts:17:5 › Business rules (API) › TC-BR-02 items worth $100 pay $10 shipping @workflow (554ms)
+  ✘   16 [api] › tests/api/business-rules.api.spec.ts:31:3 › Business rules (API) › TC-BR-04 the last units can be sold, after which the product is out of stock @workflow (523ms)
+  ✘   18 [api] › tests/api/business-rules.api.spec.ts:60:3 › Business rules (API) › TC-BR-07 an email address cannot be registered twice by changing its letter case @workflow (362ms)
+  ✓   17 [api] › tests/api/business-rules.api.spec.ts:48:3 › Business rules (API) › TC-BR-06 product rating is the average of its reviews and numReviews counts them @workflow (736ms)
+  ✘   19 [api] › tests/api/business-rules.api.spec.ts:39:3 › Business rules (API) › TC-BR-05 an order whose total is a round amount (e.g. $33.00) can be paid @workflow (507ms)
+  ✓   21 [api] › tests/api/business-rules.api.spec.ts:66:3 › Business rules (API) › TC-BR-08 orders keep their item details after the product is deleted @workflow (358ms)
+  ✘   20 [api] › tests/api/bypass-control-flow.api.spec.ts:20:3 › Bypass testing - control-flow level › TC-BYP-C-02 session of a deleted account is rejected with 401, not a server error @bypass (406ms)
+  ✘   22 [api] › tests/api/bypass-control-flow.api.spec.ts:8:3 › Bypass testing - control-flow level › TC-BYP-C-01 session cookie captured before logout no longer works after logout @bypass (213ms)
+  ✓   23 [api] › tests/api/bypass-control-flow.api.spec.ts:35:3 › Bypass testing - control-flow level › TC-BYP-C-04 payment that PayPal reports as not completed does not mark the order paid @bypass (318ms)
+  ✘   24 [api] › tests/api/bypass-control-flow.api.spec.ts:26:3 › Bypass testing - control-flow level › TC-BYP-C-03 an order cannot be marked delivered before it has been paid @bypass (370ms)
+  ✓   26 [api] › tests/api/bypass-control-flow.api.spec.ts:42:3 › Bypass testing - control-flow level › TC-BYP-C-05 payment for the wrong amount does not mark the order paid @bypass (350ms)
+  ✘   25 [api] › tests/api/bypass-control-flow.api.spec.ts:59:3 › Bypass testing - control-flow level › TC-BYP-C-07 rejected payments are answered with 4xx client errors, not 500 @bypass (469ms)
+  ✓   27 [api] › tests/api/bypass-control-flow.api.spec.ts:49:3 › Bypass testing - control-flow level › TC-BYP-C-06 one PayPal transaction cannot pay for two orders @bypass (347ms)
+  ✓   29 [api] › tests/api/bypass-parameter.api.spec.ts:8:3 › Bypass testing - parameter level › TC-BYP-P-01 item price sent by the client is ignored; the catalogue price is charged @bypass (416ms)
+  ✓   28 [api] › tests/api/bypass-control-flow.api.spec.ts:81:3 › Bypass testing - control-flow level › TC-BYP-C-09 two simultaneous reviews by the same user store only one review @bypass (449ms)
+  ✓   32 [api] › tests/api/bypass-parameter.api.spec.ts:15:3 › Bypass testing - parameter level › TC-BYP-P-02 order totals sent by the client are ignored @bypass (410ms)
+  ✘   33 [api] › tests/api/bypass-parameter.api.spec.ts:21:3 › Bypass testing - parameter level › TC-BYP-P-03 item name and image sent by the client are ignored; catalogue values are stored @bypass (429ms)
+  ✘   30 [api] › tests/api/bypass-control-flow.api.spec.ts:70:3 › Bypass testing - control-flow level › TC-BYP-C-08 an order that is already paid cannot be paid again @bypass (775ms)
+  ✘   31 [api] › tests/api/bypass-control-flow.api.spec.ts:88:3 › Bypass testing - control-flow level › TC-BYP-C-10 a product deleted by the admin can no longer be reviewed or ordered @bypass (478ms)
+  ✓   34 [api] › tests/api/bypass-parameter.api.spec.ts:27:3 › Bypass testing - parameter level › TC-BYP-P-04 isAdmin=true added to the registration request is ignored @bypass (88ms)
+  ✘   35 [api] › tests/api/bypass-parameter.api.spec.ts:59:3 › Bypass testing - parameter level › TC-BYP-P-08 product that does not exist in the order gets 400/404, not a server error @bypass (173ms)
+  ✓   36 [api] › tests/api/bypass-parameter.api.spec.ts:35:3 › Bypass testing - parameter level › TC-BYP-P-05 isAdmin=true added to a profile update is ignored @bypass (508ms)
+  ✘   39 [api] › tests/api/bypass-parameter.api.spec.ts:65:3 › Bypass testing - parameter level › TC-BYP-P-09 order without the orderItems parameter gets 400 @bypass (294ms)
+  ✓   37 [api] › tests/api/bypass-parameter.api.spec.ts:50:3 › Bypass testing - parameter level › TC-BYP-P-07 review body cannot choose the reviewer name or user @bypass (589ms)
+  ✓   38 [api] › tests/api/bypass-parameter.api.spec.ts:41:3 › Bypass testing - parameter level › TC-BYP-P-06 a "user" field in the order body cannot place an order on someone else's account @bypass (719ms)
+  ✘   41 [api] › tests/api/bypass-parameter.api.spec.ts:83:3 › Bypass testing - parameter level › TC-BYP-P-12 malformed order id in the URL gets 400/404, not a server error @bypass (218ms)
+  ✘   40 [api] › tests/api/bypass-parameter.api.spec.ts:70:3 › Bypass testing - parameter level › TC-BYP-P-10 order without the shippingAddress parameter gets 400 with a readable message @bypass (453ms)
+  ✘   42 [api] › tests/api/bypass-parameter.api.spec.ts:88:3 › Bypass testing - parameter level › TC-BYP-P-13 admin user update that omits isAdmin does not silently demote an admin @bypass (443ms)
+  ✘   43 [api] › tests/api/bypass-parameter.api.spec.ts:77:3 › Bypass testing - parameter level › TC-BYP-P-11 payment method the UI does not offer is rejected @bypass (339ms)
+  ✓   44 [api] › tests/api/bypass-parameter.api.spec.ts:96:3 › Bypass testing - parameter level › TC-BYP-P-14 admin product update cannot overwrite rating or review counts @bypass (142ms)
+  ✓   45 [api] › tests/api/bypass-parameter.api.spec.ts:102:3 › Bypass testing - parameter level › TC-BYP-P-15 seeded admin cannot be deleted through the API @bypass (287ms)
+  ✘   46 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 1.5 is rejected @bypass (576ms)
+  ✘   47 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity 0 is rejected @bypass (517ms)
+  ✘   48 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity "two" is rejected @bypass (441ms)
+  ✘   49 [api] › tests/api/bypass-value.api.spec.ts:9:5 › Bypass testing - value level › TC-BYP-V-01 order quantity -3 is rejected @bypass (414ms)
+  ✘   50 [api] › tests/api/bypass-value.api.spec.ts:16:3 › Bypass testing - value level › TC-BYP-V-02 order quantity above the stock on hand is rejected @bypass (266ms)
+  ✘   51 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 100 is rejected and the product rating stays within 0-5 @bypass (496ms)
+  ✘   53 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 6 is rejected and the product rating stays within 0-5 @bypass (475ms)
+  ✘   52 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating 0 is rejected and the product rating stays within 0-5 @bypass (480ms)
+  ✘   54 [api] › tests/api/bypass-value.api.spec.ts:24:5 › Bypass testing - value level › TC-BYP-V-03 review rating -2 is rejected and the product rating stays within 0-5 @bypass (244ms)
+  ✘   57 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "plainaddress" is rejected @bypass (302ms)
+  ✘   58 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "a@b" is rejected @bypass (268ms)
+  ✘   55 [api] › tests/api/bypass-value.api.spec.ts:34:3 › Bypass testing - value level › TC-BYP-V-04 non-numeric review rating gets 400, not a server error @bypass (484ms)
+  ✘   56 [api] › tests/api/bypass-value.api.spec.ts:40:3 › Bypass testing - value level › TC-BYP-V-05 review without a comment gets 400, not a server error @bypass (479ms)
+  ✘   59 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "@missing-local.com" is rejected @bypass (161ms)
+  ✘   60 [api] › tests/api/bypass-value.api.spec.ts:56:3 › Bypass testing - value level › TC-BYP-V-07 registration with missing name or password gets 400 with a readable message @bypass (69ms)
+  ✘   61 [api] › tests/api/bypass-value.api.spec.ts:49:5 › Bypass testing - value level › TC-BYP-V-06 registration with malformed email "spaces in@mail.com" is rejected @bypass (132ms)
+  ✘   62 [api] › tests/api/bypass-value.api.spec.ts:67:3 › Bypass testing - value level › TC-BYP-V-08 admin product update with negative price or stock is rejected @bypass (219ms)
+  ✘   64 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "(" is handled safely @bypass (64ms)
+  ✘   63 [api] › tests/api/bypass-value.api.spec.ts:74:3 › Bypass testing - value level › TC-BYP-V-09 admin product update with a non-numeric price gets 400, not a server error @bypass (181ms)
+  ✘   65 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "[a-" is handled safely @bypass (79ms)
+  ✘   66 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "*" is handled safely @bypass (58ms)
+  ✘   67 [api] › tests/api/bypass-value.api.spec.ts:81:5 › Bypass testing - value level › TC-BYP-V-10 product search for "\" is handled safely @bypass (64ms)
+  ✘   68 [api] › tests/api/bypass-value.api.spec.ts:88:3 › Bypass testing - value level › TC-BYP-V-11 negative page number is handled without a server error @bypass (71ms)
+  ✘   69 [api] › tests/api/bypass-value.api.spec.ts:94:3 › Bypass testing - value level › TC-BYP-V-12 operator objects in login fields ({"$gt": ""}) are rejected cleanly (NoSQL injection) @bypass (213ms)
+  ✘   70 [api] › tests/api/bypass-value.api.spec.ts:106:3 › Bypass testing - value level › TC-BYP-V-13 shipping address made of blank strings is rejected @bypass (242ms)
+  ✓   71 [api] › tests/api/bypass-value.api.spec.ts:114:3 › Bypass testing - value level › TC-BYP-V-14 valid boundary values are accepted (quantity = stock, rating 1 and 5) @bypass (342ms)
+  ✓   73 [chromium] › tests/e2e/admin.spec.ts:45:3 › Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue @admin (1.6s)
   ✓   74 [chromium] › tests/e2e/admin.spec.ts:55:3 › Admin management › TC-ADM-03 admin renames a customer and grants admin rights @admin (1.6s)
-  ✓   78 [chromium] › tests/e2e/auth.spec.ts:6:3 › Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database @auth (799ms)
-  ✓   77 [chromium] › tests/e2e/admin.spec.ts:110:3 › Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total @admin (1.2s)
-  ✓   79 [chromium] › tests/e2e/auth.spec.ts:22:3 › Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict @auth (780ms)
-  ✘   76 [chromium] › tests/e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image @admin (1.7s)
-  ✓   82 [chromium] › tests/e2e/auth.spec.ts:58:3 › Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration) @auth (427ms)
-  ✓   81 [chromium] › tests/e2e/auth.spec.ts:50:3 › Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message @auth (525ms)
-  ✓   80 [chromium] › tests/e2e/auth.spec.ts:36:3 › Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again @auth (792ms)
-  ✓   83 [chromium] › tests/e2e/auth.spec.ts:71:3 › Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent @auth (287ms)
-  ✓   84 [chromium] › tests/e2e/auth.spec.ts:79:3 › Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point) @auth (675ms)
-  ✓   87 [chromium] › tests/e2e/auth.spec.ts:64:3 › Registration and authentication › TC-AUTH-06 registering an email that already exists is refused @auth (705ms)
-  ✓   85 [chromium] › tests/e2e/auth.spec.ts:86:3 › Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted @auth (1.5s)
+  ✓   75 [chromium] › tests/e2e/admin.spec.ts:74:3 › Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action @admin (1.2s)
+  ✓   72 [chromium] › tests/e2e/admin.spec.ts:10:3 › Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details @admin (2.1s)
+  ✓   77 [chromium] › tests/e2e/admin.spec.ts:110:3 › Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total @admin (764ms)
+  ✓   79 [chromium] › tests/e2e/auth.spec.ts:22:3 › Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict @auth (708ms)
+  ✓   78 [chromium] › tests/e2e/auth.spec.ts:6:3 › Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database @auth (866ms)
+  ✘   76 [chromium] › tests/e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image @admin (1.3s)
+  ✓   82 [chromium] › tests/e2e/auth.spec.ts:58:3 › Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration) @auth (447ms)
+  ✓   80 [chromium] › tests/e2e/auth.spec.ts:36:3 › Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again @auth (798ms)
+  ✓   81 [chromium] › tests/e2e/auth.spec.ts:50:3 › Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message @auth (642ms)
+  ✓   83 [chromium] › tests/e2e/auth.spec.ts:71:3 › Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent @auth (283ms)
+  ✓   84 [chromium] › tests/e2e/auth.spec.ts:79:3 › Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point) @auth (605ms)
+  ✓   87 [chromium] › tests/e2e/auth.spec.ts:64:3 › Registration and authentication › TC-AUTH-06 registering an email that already exists is refused @auth (802ms)
+  ✓   88 [chromium] › tests/e2e/auth.spec.ts:116:3 › Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab @auth (893ms)
+  ✓   85 [chromium] › tests/e2e/auth.spec.ts:86:3 › Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted @auth (1.4s)
   ✓   86 [chromium] › tests/e2e/auth.spec.ts:102:3 › Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works @auth (1.5s)
-  ✓   88 [chromium] › tests/e2e/auth.spec.ts:116:3 › Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab @auth (1.4s)
-  ✘   92 [chromium] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass (726ms)
-  ✘   91 [chromium] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass (1.2s)
+  ✘   92 [chromium] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass (1.0s)
+  ✘   91 [chromium] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass (1.4s)
   ✘   90 [chromium] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass (1.6s)
-  ✓   93 [chromium] › tests/e2e/bypass-ui.spec.ts:60:3 › Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step @bypass (873ms)
-  ✘   96 [chromium] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass (411ms)
-  ✓   97 [chromium] › tests/e2e/checkout.spec.ts:6:3 › Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly @workflow @critical (782ms)
-  ✓   98 [chromium] › tests/e2e/checkout.spec.ts:52:3 › Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in @workflow (439ms)
-  ✓   99 [chromium] › tests/e2e/checkout.spec.ts:64:3 › Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads @workflow (498ms)
-  ✓  100 [chromium] › tests/e2e/checkout.spec.ts:89:3 › Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart @workflow (239ms)
-  ✓  101 [chromium] › tests/e2e/checkout.spec.ts:97:3 › Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand @workflow (223ms)
+  ✓   93 [chromium] › tests/e2e/bypass-ui.spec.ts:60:3 › Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step @bypass (826ms)
+  ✘   96 [chromium] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass (442ms)
+  ✓   97 [chromium] › tests/e2e/checkout.spec.ts:6:3 › Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly @workflow @critical (861ms)
+  ✓   98 [chromium] › tests/e2e/checkout.spec.ts:53:3 › Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in @workflow (513ms)
+  ✓   99 [chromium] › tests/e2e/checkout.spec.ts:65:3 › Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads @workflow (475ms)
+  ✓  100 [chromium] › tests/e2e/checkout.spec.ts:93:3 › Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart @workflow (232ms)
+  ✓  101 [chromium] › tests/e2e/checkout.spec.ts:101:3 › Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand @workflow (222ms)
   ✘   95 [chromium] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass (4.2s)
-  ✓  102 [chromium] › tests/e2e/checkout.spec.ts:103:3 › Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused @workflow (1.1s)
-  ✓  103 [chromium] › tests/e2e/checkout.spec.ts:119:3 › Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there @workflow (827ms)
-  ✓  104 [chromium] › tests/e2e/checkout.spec.ts:131:3 › Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered @workflow @critical (984ms)
-  ✓  105 [chromium] › tests/e2e/checkout.spec.ts:152:3 › Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms @workflow (473ms)
-  ✘   89 [chromium] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth (8.8s)
-  ✓  107 [chromium] › tests/e2e/network.spec.ts:10:3 › Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable @network (191ms)
-  ✓  108 [chromium] › tests/e2e/network.spec.ts:27:3 › Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online @network (465ms)
-  ✓  109 [chromium] › tests/e2e/network.spec.ts:19:3 › Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page @network (228ms)
-  ✓  111 [chromium] › tests/e2e/network.spec.ts:56:3 › Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry @network (665ms)
+  ✓  102 [chromium] › tests/e2e/checkout.spec.ts:107:3 › Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused @workflow (1.0s)
+  ✓  103 [chromium] › tests/e2e/checkout.spec.ts:123:3 › Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there @workflow (871ms)
+  ✓  104 [chromium] › tests/e2e/checkout.spec.ts:135:3 › Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered @workflow @critical (881ms)
+  ✓  105 [chromium] › tests/e2e/checkout.spec.ts:156:3 › Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms @workflow (446ms)
+  ✓  107 [chromium] › tests/e2e/network.spec.ts:10:3 › Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable @network (194ms)
+  ✘   89 [chromium] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth (9.0s)
+  ✓  108 [chromium] › tests/e2e/network.spec.ts:19:3 › Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page @network (153ms)
+  ✓  110 [chromium] › tests/e2e/network.spec.ts:27:3 › Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online @network (505ms)
+  ✓  111 [chromium] › tests/e2e/network.spec.ts:56:3 › Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry @network (612ms)
   ✘   94 [chromium] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass (8.8s)
-  ✘  106 [chromium] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow (8.6s)
-  ✘  110 [chromium] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical (8.7s)
+  ✘  106 [chromium] › tests/e2e/checkout.spec.ts:169:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow (8.5s)
+  ✘  109 [chromium] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical (8.5s)
+  ✓  115 [chromium] › tests/e2e/network.spec.ts:108:3 › Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept @network (964ms)
   ✘  112 [chromium] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network (8.5s)
-  ✓  115 [chromium] › tests/e2e/network.spec.ts:108:3 › Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept @network (1.0s)
-  ✓  116 [chromium] › tests/e2e/network.spec.ts:120:3 › Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits @network (841ms)
-  ✘  113 [chromium] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network (8.7s)
-  ✓  117 [chromium] › tests/e2e/network.spec.ts:135:3 › Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created @network (798ms)
-  ✓  118 [chromium] › tests/e2e/network.spec.ts:147:3 › Network failures › TC-NET-12 product that no longer exists shows "Product not found" @network (281ms)
+  ✓  116 [chromium] › tests/e2e/network.spec.ts:120:3 › Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits @network (511ms)
+  ✓  118 [chromium] › tests/e2e/network.spec.ts:147:3 › Network failures › TC-NET-12 product that no longer exists shows "Product not found" @network (417ms)
+  ✘  113 [chromium] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network (8.5s)
+  ✓  117 [chromium] › tests/e2e/network.spec.ts:135:3 › Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created @network (688ms)
+  ✓  119 [chromium] › tests/e2e/session.spec.ts:10:3 › Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out @session (225ms)
+  ✓  114 [chromium] › tests/e2e/network.spec.ts:96:3 › Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product @network (3.2s)
 [WebServer] [proshop] JsonWebTokenError: invalid signature
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -137,42 +139,7 @@ Data Imported!
 [WebServer]     at next (./app/node_modules/express/lib/router/route.js:140:7)
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer] [proshop] JsonWebTokenError: invalid signature
-[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
-[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
-[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
-[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
-[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
-[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
-[WebServer] [proshop] JsonWebTokenError: invalid signature
-[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
-[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
-[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
-[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
-[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
-[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
-  ✓  119 [chromium] › tests/e2e/session.spec.ts:22:3 › Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data @session (746ms)
-  ✓  114 [chromium] › tests/e2e/network.spec.ts:96:3 › Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product @network (3.4s)
-  ✓  120 [chromium] › tests/e2e/session.spec.ts:35:3 › Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected @session (680ms)
-[WebServer] [proshop] JsonWebTokenError: invalid signature
-[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
-[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
-[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
-[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
-[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
-[WebServer]     at next (./app/node_modules/express/lib/router/route.js:140:7)
-[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+  ✓  120 [chromium] › tests/e2e/session.spec.ts:46:3 › Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example "abc123") is rejected @session (329ms)
 [WebServer] [proshop] JsonWebTokenError: jwt signature is required
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:109:19
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -184,8 +151,29 @@ Data Imported!
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
 [WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
-  ✓  121 [chromium] › tests/e2e/session.spec.ts:10:3 › Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out @session (626ms)
-  ✓  122 [chromium] › tests/e2e/session.spec.ts:46:3 › Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example "abc123") is rejected @session (611ms)
+  ✓  122 [chromium] › tests/e2e/session.spec.ts:52:3 › Session data manipulation › TC-SES-05 unsigned "alg: none" token is rejected @session (465ms)
+[WebServer] [proshop] JsonWebTokenError: invalid signature
+[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
+[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
+[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
+[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
+[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
+[WebServer]     at next (./app/node_modules/express/lib/router/route.js:140:7)
+[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer] [proshop] JsonWebTokenError: invalid signature
+[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
+[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
+[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
+[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
+[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
+[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
 [WebServer] [proshop] TokenExpiredError: jwt expired
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:190:21
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -197,9 +185,19 @@ Data Imported!
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
 [WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15 {
-[WebServer]   expiredAt: 2026-11-27T08:08:04.000Z
+[WebServer]   expiredAt: 2026-11-27T08:15:19.000Z
 [WebServer] }
-  ✓  124 [chromium] › tests/e2e/session.spec.ts:52:3 › Session data manipulation › TC-SES-05 unsigned "alg: none" token is rejected @session (532ms)
+[WebServer] [proshop] JsonWebTokenError: invalid signature
+[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
+[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
+[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
+[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
+[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
+[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
 [WebServer] [proshop] TokenExpiredError: jwt expired
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:190:21
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -211,77 +209,81 @@ Data Imported!
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
 [WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15 {
-[WebServer]   expiredAt: 2026-11-27T08:08:04.000Z
+[WebServer]   expiredAt: 2026-11-27T08:15:19.000Z
 [WebServer] }
-  ✓  123 [chromium] › tests/e2e/session.spec.ts:58:3 › Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again @session (705ms)
-  ✓  125 [chromium] › tests/e2e/session.spec.ts:67:3 › Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in @session (1.3s)
-  ✘  127 [chromium] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above the stock edited into the stored cart is refused by the server @session (1.6s)
-  ✓  126 [chromium] › tests/e2e/session.spec.ts:74:3 › Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price @session (1.7s)
-  ✓  128 [chromium] › tests/e2e/session.spec.ts:103:3 › Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser @session (2.1s)
-  ✓  130 [chromium] › tests/e2e/unauthorized.spec.ts:16:3 › Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page @security (564ms)
-  ✓  129 [chromium] › tests/e2e/session.spec.ts:120:3 › Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user @session (1.9s)
-  ✓  133 [chromium] › tests/e2e/unauthorized.spec.ts:9:3 › Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page @security (627ms)
-  ✓  131 [chromium] › tests/e2e/unauthorized.spec.ts:23:3 › Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu @security (1.1s)
-  ✓  135 [chromium] › tests/e2e/validation.spec.ts:8:3 › Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent @validation (485ms)
-  ✓  136 [chromium] › tests/e2e/validation.spec.ts:17:3 › Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent @validation (419ms)
-  ✓  134 [chromium] › tests/e2e/unauthorized.spec.ts:51:3 › Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile @security (630ms)
-  ✘  137 [chromium] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation (278ms)
-  ✓  138 [chromium] › tests/e2e/validation.spec.ts:35:3 › Form validation › TC-VAL-04 shipping form requires every field @validation (608ms)
-  ✓  140 [chromium] › tests/e2e/validation.spec.ts:68:3 › Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise @validation (448ms)
-  ✓  141 [chromium] › tests/e2e/validation.spec.ts:54:3 › Form validation › TC-VAL-06 review form requires a rating and a comment @validation (939ms)
-  ✘  142 [chromium] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation (775ms)
-  ✘  143 [chromium] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation (560ms)
-  ✘  144 [chromium] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation (614ms)
-  ✘  132 [chromium] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security (8.9s)
-  ✓  146 [webkit] › tests/e2e/admin.spec.ts:10:3 › Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details @admin (1.9s)
-  ✘  139 [chromium] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation (9.1s)
-  ✓  147 [webkit] › tests/e2e/admin.spec.ts:55:3 › Admin management › TC-ADM-03 admin renames a customer and grants admin rights @admin (1.5s)
-  ✓  148 [webkit] › tests/e2e/admin.spec.ts:45:3 › Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue @admin (1.0s)
-  ✓  150 [webkit] › tests/e2e/admin.spec.ts:110:3 › Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total @admin (1.1s)
-  ✘  149 [webkit] › tests/e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image @admin (1.3s)
-  ✓  151 [webkit] › tests/e2e/admin.spec.ts:74:3 › Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action @admin (1.2s)
-  ✓  152 [webkit] › tests/e2e/auth.spec.ts:6:3 › Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database @auth (922ms)
-  ✘  145 [chromium] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation (8.4s)
-  ✓  155 [webkit] › tests/e2e/auth.spec.ts:50:3 › Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message @auth (968ms)
-  ✓  154 [webkit] › tests/e2e/auth.spec.ts:36:3 › Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again @auth (1.2s)
-  ✓  153 [webkit] › tests/e2e/auth.spec.ts:22:3 › Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict @auth (1.3s)
-  ✓  157 [webkit] › tests/e2e/auth.spec.ts:64:3 › Registration and authentication › TC-AUTH-06 registering an email that already exists is refused @auth (922ms)
-  ✓  158 [webkit] › tests/e2e/auth.spec.ts:71:3 › Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent @auth (813ms)
-  ✓  159 [webkit] › tests/e2e/auth.spec.ts:79:3 › Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point) @auth (1.1s)
-  ✓  156 [webkit] › tests/e2e/auth.spec.ts:58:3 › Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration) @auth (1.3s)
-  ✓  161 [webkit] › tests/e2e/auth.spec.ts:102:3 › Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works @auth (1.7s)
-  ✓  160 [webkit] › tests/e2e/auth.spec.ts:86:3 › Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted @auth (1.8s)
-  ✓  162 [webkit] › tests/e2e/auth.spec.ts:116:3 › Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab @auth (1.8s)
-  ✘  164 [webkit] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass (1.3s)
-  ✘  165 [webkit] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass (1.5s)
-  ✘  166 [webkit] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass (1.2s)
-  ✓  167 [webkit] › tests/e2e/bypass-ui.spec.ts:60:3 › Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step @bypass (1.7s)
-  ✘  170 [webkit] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass (664ms)
+  ✓  121 [chromium] › tests/e2e/session.spec.ts:35:3 › Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected @session (1.1s)
+  ✓  123 [chromium] › tests/e2e/session.spec.ts:58:3 › Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again @session (867ms)
+  ✓  125 [chromium] › tests/e2e/session.spec.ts:67:3 › Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in @session (614ms)
+  ✓  124 [chromium] › tests/e2e/session.spec.ts:22:3 › Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data @session (832ms)
+  ✓  126 [chromium] › tests/e2e/session.spec.ts:74:3 › Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price @session (1.4s)
+  ✘  127 [chromium] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above the stock edited into the stored cart is refused by the server @session (1.5s)
+  ✓  130 [chromium] › tests/e2e/unauthorized.spec.ts:9:3 › Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page @security (449ms)
+  ✓  128 [chromium] › tests/e2e/session.spec.ts:103:3 › Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser @session (1.7s)
+  ✓  129 [chromium] › tests/e2e/session.spec.ts:120:3 › Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user @session (1.7s)
+  ✓  133 [chromium] › tests/e2e/unauthorized.spec.ts:51:3 › Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile @security (995ms)
+  ✓  134 [chromium] › tests/e2e/unauthorized.spec.ts:16:3 › Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page @security (648ms)
+  ✓  131 [chromium] › tests/e2e/unauthorized.spec.ts:23:3 › Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu @security (1.2s)
+  ✓  135 [chromium] › tests/e2e/validation.spec.ts:8:3 › Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent @validation (303ms)
+  ✓  136 [chromium] › tests/e2e/validation.spec.ts:17:3 › Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent @validation (346ms)
+  ✘  137 [chromium] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation (274ms)
+  ✓  138 [chromium] › tests/e2e/validation.spec.ts:35:3 › Form validation › TC-VAL-04 shipping form requires every field @validation (578ms)
+  ✓  140 [chromium] › tests/e2e/validation.spec.ts:68:3 › Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise @validation (458ms)
+  ✓  141 [chromium] › tests/e2e/validation.spec.ts:54:3 › Form validation › TC-VAL-06 review form requires a rating and a comment @validation (824ms)
+  ✘  142 [chromium] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation (584ms)
+  ✘  143 [chromium] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation (497ms)
+  ✘  144 [chromium] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation (605ms)
+  ✓  146 [webkit] › tests/e2e/admin.spec.ts:10:3 › Admin management › TC-ADM-01 admin creates a product, edits its details and customers see the new details @admin (1.6s)
+  ✓  147 [webkit] › tests/e2e/admin.spec.ts:45:3 › Admin management › TC-ADM-02 admin deletes a product and it disappears from the catalogue @admin (622ms)
+  ✓  148 [webkit] › tests/e2e/admin.spec.ts:55:3 › Admin management › TC-ADM-03 admin renames a customer and grants admin rights @admin (996ms)
+  ✓  149 [webkit] › tests/e2e/admin.spec.ts:74:3 › Admin management › TC-ADM-04 admin deletes a customer account; admin accounts offer no delete action @admin (645ms)
+  ✘  132 [chromium] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security (9.0s)
+  ✘  150 [webkit] › tests/e2e/admin.spec.ts:87:3 › Admin management › TC-ADM-06 admin uploads a product image and the shop serves that image @admin (689ms)
+  ✘  139 [chromium] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation (9.0s)
+  ✓  151 [webkit] › tests/e2e/admin.spec.ts:110:3 › Admin management › TC-ADM-05 admin order list shows every customer order with its buyer and total @admin (860ms)
+  ✓  152 [webkit] › tests/e2e/auth.spec.ts:6:3 › Registration and authentication › TC-AUTH-01 new visitor registers and is signed in; account is stored in the database @auth (969ms)
+  ✓  153 [webkit] › tests/e2e/auth.spec.ts:36:3 › Registration and authentication › TC-AUTH-03 logout ends the session in the browser and protected pages need login again @auth (1.1s)
+  ✓  156 [webkit] › tests/e2e/auth.spec.ts:58:3 › Registration and authentication › TC-AUTH-05 unknown email gets the same message as a wrong password (no account enumeration) @auth (561ms)
+  ✓  155 [webkit] › tests/e2e/auth.spec.ts:50:3 › Registration and authentication › TC-AUTH-04 wrong password is rejected with a generic message @auth (857ms)
+  ✓  154 [webkit] › tests/e2e/auth.spec.ts:22:3 › Registration and authentication › TC-AUTH-02 registered user logs in; session cookie is HttpOnly and SameSite=Strict @auth (1.2s)
+  ✘  145 [chromium] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation (8.5s)
+  ✓  158 [webkit] › tests/e2e/auth.spec.ts:71:3 › Registration and authentication › TC-AUTH-07 mismatched password confirmation is caught before any request is sent @auth (634ms)
+  ✓  157 [webkit] › tests/e2e/auth.spec.ts:64:3 › Registration and authentication › TC-AUTH-06 registering an email that already exists is refused @auth (675ms)
+  ✓  159 [webkit] › tests/e2e/auth.spec.ts:79:3 › Registration and authentication › TC-AUTH-08 login honours the redirect parameter (checkout entry point) @auth (714ms)
+  ✓  161 [webkit] › tests/e2e/auth.spec.ts:116:3 › Registration and authentication › TC-AUTH-11 session survives a page reload and is shared with a new tab @auth (1.5s)
+  ✓  160 [webkit] › tests/e2e/auth.spec.ts:102:3 › Registration and authentication › TC-AUTH-10 user changes password; old password stops working and the new one works @auth (1.7s)
+  ✓  163 [webkit] › tests/e2e/auth.spec.ts:86:3 › Registration and authentication › TC-AUTH-09 user updates their name on the profile page; change is persisted @auth (2.1s)
+  ✘  164 [webkit] › tests/e2e/bypass-ui.spec.ts:9:3 › Bypass testing via the UI › TC-BYP-UI-01 [value] review rating rewritten in transit to 100 (select only offers 1-5) is refused @bypass (1.5s)
+  ✘  165 [webkit] › tests/e2e/bypass-ui.spec.ts:25:3 › Bypass testing via the UI › TC-BYP-UI-02 [value] extra quantity option injected into the DOM cannot order more than the stock @bypass (1.7s)
+  ✘  166 [webkit] › tests/e2e/bypass-ui.spec.ts:41:3 › Bypass testing via the UI › TC-BYP-UI-03 [control] re-enabling the disabled "Add To Cart" of a sold-out product cannot produce an order @bypass (1.0s)
+  ✓  167 [webkit] › tests/e2e/bypass-ui.spec.ts:60:3 › Bypass testing via the UI › TC-BYP-UI-04 [control] skipping checkout steps by typing URLs sends the user back to the missing step @bypass (1.6s)
+  ✘  170 [webkit] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass (645ms)
   ✓  171 [webkit] › tests/e2e/checkout.spec.ts:6:3 › Shopping and checkout workflow › TC-WF-01 new customer registers, searches, buys 2 items and the order is stored correctly @workflow @critical (1.2s)
-  ✓  172 [webkit] › tests/e2e/checkout.spec.ts:52:3 › Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in @workflow (676ms)
-  ✘  163 [webkit] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth (9.1s)
-  ✘  169 [webkit] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass (5.2s)
-  ✓  173 [webkit] › tests/e2e/checkout.spec.ts:64:3 › Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads @workflow (771ms)
-  ✓  174 [webkit] › tests/e2e/checkout.spec.ts:89:3 › Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart @workflow (972ms)
-  ✓  176 [webkit] › tests/e2e/checkout.spec.ts:97:3 › Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand @workflow (761ms)
-  ✓  175 [webkit] › tests/e2e/checkout.spec.ts:103:3 › Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused @workflow (1.6s)
-  ✓  179 [webkit] › tests/e2e/checkout.spec.ts:152:3 › Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms @workflow (766ms)
-  ✓  177 [webkit] › tests/e2e/checkout.spec.ts:119:3 › Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there @workflow (1.3s)
-  ✓  178 [webkit] › tests/e2e/checkout.spec.ts:131:3 › Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered @workflow @critical (1.6s)
-  ✓  181 [webkit] › tests/e2e/network.spec.ts:10:3 › Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable @network (514ms)
-  ✓  182 [webkit] › tests/e2e/network.spec.ts:19:3 › Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page @network (532ms)
-  ✓  183 [webkit] › tests/e2e/network.spec.ts:27:3 › Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online @network (953ms)
-  ✘  168 [webkit] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass (9.8s)
-  ✓  185 [webkit] › tests/e2e/network.spec.ts:56:3 › Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry @network (1.3s)
-  ✘  180 [webkit] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow (9.0s)
-  ✘  184 [webkit] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical (9.4s)
-  ✘  187 [webkit] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network (8.9s)
-  ✓  189 [webkit] › tests/e2e/network.spec.ts:108:3 › Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept @network (979ms)
-  ✘  186 [webkit] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network (9.0s)
-  ✓  190 [webkit] › tests/e2e/network.spec.ts:135:3 › Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created @network (957ms)
-  ✓  188 [webkit] › tests/e2e/network.spec.ts:96:3 › Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product @network (3.7s)
-  ✓  193 [webkit] › tests/e2e/session.spec.ts:10:3 › Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out @session (695ms)
-  ✓  191 [webkit] › tests/e2e/network.spec.ts:120:3 › Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits @network (1.5s)
+  ✘  162 [webkit] › tests/e2e/auth.spec.ts:127:3 › Registration and authentication › TC-AUTH-12 email addresses are case-insensitive at login @auth (8.8s)
+  ✓  172 [webkit] › tests/e2e/checkout.spec.ts:53:3 › Shopping and checkout workflow › TC-WF-02 guest can fill a cart but must sign in to check out; the cart survives sign-in @workflow (674ms)
+  ✘  169 [webkit] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass (5.1s)
+  ✓  173 [webkit] › tests/e2e/checkout.spec.ts:93:3 › Shopping and checkout workflow › TC-WF-04 out-of-stock product cannot be added to the cart @workflow (468ms)
+  ✓  174 [webkit] › tests/e2e/checkout.spec.ts:65:3 › Shopping and checkout workflow › TC-WF-03 cart quantities can be changed and items removed; cart persists across reloads @workflow (1.5s)
+  ✓  175 [webkit] › tests/e2e/checkout.spec.ts:107:3 › Shopping and checkout workflow › TC-WF-06 customer reviews a product; rating and review count update; a second review is refused @workflow (1.4s)
+  ✓  176 [webkit] › tests/e2e/checkout.spec.ts:101:3 › Shopping and checkout workflow › TC-WF-05 quantity choices are limited to the stock on hand @workflow (920ms)
+  ✓  179 [webkit] › tests/e2e/checkout.spec.ts:156:3 › Shopping and checkout workflow › TC-WF-09 product search finds matches and shows nothing for unknown terms @workflow (892ms)
+  ✓  177 [webkit] › tests/e2e/checkout.spec.ts:123:3 › Shopping and checkout workflow › TC-WF-07 placed orders are listed in the customer profile and open from there @workflow (1.2s)
+  ✓  178 [webkit] › tests/e2e/checkout.spec.ts:135:3 › Shopping and checkout workflow › TC-WF-08 paid order is marked delivered by an admin and the customer sees it delivered @workflow @critical (1.3s)
+  ✓  181 [webkit] › tests/e2e/network.spec.ts:10:3 › Network failures › TC-NET-01 product list API returns 500: the server message is shown and the app stays usable @network (453ms)
+  ✓  182 [webkit] › tests/e2e/network.spec.ts:19:3 › Network failures › TC-NET-02 product list request fails at network level: an error is shown instead of a blank page @network (402ms)
+  ✓  183 [webkit] › tests/e2e/network.spec.ts:27:3 › Network failures › TC-NET-03 login while offline shows an error and keeps the form; login works once back online @network (840ms)
+  ✘  168 [webkit] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass (9.7s)
+  ✓  185 [webkit] › tests/e2e/network.spec.ts:56:3 › Network failures › TC-NET-05 server error while placing an order: the reason is shown and the user can retry @network (859ms)
+  ✘  180 [webkit] › tests/e2e/checkout.spec.ts:169:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow (8.8s)
+  ✘  184 [webkit] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical (9.0s)
+  ✘  186 [webkit] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network (8.8s)
+  ✓  189 [webkit] › tests/e2e/network.spec.ts:108:3 › Network failures › TC-NET-09 review submission fails on the server: error toast shown and the typed review is kept @network (1.1s)
+  ✘  187 [webkit] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network (8.9s)
+  ✓  190 [webkit] › tests/e2e/network.spec.ts:135:3 › Network failures › TC-NET-11 session expires just before placing an order: user is sent to log in and no order is created @network (1.1s)
+  ✓  191 [webkit] › tests/e2e/network.spec.ts:120:3 › Network failures › TC-NET-10 admin product update is lost in transit: error shown, admin stays on the form with the edits @network (1.1s)
+  ✓  193 [webkit] › tests/e2e/session.spec.ts:10:3 › Session data manipulation › TC-SES-01 forged userInfo in localStorage without a server session gets no data and is logged out @session (726ms)
+  ✓  192 [webkit] › tests/e2e/network.spec.ts:147:3 › Network failures › TC-NET-12 product that no longer exists shows "Product not found" @network (951ms)
+  ✓  188 [webkit] › tests/e2e/network.spec.ts:96:3 › Network failures › TC-NET-08 slow product details response shows a loading indicator, then the product @network (3.9s)
+  ✓  194 [webkit] › tests/e2e/session.spec.ts:22:3 › Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data @session (1.3s)
 [WebServer] [proshop] JsonWebTokenError: invalid signature
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -315,21 +317,7 @@ Data Imported!
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
 [WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
-  ✓  196 [webkit] › tests/e2e/session.spec.ts:46:3 › Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example "abc123") is rejected @session (1.4s)
-  ✓  192 [webkit] › tests/e2e/network.spec.ts:147:3 › Network failures › TC-NET-12 product that no longer exists shows "Product not found" @network (2.3s)
-[WebServer] [proshop] JsonWebTokenError: invalid signature
-[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
-[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
-[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
-[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
-[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
-[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
-[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
-[WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
-  ✓  195 [webkit] › tests/e2e/session.spec.ts:35:3 › Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected @session (2.0s)
-  ✓  194 [webkit] › tests/e2e/session.spec.ts:22:3 › Session data manipulation › TC-SES-02 customer who flips isAdmin=true in localStorage still gets no admin data @session (2.1s)
+  ✓  196 [webkit] › tests/e2e/session.spec.ts:46:3 › Session data manipulation › TC-SES-04 token signed with a guessable secret (the README example "abc123") is rejected @session (917ms)
 [WebServer] [proshop] JsonWebTokenError: jwt signature is required
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:109:19
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -341,7 +329,19 @@ Data Imported!
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
 [WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
-  ✓  197 [webkit] › tests/e2e/session.spec.ts:52:3 › Session data manipulation › TC-SES-05 unsigned "alg: none" token is rejected @session (1.7s)
+[WebServer] [proshop] JsonWebTokenError: invalid signature
+[WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:171:19
+[WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
+[WebServer]     at module.exports [as verify] (./app/node_modules/jsonwebtoken/verify.js:101:10)
+[WebServer]     at file://../proshop-original/app/backend/middleware/authMiddleware.js:14:27
+[WebServer]     at file://../proshop-original/app/backend/middleware/asyncHandler.js:2:19
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer]     at next (./app/node_modules/express/lib/router/route.js:144:13)
+[WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
+[WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
+[WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15
+  ✓  195 [webkit] › tests/e2e/session.spec.ts:35:3 › Session data manipulation › TC-SES-03 session cookie whose payload is edited to another user id is rejected @session (1.3s)
+  ✓  197 [webkit] › tests/e2e/session.spec.ts:52:3 › Session data manipulation › TC-SES-05 unsigned "alg: none" token is rejected @session (781ms)
 [WebServer] [proshop] TokenExpiredError: jwt expired
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:190:21
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -353,9 +353,8 @@ Data Imported!
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
 [WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15 {
-[WebServer]   expiredAt: 2026-11-27T08:08:52.000Z
+[WebServer]   expiredAt: 2026-11-27T08:16:02.000Z
 [WebServer] }
-  ✓  198 [webkit] › tests/e2e/session.spec.ts:67:3 › Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in @session (1.6s)
 [WebServer] [proshop] TokenExpiredError: jwt expired
 [WebServer]     at ./app/node_modules/jsonwebtoken/verify.js:190:21
 [WebServer]     at getSecret (./app/node_modules/jsonwebtoken/verify.js:97:14)
@@ -367,28 +366,29 @@ Data Imported!
 [WebServer]     at Route.dispatch (./app/node_modules/express/lib/router/route.js:114:3)
 [WebServer]     at Layer.handle [as handle_request] (./app/node_modules/express/lib/router/layer.js:95:5)
 [WebServer]     at ./app/node_modules/express/lib/router/index.js:284:15 {
-[WebServer]   expiredAt: 2026-11-27T08:08:52.000Z
+[WebServer]   expiredAt: 2026-11-27T08:16:02.000Z
 [WebServer] }
-  ✓  199 [webkit] › tests/e2e/session.spec.ts:58:3 › Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again @session (1.8s)
-  ✓  200 [webkit] › tests/e2e/session.spec.ts:74:3 › Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price @session (2.3s)
-  ✓  204 [webkit] › tests/e2e/unauthorized.spec.ts:9:3 › Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page @security (869ms)
-  ✘  201 [webkit] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above the stock edited into the stored cart is refused by the server @session (1.8s)
-  ✓  202 [webkit] › tests/e2e/session.spec.ts:103:3 › Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser @session (2.2s)
-  ✓  203 [webkit] › tests/e2e/session.spec.ts:120:3 › Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user @session (2.2s)
-  ✓  205 [webkit] › tests/e2e/unauthorized.spec.ts:16:3 › Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page @security (834ms)
-  ✓  208 [webkit] › tests/e2e/validation.spec.ts:8:3 › Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent @validation (961ms)
-  ✓  207 [webkit] › tests/e2e/unauthorized.spec.ts:51:3 › Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile @security (1.1s)
-  ✓  210 [webkit] › tests/e2e/validation.spec.ts:17:3 › Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent @validation (636ms)
-  ✘  211 [webkit] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation (550ms)
-  ✓  212 [webkit] › tests/e2e/validation.spec.ts:35:3 › Form validation › TC-VAL-04 shipping form requires every field @validation (1.3s)
-  ✓  209 [webkit] › tests/e2e/unauthorized.spec.ts:23:3 › Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu @security (1.9s)
-  ✓  215 [webkit] › tests/e2e/validation.spec.ts:68:3 › Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise @validation (1.1s)
-  ✓  214 [webkit] › tests/e2e/validation.spec.ts:54:3 › Form validation › TC-VAL-06 review form requires a rating and a comment @validation (1.6s)
-  ✘  216 [webkit] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation (974ms)
-  ✘  217 [webkit] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation (1.0s)
-  ✘  218 [webkit] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation (1.1s)
-  ✘  206 [webkit] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security (9.4s)
-  ✘  213 [webkit] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation (9.9s)
+  ✓  198 [webkit] › tests/e2e/session.spec.ts:58:3 › Session data manipulation › TC-SES-06 expired session token is rejected and the UI sends the user to log in again @session (1.6s)
+  ✓  199 [webkit] › tests/e2e/session.spec.ts:67:3 › Session data manipulation › TC-SES-07 server session cookie removed while the browser still believes it is logged in @session (1.4s)
+  ✓  201 [webkit] › tests/e2e/session.spec.ts:74:3 › Session data manipulation › TC-SES-08 price edited in the stored cart is ignored; the order is charged at catalogue price @session (1.5s)
+  ✘  200 [webkit] › tests/e2e/session.spec.ts:91:3 › Session data manipulation › TC-SES-09 quantity above the stock edited into the stored cart is refused by the server @session (1.6s)
+  ✓  204 [webkit] › tests/e2e/unauthorized.spec.ts:9:3 › Unauthorized access (UI) › TC-UA-01 guest is sent to the login page from every customer-only page @security (879ms)
+  ✓  202 [webkit] › tests/e2e/session.spec.ts:103:3 › Session data manipulation › TC-SES-10 cart and shipping details are not inherited by the next user of the same browser @session (1.9s)
+  ✓  203 [webkit] › tests/e2e/session.spec.ts:120:3 › Session data manipulation › TC-SES-11 replaying a recorded user session: anonymous replay is refused, replay by another user stays bound to that user @session (2.0s)
+  ✓  205 [webkit] › tests/e2e/unauthorized.spec.ts:23:3 › Unauthorized access (UI) › TC-UA-03 signed-in customer cannot open admin pages and sees no admin menu @security (2.0s)
+  ✓  206 [webkit] › tests/e2e/unauthorized.spec.ts:16:3 › Unauthorized access (UI) › TC-UA-02 guest is sent to the login page from every admin page @security (1.2s)
+  ✓  208 [webkit] › tests/e2e/unauthorized.spec.ts:51:3 › Unauthorized access (UI) › TC-UA-05 after logout the browser Back button does not reveal the profile @security (1.3s)
+  ✘  211 [webkit] › tests/e2e/validation.spec.ts:25:3 › Form validation › TC-VAL-03 submitting an empty registration form gives a clear validation message, not a server error @validation (436ms)
+  ✓  210 [webkit] › tests/e2e/validation.spec.ts:17:3 › Form validation › TC-VAL-02 registration with a malformed email is blocked in the browser; nothing is sent @validation (607ms)
+  ✓  209 [webkit] › tests/e2e/validation.spec.ts:8:3 › Form validation › TC-VAL-01 login with a malformed email is blocked in the browser; nothing is sent @validation (781ms)
+  ✓  213 [webkit] › tests/e2e/validation.spec.ts:54:3 › Form validation › TC-VAL-06 review form requires a rating and a comment @validation (1.1s)
+  ✓  215 [webkit] › tests/e2e/validation.spec.ts:68:3 › Form validation › TC-VAL-07 profile password and confirmation must match; nothing is saved otherwise @validation (684ms)
+  ✓  214 [webkit] › tests/e2e/validation.spec.ts:35:3 › Form validation › TC-VAL-04 shipping form requires every field @validation (1.1s)
+  ✘  216 [webkit] › tests/e2e/validation.spec.ts:79:3 › Form validation › TC-VAL-08 changing the profile email to one already registered gives a clear message, not a server error @validation (932ms)
+  ✘  217 [webkit] › tests/e2e/validation.spec.ts:92:3 › Form validation › TC-VAL-09 admin cannot save a product with a negative price or stock @validation (951ms)
+  ✘  218 [webkit] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation (1.0s)
+  ✘  207 [webkit] › tests/e2e/unauthorized.spec.ts:35:3 › Unauthorized access (UI) › TC-UA-04 customer cannot open another customer's order page @security (9.6s)
+  ✘  212 [webkit] › tests/e2e/validation.spec.ts:45:3 › Form validation › TC-VAL-05 shipping address made only of spaces is rejected @validation (9.6s)
   ✘  219 [webkit] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation (8.8s)
 [WebServer] [proshop] file://../proshop-original/app/backend/routes/uploadRoutes.js:44
 [WebServer]       image: `/${req.file.path}`,
@@ -404,7 +404,7 @@ Data Imported!
 [WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:88:21)
 [WebServer] 
 [WebServer] Node.js v22.22.2
-[WebServer] [proshop] (node:17429) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[WebServer] [proshop] (node:19803) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 [WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
   ✘  220 [destructive] › tests/destructive/upload-robustness.spec.ts:6:1 › TC-DES-01 upload request without a file is rejected with 400 and the server keeps running @security (1.6s)
 
@@ -547,7 +547,7 @@ Data Imported!
 
     Expected path: not "password"
 
-    Received value: "$2a$10$cJtHdRRg2kTLJqPz39lx0e.bvGq2rJU4UAU4G9YjMlhX6qSs4w3Iq"
+    Received value: "$2a$10$vSrdIJ7Wjqjy1X2x9kjWDeT4M7UqIDToXvgMfxNVsw9Fih0pbZI8m"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -564,7 +564,7 @@ Data Imported!
 
     Expected path: not "password"
 
-    Received value: "$2a$10$O8YCLydIRiO6ZL5AAjesiuaNlsGlVLdmfo0leDwvQHgSSFawfwyBe"
+    Received value: "$2a$10$kaZjOweVg2yi3xo5VOhVQeKUJWe5DsfyKyo22aieKA7UvzGRyEdfO"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -581,7 +581,7 @@ Data Imported!
 
     Expected path: not "password"
 
-    Received value: "$2a$10$PTQ9OF/VVuHcuLx/QXuyNOiW968bHu2dNvq0h3QBYslfSUrM4J6KC"
+    Received value: "$2a$10$orn6kyUwXgbcFNV.N73PbuoGhEykyel2fCWbPETv0eJN30sNqBr6e"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -592,13 +592,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp8zuoct617r2uy@e2e.test
+    Error: user umwypic4nep31qsbz6@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$Z1sGE0jBK/TOtlluLt6EYe0e0etv9/zCXnYFMM74QvJZJy1vrQLOu"
+    Received value: "$2a$10$hXRuPikCbzVNj9I3B9xBxumZHeNX0FcoHv6h1mbC5OCq5SnXHAF2y"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -609,13 +609,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp8zuoct510ed1i@e2e.test
+    Error: user umwypic4rep4158ncs@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$ZUz1md5SmSig.ve2/PtUOO5k4fr2TiVEtnAjUoGwf4oxXfrAoQxnK"
+    Received value: "$2a$10$jOmjNvR7cxwvUxsxb.GEhOwas5aKN7L1B3z6gMLoTQjW6FedIt92u"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -626,13 +626,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp8zuuct71tufhl@e2e.test
+    Error: user umwypic4vep21af7vz@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$2lLbSiCUtr4NsCAUd6GHneSr/UMkUphH0lWcrHbalx8n/FavdQBDa"
+    Received value: "$2a$10$6Owq8CGRNpC2jOFDhQEzKeZSbqEWz7S7DrCMBR3yii9E6B2RB8by."
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -643,13 +643,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp9063ct73tafjz@e2e.test
+    Error: user umwypicftep43yqvwu@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$gAMVRCWJtv.1tKWZK/01ceS7OSctZtzgzdFFSCLsBM.davqLDbjA6"
+    Received value: "$2a$10$u2uKuQAMa.wQtvEm7QnrYu7q4xo0PeK0vRF72JPjdBRc4d8ryVBJ6"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -660,13 +660,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp9099ct53hjm4l@e2e.test
+    Error: user umwypicisep23izoub@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$.VLoXmZtKpxnowxNW8VfreFaLVBvMrxwBik1LXbXFOyZwSzQS1vaC"
+    Received value: "$2a$10$OLWWMAuRlEbqqszCk51kHOr29eD0wbgTTgbb3fKbOkfdrLgR52k16"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -677,13 +677,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp90ffctc17cn56@e2e.test
+    Error: user umwypicojep91z26fm@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$.0nXr0DiEGDkEBSN8ummIeuxhUeNxLCKMYZ10z2DViANtGSgM4St."
+    Received value: "$2a$10$Y7FPzmkfLjyO0oF6.YuwB.r4hE7FQw7uVIeUC4SneExzNBNeOYAGK"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -694,13 +694,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp90l8ctc3xehoc@e2e.test
+    Error: user umwypicubep9387pgx@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$rQQYOJWXFdw3w4j2rC7.VuqveEHDLh1lK4imcqTnxpk0IfpY9aJPO"
+    Received value: "$2a$10$EQzs59d/wxU0NVn5fkUruOiLVUBqh1g6wjRZMj0MkZaJ/4w8qHONS"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -711,13 +711,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp90o7ctd15i06i@e2e.test
+    Error: user umwypicxaepa130nyr@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$L3Up.eZ14enEbHLJtrwSGeEZm3UhR.jC5eQfvMuNsuPLWSaqOu85e"
+    Received value: "$2a$10$q5sv8hUIg1ehFKlRGOQInO4eb.ZH1vpX2xGx9GW4lRI6g1ZT9llcm"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -728,13 +728,13 @@ Data Imported!
       101 |
         at ./tests/api/access-control.api.spec.ts:98:66
 
-    Error: user umwyp90qhctf18sler@e2e.test
+    Error: user umwypiczdepc1aj9ko@e2e.test
 
     expect(received).not.toHaveProperty(path)
 
     Expected path: not "password"
 
-    Received value: "$2a$10$qyXKL94q.4URyiOmu6qr.eznbDv3RJIaV/Qcah07uYvlqvYSdhMta"
+    Received value: "$2a$10$GkrXP1j1qVRhOZcApLszM.SO0Xg.LSYiUE7s35selYbTwgKEaOGnu"
 
        96 |     const users = await res.json();
        97 |     expect(users.length).toBeGreaterThan(0);
@@ -1044,7 +1044,7 @@ Data Imported!
 
       Object {
     -   "image": "/images/sample.jpg",
-    -   "name": "Test Product pmwyp948pcuj2mwj0q",
+    -   "name": "Test Product pmwypig0ueq07g24wm",
     +   "image": "/images/evil.jpg",
     +   "name": "FREE GIFT - do not charge",
       }
@@ -2148,7 +2148,7 @@ Data Imported!
 
     Expected length: 1
     Received length: 2
-    Received array:  [{"__v": 0, "_id": "6b093a8f52094079a6a3e989", "createdAt": "2026-11-27T08:08:47.218Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093a8f52094079a6a3e98a", "image": "/images/sample.jpg", "name": "Test Product pmwyp9fkecy92g8sp7", "price": 89.99, "product": "6b093a8d52094079a6a3e946", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:08:47.218Z", "user": "6b093a8d52094079a6a3e936"}, {"__v": 0, "_id": "6b093a8f52094079a6a3e98c", "createdAt": "2026-11-27T08:08:47.218Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093a8f52094079a6a3e98d", "image": "/images/sample.jpg", "name": "Test Product pmwyp9fkecy92g8sp7", "price": 89.99, "product": "6b093a8d52094079a6a3e946", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:08:47.218Z", "user": "6b093a8d52094079a6a3e936"}]
+    Received array:  [{"__v": 0, "_id": "6b093c42a059127f0179faa9", "createdAt": "2026-11-27T08:16:02.591Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093c42a059127f0179faaa", "image": "/images/sample.jpg", "name": "Test Product pmwypirhbeui2cv1ch", "price": 89.99, "product": "6b093c40a059127f0179fa5f", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:16:02.591Z", "user": "6b093c40a059127f0179fa4f"}, {"__v": 0, "_id": "6b093c42a059127f0179faac", "createdAt": "2026-11-27T08:16:02.592Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093c42a059127f0179faad", "image": "/images/sample.jpg", "name": "Test Product pmwypirhbeui2cv1ch", "price": 89.99, "product": "6b093c40a059127f0179fa5f", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:16:02.592Z", "user": "6b093c40a059127f0179fa4f"}]
 
       86 |     await expect(page).toHaveURL(/\/order\/[a-f\d]{24}$/, { timeout: 10_000 });
       87 |     await page.waitForTimeout(1500); // let any second submission land
@@ -2203,7 +2203,7 @@ Data Imported!
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  57) [chromium] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+  57) [chromium] › tests/e2e/checkout.spec.ts:169:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
 
     Error: expect(page).toHaveURL(expected) failed
 
@@ -2213,18 +2213,18 @@ Data Imported!
 
     Call log:
       - Expect "toHaveURL" with timeout 8000ms
-        19 × locator resolved to <html lang="en">…</html>
+        20 × locator resolved to <html lang="en">…</html>
            - unexpected value "http://localhost:5056/"
 
 
-      180 |     await page.goto('/');
-      181 |     await page.locator('.pagination .page-link').filter({ hasText: /^2$/ }).click();
-    > 182 |     await expect(page).toHaveURL(/\/page\/2$/);
+      184 |     await page.goto('/');
+      185 |     await page.locator('.pagination .page-link').filter({ hasText: /^2$/ }).click();
+    > 186 |     await expect(page).toHaveURL(/\/page\/2$/);
           |                        ^
-      183 |   });
-      184 | });
-      185 |
-        at ./tests/e2e/checkout.spec.ts:182:24
+      187 |   });
+      188 | });
+      189 |
+        at ./tests/e2e/checkout.spec.ts:186:24
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-chromium/test-failed-1.png
@@ -2387,14 +2387,14 @@ Data Imported!
 
     Error: expect(locator).toHaveCount(expected) failed
 
-    Locator:  getByText('umwyp9w79d1m80xwju@e2e.test')
+    Locator:  getByText('umwypj7ggewb7qw9ul@e2e.test')
     Expected: 0
     Received: 1
     Timeout:  8000ms
 
     Call log:
-      - Expect "toHaveCount" getByText('umwyp9w79d1m80xwju@e2e.test') with timeout 8000ms
-      - waiting for getByText('umwyp9w79d1m80xwju@e2e.test')
+      - Expect "toHaveCount" getByText('umwypj7ggewb7qw9ul@e2e.test') with timeout 8000ms
+      - waiting for getByText('umwypj7ggewb7qw9ul@e2e.test')
         20 × locator resolved to 1 element
            - unexpected value "1"
 
@@ -2833,7 +2833,7 @@ Data Imported!
 
     Expected length: 1
     Received length: 2
-    Received array:  [{"__v": 0, "_id": "6b093ab952094079a6a3ef7d", "createdAt": "2026-11-27T08:09:29.757Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093ab952094079a6a3ef7e", "image": "/images/sample.jpg", "name": "Test Product pmwypac7ad7g2l2760", "price": 89.99, "product": "6b093ab752094079a6a3ef3a", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:09:29.757Z", "user": "6b093ab752094079a6a3ef2f"}, {"__v": 0, "_id": "6b093ab952094079a6a3ef80", "createdAt": "2026-11-27T08:09:29.758Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093ab952094079a6a3ef81", "image": "/images/sample.jpg", "name": "Test Product pmwypac7ad7g2l2760", "price": 89.99, "product": "6b093ab752094079a6a3ef3a", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:09:29.758Z", "user": "6b093ab752094079a6a3ef2f"}]
+    Received array:  [{"__v": 0, "_id": "6b093c6aa059127f017a00a3", "createdAt": "2026-11-27T08:16:42.195Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093c6aa059127f017a00a4", "image": "/images/sample.jpg", "name": "Test Product pmwypjlvmf1d232tq3", "price": 89.99, "product": "6b093c68a059127f017a0060", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:16:42.195Z", "user": "6b093c67a059127f017a0058"}, {"__v": 0, "_id": "6b093c6aa059127f017a00a6", "createdAt": "2026-11-27T08:16:42.196Z", "isDelivered": false, "isPaid": false, "itemsPrice": 89.99, "orderItems": [{"_id": "6b093c6aa059127f017a00a7", "image": "/images/sample.jpg", "name": "Test Product pmwypjlvmf1d232tq3", "price": 89.99, "product": "6b093c68a059127f017a0060", "qty": 1}], "paymentMethod": "PayPal", "shippingAddress": {"address": "26/C Hosur Road, Electronics City", "city": "Bengaluru", "country": "India", "postalCode": "560100"}, "shippingPrice": 10, "taxPrice": 13.5, "totalPrice": 113.49, "updatedAt": "2026-11-27T08:16:42.196Z", "user": "6b093c67a059127f017a0058"}]
 
       86 |     await expect(page).toHaveURL(/\/order\/[a-f\d]{24}$/, { timeout: 10_000 });
       87 |     await page.waitForTimeout(1500); // let any second submission land
@@ -2888,7 +2888,7 @@ Data Imported!
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  77) [webkit] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+  77) [webkit] › tests/e2e/checkout.spec.ts:169:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
 
     Error: expect(page).toHaveURL(expected) failed
 
@@ -2902,14 +2902,14 @@ Data Imported!
            - unexpected value "http://localhost:5056/"
 
 
-      180 |     await page.goto('/');
-      181 |     await page.locator('.pagination .page-link').filter({ hasText: /^2$/ }).click();
-    > 182 |     await expect(page).toHaveURL(/\/page\/2$/);
+      184 |     await page.goto('/');
+      185 |     await page.locator('.pagination .page-link').filter({ hasText: /^2$/ }).click();
+    > 186 |     await expect(page).toHaveURL(/\/page\/2$/);
           |                        ^
-      183 |   });
-      184 | });
-      185 |
-        at ./tests/e2e/checkout.spec.ts:182:24
+      187 |   });
+      188 | });
+      189 |
+        at ./tests/e2e/checkout.spec.ts:186:24
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     test-results/checkout-Shopping-and-chec-30502-and-the-page-links-navigate-webkit/test-failed-1.png
@@ -3072,14 +3072,14 @@ Data Imported!
 
     Error: expect(locator).toHaveCount(expected) failed
 
-    Locator:  getByText('umwypax5bdbc10mwys0@e2e.test')
+    Locator:  getByText('umwypk5djf6d7qa2i3@e2e.test')
     Expected: 0
     Received: 1
     Timeout:  8000ms
 
     Call log:
-      - Expect "toHaveCount" getByText('umwypax5bdbc10mwys0@e2e.test') with timeout 8000ms
-      - waiting for getByText('umwypax5bdbc10mwys0@e2e.test')
+      - Expect "toHaveCount" getByText('umwypk5djf6d7qa2i3@e2e.test') with timeout 8000ms
+      - waiting for getByText('umwypk5djf6d7qa2i3@e2e.test')
         20 × locator resolved to 1 element
            - unexpected value "1"
 
@@ -3395,7 +3395,7 @@ Data Imported!
     [chromium] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass 
     [chromium] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass 
     [chromium] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass 
-    [chromium] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+    [chromium] › tests/e2e/checkout.spec.ts:169:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
     [chromium] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical 
     [chromium] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network 
     [chromium] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network 
@@ -3415,7 +3415,7 @@ Data Imported!
     [webkit] › tests/e2e/bypass-ui.spec.ts:68:3 › Bypass testing via the UI › TC-BYP-UI-05 [control] an empty cart cannot be submitted as an order @bypass 
     [webkit] › tests/e2e/bypass-ui.spec.ts:76:3 › Bypass testing via the UI › TC-BYP-UI-06 [control] double-clicking "Place Order" on a slow network creates exactly one order @bypass 
     [webkit] › tests/e2e/bypass-ui.spec.ts:91:3 › Bypass testing via the UI › TC-BYP-UI-07 [value] removing type="email" from the register form cannot create an account with a malformed email @bypass 
-    [webkit] › tests/e2e/checkout.spec.ts:165:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
+    [webkit] › tests/e2e/checkout.spec.ts:169:3 › Shopping and checkout workflow › TC-WF-10 catalogue is paginated eight products per page and the page links navigate @workflow 
     [webkit] › tests/e2e/network.spec.ts:42:3 › Network failures › TC-NET-04 connection drops while placing an order: error is shown, the cart is kept, no crash @network @critical 
     [webkit] › tests/e2e/network.spec.ts:76:3 › Network failures › TC-NET-06 order details cannot be loaded: an error is shown instead of a blank page @network 
     [webkit] › tests/e2e/network.spec.ts:86:3 › Network failures › TC-NET-07 logout while offline still signs the user out locally (or tells them it failed) @network 
@@ -3428,4 +3428,4 @@ Data Imported!
     [webkit] › tests/e2e/validation.spec.ts:109:3 › Form validation › TC-VAL-10 admin saving a product with an empty name gets a clear validation message @validation 
     [webkit] › tests/e2e/validation.spec.ts:124:3 › Form validation › TC-VAL-11 searching for text with special characters such as "(" works like any other search @validation 
     [destructive] › tests/destructive/upload-robustness.spec.ts:6:1 › TC-DES-01 upload request without a file is rejected with 400 and the server keeps running @security 
-  131 passed (1.8m)
+  131 passed (1.7m)

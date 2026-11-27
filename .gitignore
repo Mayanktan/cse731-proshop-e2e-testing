@@ -21,3 +21,9 @@ reports/newman-results.json
 
 # course hand-out (not part of the submission repository)
 proj.pdf
+
+# generated report (rebuild with: npm run report:pdf)
+docs/report.html
+docs/*.pdf
+reports/newman-results*.json
+!reports/baseline/server-crashes.log
