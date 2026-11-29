@@ -2,9 +2,6 @@
 // failing tests. Usage: node scripts/summarize-results.mjs [reports/results.json]
 import fs from 'node:fs';
 
-const file = process.argv[2] || 'reports/results.json';
-const report = JSON.parse(fs.readFileSync(file, 'utf8'));
-
 export function flatten(rep) {
   const rows = [];
   const walk = (suite, fileName) => {
@@ -25,6 +22,8 @@ export function flatten(rep) {
 }
 
 if (process.argv[1] && process.argv[1].endsWith('summarize-results.mjs')) {
+  const file = process.argv[2] || 'reports/results.json';
+  const report = JSON.parse(fs.readFileSync(file, 'utf8'));
   const rows = flatten(report);
   const tally = (key) => {
     const m = new Map();
