@@ -11,6 +11,7 @@ This repository holds:
 - **`scripts/`**: a one-command test environment with an embedded MongoDB, a PayPal API stub and the app's own seeder. It needs no Docker, no MongoDB install and no PayPal account.
 - **`reports/`**: archived results of the same suite against the original code (`baseline/`) and the fixed code (`final/`).
 - **`docs/`**: the project report (PDF) and the scripts that build it.
+- **`docs/guides/`**: two explanatory guides for the team. `Guide-1-Project-Explained.pdf` covers what we did and how, with diagrams. `Guide-2-Run-and-Results.pdf` covers how to run everything, read the results and present them. Rebuild them with `npm run guides`.
 
 ## Results at a glance
 

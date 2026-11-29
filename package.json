@@ -13,7 +13,8 @@
     "test:report": "playwright show-report reports/html",
     "postman": "newman run postman/ProShop-API-bypass.postman_collection.json -e postman/local.postman_environment.json --reporters cli,json --reporter-json-export reports/newman-results.json",
     "report:summary": "node scripts/summarize-results.mjs",
-    "report:pdf": "node docs/build-report.mjs"
+    "report:pdf": "node docs/build-report.mjs",
+    "guides": "node docs/guides/build.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

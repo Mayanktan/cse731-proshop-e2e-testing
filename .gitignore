@@ -27,3 +27,6 @@ docs/report.html
 docs/*.pdf
 reports/newman-results*.json
 !reports/baseline/server-crashes.log
+
+# generated HTML of the guides (rebuild with: npm run guides)
+docs/guides/guide-*.html
