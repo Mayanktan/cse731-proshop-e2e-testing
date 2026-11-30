@@ -83,7 +83,7 @@ To use the Postman app instead, import the collection and `postman/local.postman
 ### Re-running the suite against the original code
 
 ```bash
-git worktree add ../proshop-original 0a62a48     # the last commit before any fix
+git worktree add ../proshop-original 1b0cc8f     # the last commit before any fix
 ln -s "$PWD/app/node_modules" ../proshop-original/app/node_modules
 ln -s "$PWD/app/frontend/node_modules" ../proshop-original/app/frontend/node_modules
 (cd ../proshop-original/app/frontend && npx react-scripts build)

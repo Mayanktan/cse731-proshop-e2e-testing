@@ -134,7 +134,7 @@ function figBeforeAfter() {
   s += text(20, 96, 'the suite on the FIXED app', { size: 9.2 });
   s += box(20, 112, 296, 52, { lines: ['node scripts/summarize-results.mjs \\', '  reports/baseline/results.json'], kind: 'white', size: 9.2, align: 'start' });
   s += frame(352, 6, 320, 170, 'Option B: re-run the original code (live)', { kind: 'acc' });
-  const st = ['git worktree add ../proshop-original 0a62a48', 'link node_modules, build its frontend', 'run the suite with APP_DIR=…, other ports', 'see the same 89 failures appear'];
+  const st = ['git worktree add ../proshop-original 1b0cc8f', 'link node_modules, build its frontend', 'run the suite with APP_DIR=…, other ports', 'see the same 89 failures appear'];
   st.forEach((t, i) => {
     s += circleNum(370, 44 + i * 32, i + 1);
     s += text(386, 48 + i * 32, t, { size: 9.4, color: C.ink });
@@ -348,9 +348,9 @@ ${meaningRows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><i>${r[2]}</i>
 <div class="callout say"><b>The one-minute summary to open with</b>"We tested ProShop, an open-source MERN shop, with 131 automated Playwright tests covering registration, the full checkout, admin record changes, unauthorized access, form validation and network failures. We used bypass testing and session-data testing for the negative cases. On the original code, 89 of 219 test runs failed. They traced back to 29 defects, including a request that crashes the server and customers being able to read each other's orders. We fixed all 31 defects we found, and the identical suite now passes 219 of 219, stably over three repeats."</div>
 
 <h2 class="page-break"><span class="num">7</span>Show the before/after comparison</h2>
-${fig(figBeforeAfter(), 'Option A uses the results saved in the repository; Option B reproduces them live from the original code, which is its own commit (0a62a48).')}
+${fig(figBeforeAfter(), 'Option A uses the results saved in the repository; Option B reproduces them live from the original code, which is its own commit (1b0cc8f).')}
 <p><b>Option B, step by step</b> (run from the project folder; it uses ports 5056/27028/5098, so it can run next to the fixed shop):</p>
-<pre class="term"><span class="cmd">git worktree add ../proshop-original 0a62a48</span>
+<pre class="term"><span class="cmd">git worktree add ../proshop-original 1b0cc8f</span>
 <span class="cmd">ln -s "$PWD/app/node_modules" ../proshop-original/app/node_modules</span>
 <span class="cmd">ln -s "$PWD/app/frontend/node_modules" ../proshop-original/app/frontend/node_modules</span>
 <span class="cmd">(cd ../proshop-original/app/frontend && npx react-scripts build)</span>

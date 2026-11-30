@@ -447,11 +447,11 @@ ${firefoxRow}
 <table><thead><tr><th>ID</th><th>Test case</th><th class="c">Before</th><th class="c">After</th><th>Bug</th></tr></thead><tbody>${testCaseTable}</tbody></table>
 
 <h2>2.2 Bug reports</h2>
-<p>Every bug was reproduced on the original code (commit 0a62a48). Each one is fixed in <code>app/</code> and verified by the test cases listed. Code fixes are marked with <code>FIX (BUG-nn)</code> comments; BUG-30 is a lockfile change. BUG-30 and BUG-31 were found during installation and code review and have no automated test. BUG-29 was found by code review; its test was added and confirmed failing on the original code.</p>
+<p>Every bug was reproduced on the original code (commit 1b0cc8f). Each one is fixed in <code>app/</code> and verified by the test cases listed. Code fixes are marked with <code>FIX (BUG-nn)</code> comments; BUG-30 is a lockfile change. BUG-30 and BUG-31 were found during installation and code review and have no automated test. BUG-29 was found by code review; its test was added and confirmed failing on the original code.</p>
 ${bugCards}
 
 <h2>2.3 Summary of the test cases executed</h2>
-<p>The same suite was run against the original application (commit 0a62a48, before any fix) and against the fixed application, with 4 parallel workers. The runs took ${durationMin(baselineRaw)} min and ${durationMin(finalRaw)} min respectively.</p>
+<p>The same suite was run against the original application (commit 1b0cc8f, before any fix) and against the fixed application, with 4 parallel workers. The runs took ${durationMin(baselineRaw)} min and ${durationMin(finalRaw)} min respectively.</p>
 <table><thead><tr><th rowspan="2">Project</th><th class="n" rowspan="2">Tests</th><th colspan="3" class="n">Original ProShop</th><th colspan="3" class="n">After fixes</th></tr><tr><th class="n">Pass</th><th class="n">Fail</th><th class="n">Rate</th><th class="n">Pass</th><th class="n">Fail</th><th class="n">Rate</th></tr></thead><tbody>
 ${summaryRows}
 <tr><th>Total</th><th class="n">${totals.after.total}</th><th class="n">${totals.before.passed}</th><th class="n">${totals.before.failed}</th><th class="n">${pct(totals.before.passed, totals.before.total)}</th><th class="n">${totals.after.passed}</th><th class="n">${totals.after.failed}</th><th class="n">${pct(totals.after.passed, totals.after.total)}</th></tr>
