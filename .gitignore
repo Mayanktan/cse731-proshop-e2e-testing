@@ -30,3 +30,6 @@ reports/newman-results*.json
 
 # generated HTML of the guides (rebuild with: npm run guides)
 docs/guides/guide-*.html
+
+# the submitted report is kept in the repository
+!docs/IMT2023012_IMT2023049_CSE731_Project_Report.pdf

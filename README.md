@@ -1,7 +1,7 @@
 # End-to-end testing of the ProShop MERN e-commerce app
 
 CSE731 Software Testing, course project, Term I 2026-27.
-Team: `<Roll No. 1>` and `<Roll No. 2>`
+Team: IMT2023012 and IMT2023049
 
 This repository holds:
 
@@ -10,7 +10,7 @@ This repository holds:
 - **`postman/`**: a Postman collection of API and bypass checks, which can be run headless with Newman.
 - **`scripts/`**: a one-command test environment with an embedded MongoDB, a PayPal API stub and the app's own seeder. It needs no Docker, no MongoDB install and no PayPal account.
 - **`reports/`**: archived results of the same suite against the original code (`baseline/`) and the fixed code (`final/`).
-- **`docs/`**: the project report (PDF) and the scripts that build it.
+- **`docs/`**: the project report ([`IMT2023012_IMT2023049_CSE731_Project_Report.pdf`](docs/IMT2023012_IMT2023049_CSE731_Project_Report.pdf)) and the scripts that build it.
 - **`docs/guides/`**: two explanatory guides for the team. `Guide-1-Project-Explained.pdf` covers what we did and how, with diagrams. `Guide-2-Run-and-Results.pdf` covers how to run everything, read the results and present them. Rebuild them with `npm run guides`.
 
 ## Results at a glance
@@ -31,7 +31,7 @@ There are 31 defects, all fixed: 1 critical, 6 high, 16 medium and 8 low. 29 of 
 ## Install
 
 ```bash
-git clone <this repository> proshop-e2e && cd proshop-e2e
+git clone https://github.com/Mayanktan/cse731-proshop-e2e-testing.git proshop-e2e && cd proshop-e2e
 node scripts/setup.mjs
 ```
 
