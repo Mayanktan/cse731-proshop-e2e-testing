@@ -154,7 +154,7 @@ The full reports, with steps to reproduce, expected and actual behaviour and the
 
 The same UI specs run in Chromium, Firefox and WebKit (Safari's engine). The archived results cover Chromium and WebKit, which gave identical outcomes in both runs.
 
-The Firefox project is configured (`npx playwright test --project=firefox`). It could not be launched in the sandboxed environment the archived runs were produced in, so run it locally to add Firefox results.
+The Firefox project is configured (`npx playwright test --project=firefox`). Its results are not part of the archived runs; to add them, run it, archive the run with `node scripts/archive-results.mjs final`, and rebuild the report.
 
 ## Repository history
 

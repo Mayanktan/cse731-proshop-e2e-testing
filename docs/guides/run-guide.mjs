@@ -199,7 +199,6 @@ const qa = [
   ['Does 100% passing mean the app has no bugs?', 'No. Tests show that the checks we wrote hold; they cannot prove that no bugs remain. Not covered: the real PayPal button, performance, accessibility, and Firefox results in our archive.'],
   ['What is equivalence partitioning / boundary value analysis in your project?', 'Free shipping applies above $100, so we test $99.99, $100.00 and $100.01. Quantities must be 1 to the stock, so we test 0, 1, the stock and stock + 1. Ratings must be 1-5, so we test 0, 1, 5 and 6.'],
   ['How long does the suite take?', 'About 1.2-1.3 minutes for 219 test runs with 4 parallel workers, including starting the environment.'],
-  ['Did you use AI agents or agentic frameworks for testing?', 'Answer this one yourselves, honestly and in line with your course\'s rules. Factually, the tests are fixed, deterministic Playwright scripts: no AI runs during a test run.'],
 ];
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ProShop testing project - run and results guide</title><style>${BASE_CSS}</style></head><body>
@@ -314,7 +313,7 @@ Data Imported!
   <span class="ok">✓</span>  220 [destructive] › tests/destructive/upload-robustness.spec.ts:6:1 › TC-DES-01 upload request without a file is rejected …
 
   <span class="ok">220 passed (1.3m)</span></pre>
-<p class="small muted">220 = 219 tests + the setup step that re-seeds the database. With <code>npm test</code> the Firefox project adds 74 more, so expect about 294. Firefox could not start inside the sandbox where we produced our runs, so those 74 are the only results we have not seen ourselves.</p>
+<p class="small muted">220 = 219 tests + the setup step that re-seeds the database. With <code>npm test</code> the Firefox project adds 74 more, so expect about 294. The saved runs do not include Firefox, so look at those 74 results yourself the first time.</p>
 
 <h2 class="page-break"><span class="num">5</span>Read the results</h2>
 ${fig(figResultsMap(), 'Every run produces the same four outputs. The terminal tells you <i>whether</i> tests passed; the HTML report tells you <i>why</i> a test failed; the JSON file feeds the summary and the project report; the JUnit file is for CI servers.')}

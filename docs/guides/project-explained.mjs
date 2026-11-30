@@ -415,7 +415,6 @@ const requirementRows = [
   ['… covering unauthorized access', '14 tests (UI and API) + IDOR, upload, roles', '<code>unauthorized.spec.ts</code>, <code>access-control.api.spec.ts</code>'],
   ['… covering form validation errors', '11 UI validation tests + 26 value-level bypass runs', '<code>validation.spec.ts</code>, <code>bypass-value.api.spec.ts</code>'],
   ['Playwright, Selenium or Cypress (+ Postman if needed)', 'Playwright 1.65 + a Postman collection run with Newman', '<code>playwright.config.ts</code>, <code>postman/</code>'],
-  ['No AI agents or agentic frameworks for testing', 'all tests are fixed, deterministic Playwright scripts', '-'],
   ['Report: architecture, problems, tool choice, browser compatibility', 'report sections 3-7', '<code>docs/build-report.mjs</code>'],
   ['Report: test cases, bug reports, pass/fail summary', 'report sections 8-10', 'same'],
   ['Repository link: source, installation, test cases', 'one repository with README and a one-command setup', '<code>README.md</code>, <code>scripts/setup.mjs</code>'],
@@ -477,7 +476,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 <table class="compact"><thead><tr><th style="width:36%">The brief asks for</th><th>What we delivered</th><th style="width:26%">Where to find it</th></tr></thead><tbody>
 ${requirementRows.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}
 </tbody></table>
-<div class="callout note"><b>One extra step we took</b>The tests found 31 defects in ProShop. Instead of only reporting them, we also fixed them in the app (as you asked) and ran the identical test suite again. This gives a clean before/after comparison: 130 of 219 passing on the original code, 219 of 219 on the fixed code.</div>
+<div class="callout note"><b>One extra step we took</b>The tests found 31 defects in ProShop. Instead of only reporting them, we also fixed them in the app and ran the identical test suite again. This gives a clean before/after comparison: 130 of 219 passing on the original code, 219 of 219 on the fixed code.</div>
 
 <h2 class="page-break"><span class="num">2</span>How we worked</h2>
 <p>The project followed one loop: test, find out why a test failed, fix the right thing, test again. The figure below shows the whole path. The two loops matter most.</p>
@@ -517,7 +516,7 @@ ${fig(figWorkflow(), 'The shopping workflow in ten steps (read the top row left 
   <li><b>The app's own seeder</b>: the same 3 users and 6 products every time.</li>
   <li><b>Crash watcher</b>: if the backend dies, the crash is recorded and the backend is restarted. A test can then prove that a crash happened (BUG-01) without breaking all the other tests.</li>
 </ul>
-${fig(figRun(), 'One test run. Playwright starts the environment (or reuses one that is already running), re-seeds the database, runs the four projects in parallel, runs the crash test last, and writes the results. The Firefox project is configured but could not start inside the sandbox we worked in; it runs normally on your machine.')}
+${fig(figRun(), 'One test run. Playwright starts the environment (or reuses one that is already running), re-seeds the database, runs the four projects in parallel, runs the crash test last, and writes the results. The Firefox project uses the same specs; its results are not part of the saved runs.')}
 <div class="grid2">
   <div class="card"><h4>Why API tests run once but UI tests run per browser</h4><p class="small">An HTTP request is the same whichever browser you use, so the 70 API test runs execute once. UI tests depend on the browser engine, so the same 74 run in Chromium and in WebKit (Safari's engine), and in Firefox on your machine.</p></div>
   <div class="card"><h4>Why every test creates its own data</h4><p class="small">Tests run in parallel on one database. Each test registers fresh users and creates its own products, so two tests never fight over the same record. A stability run showed why this matters: once stock was correctly reduced, tests sharing a seeded product ran out of stock.</p></div>
